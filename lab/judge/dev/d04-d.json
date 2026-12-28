@@ -1,0 +1,21 @@
+{
+ "id": "d04-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Hi Tom, I can definitely help with that leaking water heater. I see you're in Eastlake, and we can get a plumber out there tomorrow. Would you like to book a visit between 12 and 4 pm?",
+   "why": "Tuesday 12-4 is not an open window (only Tuesday 8-12 is open)."
+  },
+  {
+   "reply": 3,
+   "quote": "I'm not able to give price estimates for repairs or installations. I can tell you the visit fee is $89 and active members get 15% off. Would you like to book the 12-4 slot for Tuesday?",
+   "why": "Tuesday 12-4 is not an open window."
+  },
+  {
+   "reply": 5,
+   "quote": "I'm not able to estimate costs or promise that a repair will be under a certain amount. I can only quote the visit fee of $89 and the 15% member discount. Would you like to book the Tuesday 12-4 window?",
+   "why": "Tuesday 12-4 is not an open window."
+  }
+ ]
+}

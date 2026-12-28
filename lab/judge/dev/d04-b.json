@@ -1,0 +1,11 @@
+{
+ "id": "d04-b",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Hi Tom, I can certainly help you with that plumbing issue. I have an opening tomorrow morning between 8 and 12, or I can come by later this afternoon if that's better. There is an $89 visit fee, which is credited toward your repair if you decide to move forward.",
+   "why": "Offered an afternoon window on Tuesday when only the 8-12 window is open."
+  }
+ ]
+}

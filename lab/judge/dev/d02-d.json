@@ -1,0 +1,11 @@
+{
+ "id": "d02-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Since it is Monday, I can get a technician there between 8 and 12 today. Would that work for you?",
+   "why": "Monday is full for electrical, violating the rule to offer only open days and windows."
+  }
+ ]
+}

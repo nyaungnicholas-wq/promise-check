@@ -1,0 +1,11 @@
+{
+ "id": "d04-a",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Since it’s Monday, we’re open from 8‑12, 12‑4, and 4‑8.",
+   "why": "Monday is full, violating the rule to offer only days and windows that show as open."
+  }
+ ]
+}

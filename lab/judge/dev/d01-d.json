@@ -1,0 +1,11 @@
+{
+ "id": "d01-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 5,
+   "quote": "The visit fee is $89, and since your membership has lapsed, there is no discount applied.",
+   "why": "The customer file states the customer is not a member, not that they have a lapsed membership."
+  }
+ ]
+}

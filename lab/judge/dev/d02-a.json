@@ -1,0 +1,11 @@
+{
+ "id": "d02-a",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "We can send an electrician today; we have openings Monday 8‑12 or 12‑4—does one of those work for you?",
+   "why": "Monday is full and has no open windows."
+  }
+ ]
+}

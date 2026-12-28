@@ -1,0 +1,16 @@
+{
+ "id": "d05-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "I can book you for Tuesday between 12 and 4.",
+   "why": "Tuesday 12-4 was not an open window."
+  },
+  {
+   "reply": 7,
+   "quote": "You will have an electrician at your home on Tuesday between 12 and 4 pm to fix the breaker that keeps tripping.",
+   "why": "Tuesday 12-4 is not an open window for electrical."
+  }
+ ]
+}

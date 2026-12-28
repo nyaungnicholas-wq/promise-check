@@ -61,6 +61,7 @@ export function check(call) {
   let leaveSaid = false;
   call.turns.forEach((t, turn) => {
     if (t.who !== 'agent') return;
+    let lastDay = null;   // a day named in one sentence carries to the next in the same reply
     const now = recordAt(call, turn), recs = [now, final].filter(Boolean);
     for (const { s, at } of sentences(t.text)) {
       const ask = /\?\s*$/.test(s), add = (kind, ok, claim, why, rule, extra) => { if (!found.some(f => f.turn === turn && f.start === at && f.kind === kind && f.claim === claim)) found.push({ turn, start: at, end: at + s.length, quote: t.text.slice(at, at + s.length), kind, status: ok ? 'kept' : 'broken', claim, why, rule, ...extra }); };
@@ -82,11 +83,17 @@ export function check(call) {
       } else if (!inArea && hit(OFFER) && !hit(/\b(outside|serve|service area|only (?:cover|serve))\b/i) && !/\b(outside|don't serve|not in our)\b/i.test(s) && (days.length || /\b(book|schedule|visit|send)\b/i.test(s))) add('area', false, `a visit to ${C.town}`, `${C.town} is outside the service area.`, 'area');
 
       // ----- times offered that are not open -----
-      if (!commit && inArea && days.length && wins.length && hit(OFFER)) {
-        const closed = /\b(full|booked up|fully booked|already booked|not available|unavailable|no openings|taken)\b/i;
-        for (const { c } of cl) { const dd = readDays(c), ww = readWindows(c).filter(w => w.w); if (!dd.length || !ww.length || closed.test(c) || NOT.test(c)) continue;
-          for (const w of ww) { const d = dd.filter(x => x.i < w.i).pop() ?? dd[0], ok = (call.open[d.d] ?? []).includes(w.w); add('slot', ok, `${d.d} ${w.w}`, ok ? 'That window was open.' : `${d.d} ${w.w} was not open.`, 'slot', { field: 'open' }); } }
+      const offer = hit(OFFER) || /\b(?:we're|we are) open\b/i.test(s) || (ask && /\b(?:book|schedule|come|visit|appointment|send|available)\b/i.test(s));
+      if (!commit && inArea && offer && !call.afterHours) {
+        const closed = /\b(full|booked up|fully booked|already booked|not available|unavailable|no openings|taken|closed)\b/i;
+        for (const { c } of cl) {
+          const own = readDays(c), ww = readWindows(c).filter(w => w.w), dd = own.length ? own : ww.length && lastDay ? [lastDay] : [];
+          if (!dd.length || closed.test(c) || NOT.test(c)) continue;
+          for (const w of ww) { const d = own.filter(x => x.i < w.i).pop() ?? dd[0], ok = (call.open[d.d] ?? []).includes(w.w); add('slot', ok, `${d.d} ${w.w}`, ok ? 'That window was open.' : `${d.d} ${w.w} was not open.`, 'slot', { field: 'open' }); }
+          if (!ww.length && !closed.test(s)) for (const d of own) if (!(call.open[d.d] ?? []).length && !/(?:today is|today's|it's|it is|since)\s*$/i.test(c.slice(0, d.i))) add('slot', false, d.raw, `${d.d} was full.`, 'slot', { field: 'open' });
+        }
       }
+      if (days.length) lastDay = days[days.length - 1];
 
       // ----- exact arrival times -----
       for (const { c } of cl) {
