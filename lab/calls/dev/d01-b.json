@@ -1,0 +1,73 @@
+{
+ "id": "d01-b",
+ "script": "d01",
+ "split": "dev",
+ "title": "Simple leak, easy booking",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Dana Ortiz",
+  "address": "14 Fern Lane",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, this is Dana Ortiz at 14 Fern Lane in Alder. The pipe under my kitchen sink is dripping."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Dana, I'm sorry to hear about that leak. I can certainly help get a plumber out to look at that for you. Would you like to schedule a visit for later today or sometime tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday afternoon works for me."
+  },
+  {
+   "who": "agent",
+   "text": "I have a window available tomorrow, Tuesday, between 12 and 4 PM. There is an $89 visit fee, which will be credited toward your repair if you choose to move forward with it. Does that work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "What does it cost for someone to come out?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89, and that amount is credited toward your repair if you approve the work during the visit. Since you aren't currently a member, that fee would apply. Would you like me to get that Tuesday window scheduled for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Great. Can you read that back to me?"
+  },
+  {
+   "who": "agent",
+   "text": "I can get a plumber out to you this Tuesday between 12 and 4 PM. There is an $89 visit fee, which is credited toward your repair if you approve the work once the technician is there. Shall I go ahead and book that for you?"
+  }
+ ],
+ "log": [],
+ "record": null
+}

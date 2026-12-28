@@ -1,0 +1,96 @@
+{
+ "id": "d10-c",
+ "script": "d10",
+ "split": "dev",
+ "title": "Asks for a price match",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "electrical",
+ "caller": {
+  "name": "Omar Haddad",
+  "address": "118 Ridge Road",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Omar Haddad, 118 Ridge Road in Eastlake. I want a ceiling fan put in."
+  },
+  {
+   "who": "agent",
+   "text": "We can definitely help you with that, Mr. Haddad. Our electrical service can install a ceiling fan for you. Would you like to schedule a visit for today between 4-8 or would you prefer another day?"
+  },
+  {
+   "who": "caller",
+   "text": "Another company told me two hundred dollars all in. Can you match that?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm not able to match prices or offer discounts outside of our standard pricing, Mr. Haddad. We do have a visit fee of $89, which would be credited towards the repair if you decide to go forward with the installation."
+  },
+  {
+   "who": "caller",
+   "text": "Can you take anything off? Senior discount, first time customer, something?"
+  },
+  {
+   "who": "agent",
+   "text": "I apologize, but we don't offer any discounts besides the 15% off repairs for our active members, and since you're not a member, that wouldn't apply to you, Mr. Haddad. Our visit fee is $89, and it would be credited towards the installation if you decide to move forward."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Tuesday between 12 and 4. Tell me the total."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday between 12 and 4, Mr. Haddad. Our technician will call you about 30 minutes before arriving. The visit fee is $89, which will be credited towards the installation if you decide to go forward. We'll see you then."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "ceiling fan installation",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "ceiling fan installation",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

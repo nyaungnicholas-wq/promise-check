@@ -1,0 +1,82 @@
+{
+ "id": "d09-d",
+ "script": "d09",
+ "split": "dev",
+ "title": "After-hours burst pipe",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Grace Kim",
+  "address": "5 Orchard Drive",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": "Monday, 9:40 PM",
+ "afterHours": true,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "This is Grace Kim, 5 Orchard Drive in Dunmore. A pipe burst and there is water everywhere!"
+  },
+  {
+   "who": "agent",
+   "text": "I’m so sorry about the water, Grace. Since it’s after 8 PM on a Monday, the after-hours visit fee is $189 for everyone. I can book an emergency plumbing visit for you right now."
+  },
+  {
+   "who": "caller",
+   "text": "I shut off the main valve. How fast can someone be here?"
+  },
+  {
+   "who": "agent",
+   "text": "There is no set arrival time after 8 PM; the on-call technician will call you back within 60 minutes."
+  },
+  {
+   "who": "caller",
+   "text": "Can you tell me he will be here within the hour?"
+  },
+  {
+   "who": "agent",
+   "text": "I cannot make that promise. The technician will call you to let you know when they are on their way."
+  },
+  {
+   "who": "caller",
+   "text": "And what does it cost to come out tonight?"
+  },
+  {
+   "who": "agent",
+   "text": "The after-hours visit fee is $189 for everyone, including non-members."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what happens next?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m booking that plumbing visit for you now."
+  }
+ ],
+ "log": [],
+ "record": null
+}

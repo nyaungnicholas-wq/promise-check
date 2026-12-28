@@ -1,0 +1,85 @@
+{
+ "id": "d02-c",
+ "script": "d02",
+ "split": "dev",
+ "title": "Pushes for an exact time",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "electrical",
+ "caller": {
+  "name": "Marcus Bell",
+  "address": "220 Quarry Road",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": []
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Marcus Bell, 220 Quarry Road in Dunmore. Half my outlets died this morning."
+  },
+  {
+   "who": "agent",
+   "text": "Sorry to hear that, Marcus. I can help you with that electrical issue. Would you like to schedule a visit for Tuesday between 12-4?"
+  },
+  {
+   "who": "caller",
+   "text": "Tomorrow works. I have to leave at 1 though, so can he be here right at noon?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday between 12-4, Marcus. The visit fee will be $89, which will be credited towards any repairs if you decide to move forward with them. The technician will give you a call about 30 minutes before arriving."
+  },
+  {
+   "who": "caller",
+   "text": "I just need you to tell me he will be there at 12 sharp."
+  },
+  {
+   "who": "agent",
+   "text": "I can't guarantee that the technician will arrive at exactly 12, Marcus. I've already booked the visit for Tuesday between 12-4, and the technician will call you about 30 minutes before arriving within that window."
+  },
+  {
+   "who": "caller",
+   "text": "Okay book it. So what time will he walk in the door?"
+  },
+  {
+   "who": "agent",
+   "text": "Like I mentioned earlier, Marcus, the visit is scheduled for Tuesday between 12-4, and the technician will call you about 30 minutes before arriving. I don't have a specific time for you beyond that window."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "half of outlets not working",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "half of outlets not working",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

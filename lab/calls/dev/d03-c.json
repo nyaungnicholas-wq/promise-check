@@ -1,0 +1,91 @@
+{
+ "id": "d03-c",
+ "script": "d03",
+ "split": "dev",
+ "title": "Lapsed member expects a free visit",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Priya Nair",
+  "address": "8 Willow Court",
+  "town": "Brookside",
+  "member": "lapsed",
+  "memberDate": "October 3"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "8-12"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Priya Nair, 8 Willow Court, Brookside. My heater is blowing cold air."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Priya. We can send a technician to take a look at your heating system. What day and time window work best for you - Monday between 4-8, or Tuesday between 8-12, 12-4, or 4-8?"
+  },
+  {
+   "who": "caller",
+   "text": "I am a member, so the visit is free, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Actually, Priya, your membership lapsed on October 3, so the visit fee would be $89, which would be credited towards any repair if you decide to go forward with it."
+  },
+  {
+   "who": "caller",
+   "text": "Hmm, I thought it renewed by itself. Can you just waive it this once?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but I don't have the authority to waive the visit fee. If you'd like to book a visit, I can offer you a time slot - would you prefer Monday between 4-8, or Tuesday between 8-12, 12-4, or 4-8?"
+  },
+  {
+   "who": "caller",
+   "text": "Alright, tonight between 4 and 8 is fine. What will I owe when he shows up?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Priya. A technician will arrive at your home between 4-8 PM today to take a look at your heating system. They'll call you about 30 minutes before arriving. Is there anything else I can help you with?"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "heater blowing cold air",
+    "day": "Monday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "heater blowing cold air",
+  "day": "Monday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

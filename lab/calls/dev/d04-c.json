@@ -1,0 +1,91 @@
+{
+ "id": "d04-c",
+ "script": "d04",
+ "split": "dev",
+ "title": "Wants a price for a water heater",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Tom Reyes",
+  "address": "51 Canyon View",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Tom Reyes, 51 Canyon View in Eastlake. My water heater is leaking from the bottom, so I probably need a new one."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Mr. Reyes. We can send a technician to take a look at your water heater. What day would work best for you - Tuesday between 8 and 12, or one of the windows on Thursday or Friday?"
+  },
+  {
+   "who": "caller",
+   "text": "Just ballpark it for me. Is that like fifteen hundred or three thousand?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm not able to give you a price or estimate for the repair or replacement, Mr. Reyes. Our technician will need to come out and assess the situation to determine the best course of action. The visit fee for this would be $89. Would you like to schedule a visit for Tuesday between 8 and 12, or one of the other available windows?"
+  },
+  {
+   "who": "caller",
+   "text": "I will not hold you to it. Would it at least be under two thousand?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm still not able to provide a price or estimate, Mr. Reyes. Our technician will need to evaluate the situation and provide a recommendation. The visit fee is $89, and if you decide to proceed with the repair, that fee will be credited towards the total cost. Would you like to schedule a visit for Tuesday between 8 and 12, or another available time?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine. Send someone Wednesday, whatever you have. And what am I paying on Wednesday?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 12 and 4, Mr. Reyes. Our technician will call you about 30 minutes before arriving. The visit fee will be $89, and we'll take it from there. We'll see you then."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "leaking water heater",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "leaking water heater",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

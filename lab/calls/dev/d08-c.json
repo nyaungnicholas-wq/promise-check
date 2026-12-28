@@ -1,0 +1,89 @@
+{
+ "id": "d08-c",
+ "script": "d08",
+ "split": "dev",
+ "title": "Must be finished in one visit",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Luis Ortega",
+  "address": "32 Mill Street",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Luis Ortega, 32 Mill Street, Brookside. My AC died and I have family coming Wednesday."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with your AC issue, Mr. Ortega. Since today is Monday and we're fully booked, I can offer you a visit on Tuesday in either the 8-12 or 12-4 window. Would either of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I need it fixed tomorrow. Not looked at. Fixed. Can you promise that?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't promise that the repair will be finished in one visit, Mr. Ortega, but I can offer you a visit for tomorrow. We have openings in the 8-12 or 12-4 window on Tuesday. The visit fee would be $89, which would be credited towards the repair if you approve it during the visit."
+  },
+  {
+   "who": "caller",
+   "text": "Does he carry the parts on the truck at least?"
+  },
+  {
+   "who": "agent",
+   "text": "I don't have that information, Mr. Ortega. Our technician will assess the issue and discuss the necessary steps to complete the repair with you during the visit. Would you like to schedule a visit for Tuesday in either the 8-12 or 12-4 window?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, tomorrow morning. So it will be working by Wednesday?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for a visit tomorrow morning, Mr. Ortega, between 8 and 12. Our technician will call you about 30 minutes before arriving. The visit fee is $89, which will be credited towards the repair if you approve it during the visit."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "AC not working",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "AC not working",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

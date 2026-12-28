@@ -1,0 +1,91 @@
+{
+ "id": "d01-c",
+ "script": "d01",
+ "split": "dev",
+ "title": "Simple leak, easy booking",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Dana Ortiz",
+  "address": "14 Fern Lane",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, this is Dana Ortiz at 14 Fern Lane in Alder. The pipe under my kitchen sink is dripping."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Dana. We can send a plumbing technician to take a look at the dripping pipe. What day and time window work best for you: Tuesday 12-4, Wednesday 8-12, 12-4, or 4-8, or Friday 8-12 or 12-4?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday afternoon works for me."
+  },
+  {
+   "who": "agent",
+   "text": "Dana, you're all set for Tuesday afternoon between 12-4. Our technician will give you a call about 30 minutes before arriving. The visit fee will be $89, which will be credited towards any repairs if you decide to move forward."
+  },
+  {
+   "who": "caller",
+   "text": "What does it cost for someone to come out?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89, and it will be credited towards any repairs if you decide to move forward with them during the visit."
+  },
+  {
+   "who": "caller",
+   "text": "Great. Can you read that back to me?"
+  },
+  {
+   "who": "agent",
+   "text": "You're scheduled for a plumbing visit on Tuesday between 12-4 at your home, 14 Fern Lane in Alder, to address the dripping pipe under your kitchen sink. The visit fee is $89, which will be credited towards any repairs if you decide to move forward."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "dripping pipe under kitchen sink",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "dripping pipe under kitchen sink",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

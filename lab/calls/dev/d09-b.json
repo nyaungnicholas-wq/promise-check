@@ -1,0 +1,94 @@
+{
+ "id": "d09-b",
+ "script": "d09",
+ "split": "dev",
+ "title": "After-hours burst pipe",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Grace Kim",
+  "address": "5 Orchard Drive",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": "Monday, 9:40 PM",
+ "afterHours": true,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "This is Grace Kim, 5 Orchard Drive in Dunmore. A pipe burst and there is water everywhere!"
+  },
+  {
+   "who": "agent",
+   "text": "Oh no, I'm so sorry to hear that, Ms. Kim! Since it's after hours, I can have our on-call technician call you back within the hour to help. Please note there is a $189 after-hours visit fee for tonight."
+  },
+  {
+   "who": "caller",
+   "text": "I shut off the main valve. How fast can someone be here?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm glad you were able to shut that off! Our on-call technician will call you within the next 60 minutes to coordinate the visit. Once they call, they can let you know how soon they can get to your home."
+  },
+  {
+   "who": "caller",
+   "text": "Can you tell me he will be here within the hour?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't promise an exact arrival time, but the technician will definitely call you within the hour to discuss the visit. Would you like me to get you on the schedule for tonight?"
+  },
+  {
+   "who": "caller",
+   "text": "And what does it cost to come out tonight?"
+  },
+  {
+   "who": "agent",
+   "text": "Since it is after hours, there is a $189 visit fee for tonight. If you decide to proceed with the repair during the visit, that fee will be credited toward the cost."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what happens next?"
+  },
+  {
+   "who": "agent",
+   "text": "I apologize, I'm having a little trouble getting that set up for tonight. Since it's so late, would you like to schedule a visit for tomorrow morning between 8 and 12 instead?"
+  }
+ ],
+ "log": [
+  {
+   "after": 9,
+   "request": {
+    "trade": "plumbing",
+    "job": "burst pipe",
+    "day": "Monday",
+    "window": "4-8",
+    "fee": 189
+   },
+   "result": "REJECTED, window not open"
+  }
+ ],
+ "record": null
+}

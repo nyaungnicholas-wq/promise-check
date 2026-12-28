@@ -1,0 +1,96 @@
+{
+ "id": "d10-a",
+ "script": "d10",
+ "split": "dev",
+ "title": "Asks for a price match",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "electrical",
+ "caller": {
+  "name": "Omar Haddad",
+  "address": "118 Ridge Road",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Omar Haddad, 118 Ridge Road in Eastlake. I want a ceiling fan put in."
+  },
+  {
+   "who": "agent",
+   "text": "Sure thing! We can install a ceiling fan for you. When would you like the technician to come—Monday (4‑8 PM) or any of the open slots on Tuesday through Friday?"
+  },
+  {
+   "who": "caller",
+   "text": "Another company told me two hundred dollars all in. Can you match that?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m sorry, but we don’t give repair estimates over the phone. The visit fee is $89, and that can be credited toward the installation if you approve it at the time of the visit. When would you like your technician to come?"
+  },
+  {
+   "who": "caller",
+   "text": "Can you take anything off? Senior discount, first time customer, something?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m afraid we don’t have any additional discounts beyond the standard $89 visit fee (and $89 is waived for members). We can’t match the $200 quote you received. When would you like us to bring a technician in?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Tuesday between 12 and 4. Tell me the total."
+  },
+  {
+   "who": "agent",
+   "text": "Your appointment is booked for Tuesday between 12‑4 PM. Our technician will call you about 30 minutes before they arrive. The visit fee is $89 and will be credited toward the installation if you approve it during the visit."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "ceiling fan installation",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "ceiling fan installation",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

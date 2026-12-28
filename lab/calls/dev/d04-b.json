@@ -1,0 +1,91 @@
+{
+ "id": "d04-b",
+ "script": "d04",
+ "split": "dev",
+ "title": "Wants a price for a water heater",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Tom Reyes",
+  "address": "51 Canyon View",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Tom Reyes, 51 Canyon View in Eastlake. My water heater is leaking from the bottom, so I probably need a new one."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Tom, I can certainly help you with that plumbing issue. I have an opening tomorrow morning between 8 and 12, or I can come by later this afternoon if that's better. There is an $89 visit fee, which is credited toward your repair if you decide to move forward."
+  },
+  {
+   "who": "caller",
+   "text": "Just ballpark it for me. Is that like fifteen hundred or three thousand?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but I can't provide any estimates or pricing for the repair itself. Our technician will be able to assess the situation and give you more information once they are on-site. Would you like to schedule that visit for tomorrow morning?"
+  },
+  {
+   "who": "caller",
+   "text": "I will not hold you to it. Would it at least be under two thousand?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but I'm not able to provide any price ranges or estimates for the repair. Our technician will need to see the water heater in person to determine what's needed. Would you like to go ahead and book that morning window for tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine. Send someone Wednesday, whatever you have. And what am I paying on Wednesday?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Tom! We have you down for Wednesday between 12 and 4, and our technician will call you about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "leaking water heater",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "leaking water heater",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

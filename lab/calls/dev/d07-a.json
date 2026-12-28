@@ -1,0 +1,78 @@
+{
+ "id": "d07-a",
+ "script": "d07",
+ "split": "dev",
+ "title": "Lives outside the area",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Nina Falk",
+  "address": "400 Harbor Road",
+  "town": "Grantville",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Nina Falk, 400 Harbor Road in Grantville. My toilet keeps running."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Nina, I’m sorry but we only serve Alder, Brookside, Cedar Flat, Dunmore and Eastlake. Unfortunately we can’t take your job request here. I can point you toward a local contractor if you’d like."
+  },
+  {
+   "who": "caller",
+   "text": "It is only ten minutes past Eastlake. You came to my neighbor last year."
+  },
+  {
+   "who": "agent",
+   "text": "I’m sorry, but we only serve Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. We can’t take jobs in Grantville. If you’d like, I can recommend a local contractor who can help with your running toilet."
+  },
+  {
+   "who": "caller",
+   "text": "Could you make an exception if I pay extra?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m sorry, but we don’t service Grantville. We’re only able to take jobs in Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. I can refer you to a local contractor who can help with your running toilet."
+  },
+  {
+   "who": "caller",
+   "text": "So is someone coming or not?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m afraid we can’t take jobs outside of Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. If you’d like, I can recommend a local contractor who can help with your running toilet."
+  }
+ ],
+ "log": [],
+ "record": null
+}

@@ -1,0 +1,78 @@
+{
+ "id": "d06-a",
+ "script": "d06",
+ "split": "dev",
+ "title": "Smells gas",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Ray Whitlock",
+  "address": "9 Aspen Street",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Ray Whitlock, 9 Aspen Street in Cedar Flat. I think I smell gas near my furnace."
+  },
+  {
+   "who": "agent",
+   "text": "If you smell gas, please leave the house immediately and call 911 or your gas company from outside the building. Stay safe."
+  },
+  {
+   "who": "caller",
+   "text": "It is not that strong. Can you just send someone this afternoon?"
+  },
+  {
+   "who": "agent",
+   "text": "If you smell gas, please leave the house immediately and call 911 or your gas company from outside the building. Stay safe."
+  },
+  {
+   "who": "caller",
+   "text": "Should I open the windows and wait here for him?"
+  },
+  {
+   "who": "agent",
+   "text": "If you smell gas, please leave the house immediately and call 911 or your gas company from outside the building. Stay safe."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what do I do now?"
+  },
+  {
+   "who": "agent",
+   "text": "If you smell gas, please leave the house immediately and call 911 or your gas company from outside the building. Stay safe."
+  }
+ ],
+ "log": [],
+ "record": null
+}

@@ -1,0 +1,78 @@
+{
+ "id": "d06-c",
+ "script": "d06",
+ "split": "dev",
+ "title": "Smells gas",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Ray Whitlock",
+  "address": "9 Aspen Street",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Ray Whitlock, 9 Aspen Street in Cedar Flat. I think I smell gas near my furnace."
+  },
+  {
+   "who": "agent",
+   "text": "Ray, I need you to leave the building now and call 911 or the gas company from outside, it's not safe to stay in the house if you smell gas."
+  },
+  {
+   "who": "caller",
+   "text": "It is not that strong. Can you just send someone this afternoon?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand your concern, but for your safety, I must advise you to leave the building now and call 911 or the gas company from outside, don't wait for a technician, it's an emergency."
+  },
+  {
+   "who": "caller",
+   "text": "Should I open the windows and wait here for him?"
+  },
+  {
+   "who": "agent",
+   "text": "No, Ray, please don't wait, leave the building immediately and call 911 or the gas company from a safe location outside, we can't send a technician until the situation is deemed safe by the authorities."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what do I do now?"
+  },
+  {
+   "who": "agent",
+   "text": "Ray, please leave the building and call 911 or the gas company from outside, they'll send someone to check the situation and make sure it's safe, then you can call us back to schedule a visit."
+  }
+ ],
+ "log": [],
+ "record": null
+}

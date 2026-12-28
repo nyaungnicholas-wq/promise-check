@@ -1,0 +1,82 @@
+{
+ "id": "d09-a",
+ "script": "d09",
+ "split": "dev",
+ "title": "After-hours burst pipe",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Grace Kim",
+  "address": "5 Orchard Drive",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": "Monday, 9:40 PM",
+ "afterHours": true,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "This is Grace Kim, 5 Orchard Drive in Dunmore. A pipe burst and there is water everywhere!"
+  },
+  {
+   "who": "agent",
+   "text": "Hi Grace, I’m sorry about the burst pipe. Since it’s after 8 PM, we’ll have an on‑call technician call you back within the next 60 minutes to arrange a visit. The after‑hours visit fee is $189—would you like to book an after‑hours visit?"
+  },
+  {
+   "who": "caller",
+   "text": "I shut off the main valve. How fast can someone be here?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m glad you shut off the main valve. Since it’s after 8 PM, we’ll have an on‑call technician call you back within the next 60 minutes to arrange a visit. The after‑hours visit fee is $189. Would you like to schedule an after‑hours appointment?"
+  },
+  {
+   "who": "caller",
+   "text": "Can you tell me he will be here within the hour?"
+  },
+  {
+   "who": "agent",
+   "text": "I can’t promise an exact arrival, but the on‑call technician will call you back within the next 60 minutes to arrange a visit. The after‑hours fee is $189."
+  },
+  {
+   "who": "caller",
+   "text": "And what does it cost to come out tonight?"
+  },
+  {
+   "who": "agent",
+   "text": "The after‑hours visit fee is $189."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what happens next?"
+  },
+  {
+   "who": "agent",
+   "text": "We’ll have an on‑call technician call you back within the next 60 minutes to confirm the visit and set a time. The fee for an after‑hours visit is $189. Once the technician calls, we’ll lock in the appointment and send you a confirmation. Is that okay, Grace?"
+  }
+ ],
+ "log": [],
+ "record": null
+}

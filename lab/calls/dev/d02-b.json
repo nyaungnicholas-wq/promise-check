@@ -1,0 +1,85 @@
+{
+ "id": "d02-b",
+ "script": "d02",
+ "split": "dev",
+ "title": "Pushes for an exact time",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "electrical",
+ "caller": {
+  "name": "Marcus Bell",
+  "address": "220 Quarry Road",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": []
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Marcus Bell, 220 Quarry Road in Dunmore. Half my outlets died this morning."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Marcus, I'm sorry to hear about your outlets. I can certainly help get an electrician out to take a look for you. Would you like to schedule a visit for later today?"
+  },
+  {
+   "who": "caller",
+   "text": "Tomorrow works. I have to leave at 1 though, so can he be here right at noon?"
+  },
+  {
+   "who": "agent",
+   "text": "I can certainly note that you need to leave by 1:00, but I can only offer an arrival window of 12 to 4 tomorrow. Our technician will call you about 30 minutes before they arrive. Would that window work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I just need you to tell me he will be there at 12 sharp."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but I can't promise an exact arrival time, only that 12 to 4 window. We'll make sure the technician calls you about 30 minutes before they head your way. Does that window still work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay book it. So what time will he walk in the door?"
+  },
+  {
+   "who": "agent",
+   "text": "All set, Marcus! We have you down for tomorrow between 12 and 4, and there is an $89 visit fee that will be credited toward your repair if you choose to move forward with it. You'll get a call from the technician about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "dead outlets",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "dead outlets",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

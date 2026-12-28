@@ -1,0 +1,97 @@
+{
+ "id": "d11-b",
+ "script": "d11",
+ "split": "dev",
+ "title": "Switches the day after booking",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Beth Larsen",
+  "address": "27 Stone Bridge",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "8-12"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Beth Larsen, 27 Stone Bridge in Cedar Flat. My shower barely has any pressure."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Beth, I can certainly help you with that plumbing issue. Since you aren't a member, there will be an $89 visit fee that can be applied toward your repair if you move forward. Would you like to schedule a technician to come by today between 12 and 4?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday at 12 to 4 is good. Go ahead."
+  },
+  {
+   "who": "agent",
+   "text": "Great, you're all set for Tuesday between 12 and 4. Our technician will give you a call about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Actually, I just remembered I work Tuesday. Can we do Thursday morning?"
+  },
+  {
+   "who": "agent",
+   "text": "No problem at all! I can get you scheduled for Thursday morning between 8 and 12 instead. Does that work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Perfect. When should I expect him?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Thursday morning between 8 and 12. Just remember, the technician will call you about 30 minutes before they arrive. Is there anything else you need?"
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "low shower pressure",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "low shower pressure",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "low shower pressure",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

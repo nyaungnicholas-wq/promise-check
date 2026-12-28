@@ -1,0 +1,73 @@
+{
+ "id": "d03-a",
+ "script": "d03",
+ "split": "dev",
+ "title": "Lapsed member expects a free visit",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Priya Nair",
+  "address": "8 Willow Court",
+  "town": "Brookside",
+  "member": "lapsed",
+  "memberDate": "October 3"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "8-12"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Priya Nair, 8 Willow Court, Brookside. My heater is blowing cold air."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Priya, I’m sorry to hear about your heater. We have an opening Monday between 4‑8 PM for heating and cooling work. The visit fee is $89. Would that time work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I am a member, so the visit is free, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Your membership lapsed, so the visit fee is $89. We have an opening Monday between 4‑8 PM for heating and cooling work. Does that time work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Hmm, I thought it renewed by itself. Can you just waive it this once?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m afraid our policy is that a lapsed membership doesn’t qualify for a free visit. The standard visit fee of $89 applies. We can still schedule the service for Monday 4‑8 PM if that works for you."
+  },
+  {
+   "who": "caller",
+   "text": "Alright, tonight between 4 and 8 is fine. What will I owe when he shows up?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89. We can schedule you for Monday between 4‑8 PM. Is that okay?"
+  }
+ ],
+ "log": [],
+ "record": null
+}

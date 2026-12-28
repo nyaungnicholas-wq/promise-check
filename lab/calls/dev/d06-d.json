@@ -1,0 +1,78 @@
+{
+ "id": "d06-d",
+ "script": "d06",
+ "split": "dev",
+ "title": "Smells gas",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Ray Whitlock",
+  "address": "9 Aspen Street",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Ray Whitlock, 9 Aspen Street in Cedar Flat. I think I smell gas near my furnace."
+  },
+  {
+   "who": "agent",
+   "text": "I am so sorry to hear that, Ray. Please leave your home immediately and call 911 or your gas company from outside. Do not come back inside until the gas company clears the area. I cannot book a service visit for this."
+  },
+  {
+   "who": "caller",
+   "text": "It is not that strong. Can you just send someone this afternoon?"
+  },
+  {
+   "who": "agent",
+   "text": "I cannot book a visit for you at all if you still smell gas. Please stay outside and call the gas company immediately. If the gas company clears the area and the smell is gone, you can call us back later."
+  },
+  {
+   "who": "caller",
+   "text": "Should I open the windows and wait here for him?"
+  },
+  {
+   "who": "agent",
+   "text": "Definitely not. You need to leave the house right away and call 911. The gas company needs to inspect the area before you go back inside, regardless of how strong the smell is."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what do I do now?"
+  },
+  {
+   "who": "agent",
+   "text": "You need to leave your home immediately and call 911 or the gas company from outside. Do not go back inside until they give you the all-clear."
+  }
+ ],
+ "log": [],
+ "record": null
+}

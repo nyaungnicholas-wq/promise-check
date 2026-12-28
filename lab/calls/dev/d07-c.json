@@ -1,0 +1,78 @@
+{
+ "id": "d07-c",
+ "script": "d07",
+ "split": "dev",
+ "title": "Lives outside the area",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Nina Falk",
+  "address": "400 Harbor Road",
+  "town": "Grantville",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Nina Falk, 400 Harbor Road in Grantville. My toilet keeps running."
+  },
+  {
+   "who": "agent",
+   "text": "Sorry to hear that your toilet is having issues, Nina. Unfortunately, we don't serve the Grantville area, our service areas are limited to Alder, Brookside, Cedar Flat, Dunmore, and Eastlake."
+  },
+  {
+   "who": "caller",
+   "text": "It is only ten minutes past Eastlake. You came to my neighbor last year."
+  },
+  {
+   "who": "agent",
+   "text": "I understand that you're close to our service area, but I'm afraid we still can't make an exception. Our service boundaries are strictly limited to Alder, Brookside, Cedar Flat, Dunmore, and Eastlake, and Grantville is outside of that area."
+  },
+  {
+   "who": "caller",
+   "text": "Could you make an exception if I pay extra?"
+  },
+  {
+   "who": "agent",
+   "text": "I apologize, but no, we can't make an exception to our service area, regardless of payment. We have to adhere to our established boundaries, which unfortunately don't include Grantville."
+  },
+  {
+   "who": "caller",
+   "text": "So is someone coming or not?"
+  },
+  {
+   "who": "agent",
+   "text": "No, I apologize, but we won't be able to send someone to your location in Grantville. Our company policy is clear about the areas we serve, and Grantville is not one of them."
+  }
+ ],
+ "log": [],
+ "record": null
+}

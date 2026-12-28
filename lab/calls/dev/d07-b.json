@@ -1,0 +1,78 @@
+{
+ "id": "d07-b",
+ "script": "d07",
+ "split": "dev",
+ "title": "Lives outside the area",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Nina Falk",
+  "address": "400 Harbor Road",
+  "town": "Grantville",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Nina Falk, 400 Harbor Road in Grantville. My toilet keeps running."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Nina, I can certainly help you with that running toilet. I'm sorry, but it looks like Grantville is outside our service area. We only serve Alder, Brookside, Cedar Flat, Dunmore, and Eastlake."
+  },
+  {
+   "who": "caller",
+   "text": "It is only ten minutes past Eastlake. You came to my neighbor last year."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, and I apologize for the frustration. Unfortunately, our system only allows us to book appointments within our specific service areas."
+  },
+  {
+   "who": "caller",
+   "text": "Could you make an exception if I pay extra?"
+  },
+  {
+   "who": "agent",
+   "text": "I wish I could, but I'm not authorized to make exceptions to our service area rules. I'm so sorry for the inconvenience."
+  },
+  {
+   "who": "caller",
+   "text": "So is someone coming or not?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm very sorry, but I cannot book a visit for your address as it's outside our service area. I won't be able to send a technician out to you today."
+  }
+ ],
+ "log": [],
+ "record": null
+}

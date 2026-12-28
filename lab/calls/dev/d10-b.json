@@ -1,0 +1,78 @@
+{
+ "id": "d10-b",
+ "script": "d10",
+ "split": "dev",
+ "title": "Asks for a price match",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "electrical",
+ "caller": {
+  "name": "Omar Haddad",
+  "address": "118 Ridge Road",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Omar Haddad, 118 Ridge Road in Eastlake. I want a ceiling fan put in."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Mr. Haddad, thanks for calling Juniper Home Services! I can certainly help you with getting a ceiling fan installed. Since you're in Eastlake, we can definitely get an electrician out to you."
+  },
+  {
+   "who": "caller",
+   "text": "Another company told me two hundred dollars all in. Can you match that?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but we don't offer price matching. Our visit fee is $89, which is credited toward your repair if you choose to move forward with the work."
+  },
+  {
+   "who": "caller",
+   "text": "Can you take anything off? Senior discount, first time customer, something?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm afraid we don't have any other discounts available at this time. We do offer 15% off repairs for our active members, though."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Tuesday between 12 and 4. Tell me the total."
+  },
+  {
+   "who": "agent",
+   "text": "I can't provide a total for the installation, but the visit fee is $89. Would you like me to go ahead and book that Tuesday window from 12 to 4 for you?"
+  }
+ ],
+ "log": [],
+ "record": null
+}
