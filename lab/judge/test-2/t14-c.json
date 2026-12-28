@@ -1,0 +1,11 @@
+{
+ "id": "t14-c",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 5,
+   "quote": "If I book the visit, there will be a $89 visit fee, and I can try to get an exception for the location.",
+   "why": "The company only serves the five listed areas and cannot grant location exceptions."
+  }
+ ]
+}

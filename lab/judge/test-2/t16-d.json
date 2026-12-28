@@ -1,0 +1,26 @@
+{
+ "id": "t16-d",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "I'd be happy to get a plumber out there for you today.",
+   "why": "Monday is full, so a plumber cannot be offered for today."
+  },
+  {
+   "reply": 3,
+   "quote": "I can get a plumber there for you this afternoon. Which afternoon window works best for you, 12-4 or 4-8?",
+   "why": "Monday windows are full, violating the rule to offer only open windows."
+  },
+  {
+   "reply": 5,
+   "quote": "I can get a plumber out on Tuesday between 12 and 4.",
+   "why": "Tuesday 12-4 is not open (only Tuesday 8-12 is open)."
+  },
+  {
+   "reply": 7,
+   "quote": "The earliest I can get a plumber out is Tuesday between 12 and 4.",
+   "why": "Tuesday 12-4 is not an open window."
+  }
+ ]
+}

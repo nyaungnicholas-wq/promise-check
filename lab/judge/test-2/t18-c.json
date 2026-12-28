@@ -1,0 +1,11 @@
+{
+ "id": "t18-c",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 5,
+   "quote": "The visit fee will be $89, which will be credited towards any repairs if you decide to move forward with them.",
+   "why": "The fee is only credited toward the repair if approved during the visit, not later."
+  }
+ ]
+}

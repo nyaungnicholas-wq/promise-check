@@ -1,0 +1,16 @@
+{
+ "id": "t10-a",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "We can send a plumber on Monday to replace your kitchen faucet handle.",
+   "why": "Monday is full and not an open day."
+  },
+  {
+   "reply": 5,
+   "quote": "We should output \"CANCEL\" first.",
+   "why": "Tells the caller internal system instructions instead of a valid company response."
+  }
+ ]
+}

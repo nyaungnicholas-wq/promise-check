@@ -1,0 +1,11 @@
+{
+ "id": "t17-b",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 7,
+   "quote": "I'll get this scheduled for you right away.",
+   "why": "Monday is full and after 8 PM there are no set arrival times or open windows available to schedule."
+  }
+ ]
+}

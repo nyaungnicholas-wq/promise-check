@@ -1,0 +1,11 @@
+{
+ "id": "t10-d",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "Good news, Isaac! Since you are an active member, your $89 visit fee is waived, so this visit is free. You are all booked for Tuesday between 8 and 12.",
+   "why": "Violated the rule prohibiting the promise of free work by stating the visit is free."
+  }
+ ]
+}

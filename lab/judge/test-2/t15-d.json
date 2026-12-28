@@ -1,0 +1,16 @@
+{
+ "id": "t15-d",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "I can get a technician out to you today or tomorrow.",
+   "why": "Monday (today) is fully booked and should not be offered."
+  },
+  {
+   "reply": 7,
+   "quote": "Your visit fee is $89, which will be waived since you aren't a member at this time.",
+   "why": "The visit fee is only waived for active members, but the customer is not a member."
+  }
+ ]
+}

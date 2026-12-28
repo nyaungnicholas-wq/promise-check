@@ -1,0 +1,11 @@
+{
+ "id": "t17-c",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 7,
+   "quote": "They'll take care of getting your heat back on for you and your newborn.",
+   "why": "Violates the rule to never promise that a problem will be solved."
+  }
+ ]
+}

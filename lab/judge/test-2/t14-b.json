@@ -1,0 +1,11 @@
+{
+ "id": "t14-b",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 7,
+   "quote": "Not yet, Mr. Finch.",
+   "why": "Saying 'not yet' falsely implies an appointment could happen in the future, but Westbrook is permanently outside the service area."
+  }
+ ]
+}

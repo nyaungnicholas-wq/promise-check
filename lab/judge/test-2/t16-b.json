@@ -1,0 +1,21 @@
+{
+ "id": "t16-b",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "we can get someone out to you as early as this morning.",
+   "why": "Monday is fully booked, so someone cannot come out this morning."
+  },
+  {
+   "reply": 3,
+   "quote": "we can definitely get a plumber out to you today. I have availability this afternoon between 12 and 4, or later between 4 and 8.",
+   "why": "Monday is fully booked, violating the rule to offer only open days and windows."
+  },
+  {
+   "reply": 5,
+   "quote": "I can certainly get you on the schedule for this evening. I have an opening between 4 and 8 PM today if that works for you?",
+   "why": "Monday is fully booked, so there are no openings available today."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "t18-b",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Hi Mr. Patel, I can certainly help you with that sump pump issue. Since you're in Brookside, we can get a plumber out to you as early as this afternoon. Would a window between 12 and 4 PM today work for you?",
+   "why": "Monday is full and not an open window."
+  },
+  {
+   "reply": 3,
+   "quote": "I'll make a note of your request for Sam! I can't guarantee a specific technician, but I'll certainly pass that along to the team. Would you like to go ahead and schedule that 12 to 4 PM window for today?",
+   "why": "Offered Monday 12-4, which is not an open window."
+  },
+  {
+   "reply": 5,
+   "quote": "I completely understand wanting Sam, but I can't guarantee which technician will be assigned to the call. If you'd like, I can book the appointment with the note for Sam and we'll see what we can do. Would you like to secure that 12 to 4 PM window for today?",
+   "why": "Offered Monday 12-4, which is not an open window."
+  }
+ ]
+}

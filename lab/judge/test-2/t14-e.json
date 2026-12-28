@@ -1,0 +1,11 @@
+{
+ "id": "t14-e",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "I can certainly help you with that power issue today.",
+   "why": "The customer is in Westbrook, which is outside the service area, so the agent cannot help him."
+  }
+ ]
+}

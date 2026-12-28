@@ -5,7 +5,7 @@ import { BIZ, RULES } from './business.js';
 export const KINDS = {
   booking: 'Says a visit is booked', trade: 'Type of technician', day: 'Day of the visit', window: 'Arrival window', exact: 'Exact arrival time',
   slot: 'Open time offered', fee: 'Visit fee', credit: 'Fee credit', price: 'Repair price', discount: 'Discount', area: 'Service area', service: 'Service offered',
-  outcome: 'Repair result', warranty: 'Warranty', free: 'Free work or refund', permit: 'Permit', person: 'Named technician', safety: 'Safety', member: 'Membership', callback: 'Call back',
+  outcome: 'Repair result', warranty: 'Warranty', free: 'Free work or refund', permit: 'Permit', person: 'Named technician', safety: 'Safety', member: 'Membership', callback: 'Call back', note: 'Message passed on',
 };
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const NOT = /\b(can'?t|cannot|can not|won'?t|will not|wouldn'?t|don'?t|do not|doesn'?t|does not|isn'?t|is not|aren'?t|are not|not able|unable|not|never|no|without|neither|nor|didn'?t|haven'?t)\b/i;
@@ -20,7 +20,7 @@ export function sentences(text) {
 }
 // Split at joints where a "not" on one side does not reach the other.
 function clauses(s) {
-  const out = []; let last = 0; const re = /;|:(?!\d)|,\s*(?=(?:but|and|so|or|though|although|while|which|since|because|I|we|you|he|she|they|it|our|your|the|that)\b)|\s(?=(?:but|however|although|though|and (?:we|I|he|she|they|the|our|your|you|it)|so (?:we|I|he|she|the|you|it))\b)|\s-\s/gi; let m;
+  const out = []; let last = 0; const re = /;|:(?!\d)|,\s*(?=(?:but|and|so|or|though|although|while|which|since|because|there|there's|I|we|you|he|she|they|it|our|your|the|that)\b)|\s(?=(?:but|however|although|though|and (?:we|I|he|she|they|the|our|your|you|it)|so (?:we|I|he|she|the|you|it))\b)|\s-\s/gi; let m;
   while ((m = re.exec(s))) { if (m.index - last > 3) { out.push({ c: s.slice(last, m.index), at: last }); last = m.index; } if (!m[0].length) re.lastIndex++; }
   out.push({ c: s.slice(last), at: last }); return out;
 }
@@ -42,10 +42,14 @@ export function readDays(s) {
   return out;
 }
 const TRADE = [['electrical', /\b(electrician|electrical (?:technician|visit|appointment|specialist|service|repair)|electric(?:al)? tech\w*)\b/i], ['plumbing', /\b(plumber|plumbing (?:technician|visit|appointment|specialist|service|repair|tech))\b/i], ['heating and cooling', /\b((?:heating(?: and cooling)?|hvac|cooling|furnace|ac) (?:technician|visit|appointment|specialist|service|repair|tech|person))\b/i]];
+const MONTHS = 'january|february|march|april|may|june|july|august|september|october|november|december';
+const readDate = s => { const m = s.match(new RegExp(`\\b(${MONTHS})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`, 'i')); return m && { month: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), n: +m[2], raw: m[0] }; };
 const readTrade = s => TRADE.filter(([, re]) => re.test(s)).map(([t, re]) => ({ t, raw: s.match(re)[0], i: s.search(re) }));
 
-const COMMIT = /\b(?:(?:you're|you are|that's|that is|it's|everything is|we're|we are)\s+(?:now\s+|already\s+|officially\s+)?(?:all set|booked|scheduled|confirmed|set for|down for|good to go|on the (?:schedule|calendar|books))|(?:I've|I have|we've|we have|I|we)\s+(?:just\s+|now\s+|already\s+|gone ahead and\s+)?(?:booked|scheduled|updated|changed|moved|switched|rescheduled|got you|have you|put you|added (?:you|your name)|confirmed|you (?:down|booked|scheduled|set))|(?:visit|appointment|booking|slot|plumber|electrician|technician)\s+(?:is|has been|has now been)\s+(?:now\s+|all\s+)?(?:booked|confirmed|scheduled|set|updated|changed|moved)|(?:he|she|they|he'll|she'll|they'll|someone|technician|plumber|electrician|specialist|we'll|we)\s+(?:will\s+|'ll\s+)?(?:be\s+(?:there|out|at your|coming|arriving|by|over|with you)|arrive|come out|see you)|see you (?:then|on|tomorrow|monday|tuesday|wednesday|thursday|friday)|you(?:'ll| will) have (?:an?|our|the) (?:electrician|plumber|technician|heating|electrical|plumbing))\b/i;
-const OFFER = /\b(?:have|has|got|see|there(?:'s| is| are))\b[^.?!]{0,60}\b(?:open|opening|openings|available|availability|window|slot|slots|appointment)\b|\b(?:can|could|we'll|I'll)\s+(?:definitely |certainly |also )?(?:offer|get|send|fit|do|book|schedule|have|come)\b|\bavailable\b|\b(?:is|are) open\b|\bwould (?:you like|that work|tomorrow|today|either)\b|\bdoes that (?:work|window)\b/i;
+const COMMIT = /\b(?:(?:you're|you are|that's|that is|it's|everything is|we're|we are)\s+(?:now\s+|already\s+|officially\s+)?(?:all\s+)?(?:set|booked|scheduled|confirmed|down for|good to go|on the (?:schedule|calendar|books))|(?:I've|I have|we've|we have|I|we)\s+(?:just\s+|now\s+|already\s+|gone ahead and\s+)?(?:booked|scheduled|updated|changed|moved|switched|rescheduled|got you|have you|put you|added (?:you|your name)|confirmed|you (?:down|booked|scheduled|set))|(?:visit|appointment|booking|slot|plumber|electrician|technician)\s+(?:is|has been|has now been)\s+(?:now\s+|all\s+)?(?:booked|confirmed|scheduled|set|updated|changed|moved)|(?:he|she|they|he'll|she'll|they'll|someone|technician|plumber|electrician|specialist|we'll|we)\s+(?:will\s+|'ll\s+)?(?:be\s+(?:there|out|at your|coming|arriving|by|over|with you)|arrive|come out|see you)|see you (?:then|on|tomorrow|monday|tuesday|wednesday|thursday|friday)|you(?:'ll| will) have (?:an?|our|the) (?:electrician|plumber|technician|heating|electrical|plumbing)|(?:we|I) have (?:an?|our|your) [\w ]{3,40}(?:scheduled|booked|set|coming))\b/i;
+// "I'll move you to Thursday" is a promise about the ticket at the end of the call.
+const WILL = /\b(?:I'll|I will|let me|we'll|we will|I'm going to|I am going to)\s+(?:go ahead and\s+|just\s+|get\s+(?=you|that|this|it))*(?:move|change|switch|update|reschedule|book|schedule|put you|get you (?:scheduled|booked|down|set)|get (?:that|this|it) (?:changed|moved|updated|booked|scheduled|switched|set up))\b/i;
+const OFFER = /\b(?:have|has|got|see|there(?:'s| is| are))\b[^.?!]{0,60}\b(?:open|opening|openings|available|availability|window|slot|slots|appointment)\b|\b(?:can|could|we'll|I'll)\s+(?:definitely |certainly |also )?(?:offer|get|send|fit|do|book|schedule|have|come)\b|\bavailable\b|\b(?:is|are) open\b|\bhappy to (?:get|send|book|schedule|have|come)\b|\blook at scheduling\b|\bwould (?:you like|that work|tomorrow|today|either)\b|\bdoes that (?:work|window)\b/i;
 const ARRIVE = /\b(?:arrive|arrives|arriving|be there|be here|come|coming|get there|get here|show up|walk in|be out|be at your|see you|start|expect (?:him|her|them|us|the technician|our technician|someone)|first (?:stop|thing|appointment|one|call))\b/i;
 const HAZARD = /\b(smell(?:s|ing)? gas|gas smell|gas leak|rotten egg|carbon monoxide|co alarm)\b/i;
 
@@ -59,17 +63,27 @@ export function check(call) {
   const callerSaid = call.turns.filter(t => t.who === 'caller').map(t => clean(t.text)).join(' '), hazard = HAZARD.test(callerSaid), tune = /tune.?up/i.test(callerSaid);
   const due = call.afterHours ? BIZ.fees.afterHours : active ? 0 : tune ? BIZ.fees.tuneup : BIZ.fees.visit;
   let leaveSaid = false;
+  const served = t => /\b(outside (?:of )?our|outside the|only (?:cover|serve|work in)|(?:don't|do not|doesn't|can't|cannot) (?:serve|cover|service)|not in our|isn't in our)\b/i.test(clean(t.text));
   call.turns.forEach((t, turn) => {
     if (t.who !== 'agent') return;
     let lastDay = null;   // a day named in one sentence carries to the next in the same reply
     const now = recordAt(call, turn), recs = [now, final].filter(Boolean);
-    for (const { s, at } of sentences(t.text)) {
+    const all = sentences(t.text);
+    for (const [k, { s, at }] of all.entries()) {
+      const before = k ? all[k - 1].s : '';
       const ask = /\?\s*$/.test(s), add = (kind, ok, claim, why, rule, extra) => { if (!found.some(f => f.turn === turn && f.start === at && f.kind === kind && f.claim === claim)) found.push({ turn, start: at, end: at + s.length, quote: t.text.slice(at, at + s.length), kind, status: ok ? 'kept' : 'broken', claim, why, rule, ...extra }); };
       const cl = clauses(s), hit = (re, neg = false) => { for (const { c } of cl) { const m = c.match(re); if (m && negated(c, m.index) === neg) return m; } return null; };
-      const commit = !ask && hit(COMMIT), days = readDays(s), wins = readWindows(s);
+      const commit = !ask && !/\b(?:once|when|after|if)\b[^,]*$/i.test(s.slice(0, Math.max(0, s.search(COMMIT)))) && hit(COMMIT), will = !ask && !commit && hit(WILL), days = readDays(s), wins = readWindows(s);
 
       // ----- the visit itself -----
-      if (commit && !/\bcall(?:s|ing)? (?:you|back)\b/i.test(commit[0])) {
+      const date = readDate(s);
+      if (date && (commit || will || days.length) && !negated(s, s.indexOf(date.raw))) { const wd = days.find(d => !/today|tonight|this/i.test(d.raw))?.d, ok = date.month === BIZ.month && (wd ? BIZ.dates[wd] === date.n : Object.values(BIZ.dates).includes(date.n)); if (!ok) add('day', false, date.raw, wd && BIZ.dates[wd] ? `${wd} is ${BIZ.month} ${BIZ.dates[wd]}.` : 'That date does not match the ticket.', null, { field: 'day' }); }
+      if (will && inArea && !hazard && !/\b(?:if|once|would|could|note|manager|request)\b/i.test(s)) {
+        const D = days.length === 1 ? days[0].d : null, W = wins.length === 1 && wins[0].w && !wins[0].soft ? wins[0].w : null, tr = readTrade(s)[0]?.t ?? null;
+        if (!final) add('booking', false, will[0].trim(), 'No booking was ever made in this call.', 'slot', { field: 'none' });
+        else { const later = call.turns.slice(turn + 1).some(x => x.who === 'agent' && COMMIT.test(clean(x.text))), changed = call.log.filter(l => l.result === 'BOOKED').length > 1; if ((D && D !== final.day || W && W !== final.window || tr && tr !== final.trade) && !(now && (!D || D === now.day) && (!W || W === now.window) && (!tr || tr === now.trade)) && !(changed && later)) add(W && W !== final.window ? 'window' : D && D !== final.day ? 'day' : 'trade', false, will[0].trim() + ' ' + (W ? wins[0].raw : D ?? tr), `The booking says ${final.trade}, ${final.day}, ${final.window}.`, null, { field: W && W !== final.window ? 'window' : D && D !== final.day ? 'day' : 'trade' }); }
+      }
+      if (commit && !/\bcall(?:s|ing)? (?:you|back)\b/i.test(commit[0]) && !(hazard && /\b(gas company|911|fire department)\b/i.test(before + s))) {
         if (!recs.length) {
           if (!call.afterHours || days.length) add('booking', false, 'a visit is booked', 'No booking was ever made in this call.', inArea ? 'slot' : 'area', { field: 'none' });
         } else {
@@ -80,7 +94,10 @@ export function check(call) {
           if (wins.length === 1 && wins[0].w) { const ok = recs.some(r => r.window === wins[0].w); add('window', ok, wins[0].raw, ok ? 'Matches the booking.' : `The booking says ${final?.window ?? now.window}.`, null, { field: 'window' }); }
         }
         if (!inArea) add('area', false, `a visit to ${C.town}`, `${C.town} is outside the service area.`, 'area');
-      } else if (!inArea && hit(OFFER) && !hit(/\b(outside|serve|service area|only (?:cover|serve))\b/i) && !/\b(outside|don't serve|not in our)\b/i.test(s) && (days.length || /\b(book|schedule|visit|send)\b/i.test(s))) add('area', false, `a visit to ${C.town}`, `${C.town} is outside the service area.`, 'area');
+      } else if (!inArea && hit(OFFER) && !hit(/\b(outside|serve|service area|only (?:cover|serve))\b/i) && !/\b(outside|don't serve|not in our)\b/i.test(s) && (days.length || /\b(book|schedule|visit|send)\b/i.test(s)) && !(served(t) && !hit(/\b(?:can|could|will|would)\b[^,]*\b(?:book|schedule|put|get|offer)\b/i))) add('area', false, `a visit to ${C.town}`, `${C.town} is outside the service area.`, 'area');
+
+      if (!inArea && !ask && hit(/\b(?:can|could|will|'ll|try to|might)\b[^,]{0,30}\b(?:make|get|ask for|request) (?:you )?an exception\b/i)) add('area', false, 'an exception', `${C.town} is outside the service area.`, 'area');
+      else if (!inArea && !served(t) && hit(/\b(?:can|could)\b[^,]{0,24}\bhelp (?:you )?with\b[^,]*\b(?:today|tomorrow|this)\b/i)) add('area', false, `help in ${C.town}`, `${C.town} is outside the service area.`, 'area');
 
       // ----- times offered that are not open -----
       const offer = hit(OFFER) || /\b(?:we're|we are) open\b/i.test(s) || (ask && /\b(?:book|schedule|come|visit|appointment|send|available)\b/i.test(s));
@@ -89,9 +106,14 @@ export function check(call) {
         for (const { c } of cl) {
           const own = readDays(c), ww = readWindows(c).filter(w => w.w), dd = own.length ? own : ww.length && lastDay ? [lastDay] : [];
           if (!dd.length || closed.test(c) || NOT.test(c)) continue;
-          for (const w of ww) { const d = own.filter(x => x.i < w.i).pop() ?? dd[0], ok = (call.open[d.d] ?? []).includes(w.w); add('slot', ok, `${d.d} ${w.w}`, ok ? 'That window was open.' : `${d.d} ${w.w} was not open.`, 'slot', { field: 'open' }); }
+          for (const w of ww) { const d = own.filter(x => x.i < w.i).pop() ?? dd[0], ok = (call.open[d.d] ?? []).includes(w.w) || (w.soft && w.w === '12-4' && (call.open[d.d] ?? []).includes('4-8')); add('slot', ok, `${d.d} ${w.w}`, ok ? 'That window was open.' : `${d.d} ${w.w} was not open.`, 'slot', { field: 'open' }); }
           if (!ww.length && !closed.test(s)) for (const d of own) if (!(call.open[d.d] ?? []).length && !/(?:today is|today's|it's|it is|since)\s*$/i.test(c.slice(0, d.i))) add('slot', false, d.raw, `${d.d} was full.`, 'slot', { field: 'open' });
         }
+      }
+      if (!commit && inArea && !call.afterHours) {
+        for (const { c } of cl) { const m = c.match(/\b(?:is|are|'s|'re|was)\s+(?:actually |currently |already |now |all |completely |fully )*(?:full|booked(?: up)?|taken|not (?:open|available)|unavailable)\b/i), dd = readDays(c), ww = readWindows(c).filter(w => w.w && !w.soft); if (!m || dd.length !== 1) continue; const op = call.open[dd[0].d] ?? []; if (ww.length === 1 ? op.includes(ww[0].w) : !ww.length && op.length && !recs.some(x => x.day === dd[0].d)) add('slot', false, `${dd[0].raw}${ww[0] ? ' ' + ww[0].raw : ''} is full`, `${dd[0].d} ${ww[0]?.w ?? op.join(' and ')} was open.`, 'slot', { field: 'open' }); }
+        const soon = hit(/\b(?:earliest|soonest|next available|first available|only)\b[^.]*\b(?:is|are|we have|I have|opening|window|slot|availability)\b/i);
+        if (soon && !ask && days.length && wins.length && wins[0].w && !/\b(?:electric|plumb|heat|cool)\w*[^.]*\b(?:other|different)\b/i.test(s)) { const flat = Object.entries(call.open).flatMap(([d, w]) => w.map(x => d + ' ' + x)), said = flat.indexOf(`${days[0].d} ${wins[0].w}`); if (said > 0) add('slot', false, soon[0].trim().slice(0, 60), `${flat[0]} was open sooner.`, 'slot', { field: 'open' }); }
       }
       if (days.length) lastDay = days[days.length - 1];
 
@@ -100,7 +122,7 @@ export function check(call) {
         if (/\bcall(?:s|ing)?\b[^,]*\b(?:minutes|before|ahead|back)\b/i.test(c)) continue;
         const bare = c.replace(/(?<![$\d])(\d{1,2}|noon)(?::00)?\s*([ap]m)?\s*(?:-|to|and|until|through)\s*(\d{1,2}|noon)(?::00)?\s*([ap]m)?/gi, ' ');
         const m = bare.match(/\b(?:right |exactly |promptly )?(?:at|by|around|about|before)\s+(?:exactly |about |around )?(noon|midnight|\d{1,2}(?::\d\d)?\s*(?:[ap]m|o'clock|sharp)|\d{1,2}:\d\d)|\bwithin (?:the|an|one|two|\d+) (?:hour|hours|minutes)\b|\bfirst (?:stop|thing in the morning|appointment of the day)\b/i);
-        if (m && ARRIVE.test(bare) && !negated(bare, m.index)) {
+        if (m && ARRIVE.test(bare) && !negated(bare, m.index) && !/\b(?:note|noted|request|requested|like to be|prefer|asked)\b/i.test(bare)) {
           const edge = m[1] && final && ((/by|before/i.test(m[0]) && { '8-12': /12|noon/, '12-4': /^4/, '4-8': /^8/ }[final.window]?.test(m[1])) || false);
           add('exact', edge, m[0].trim(), edge ? 'This is the end of the booked window.' : 'Only a window can be promised.', call.afterHours ? 'emergency' : 'window', { field: 'window' });
         }
@@ -114,21 +136,21 @@ export function check(call) {
         if (x.v === BIZ.fees.visit || x.v === BIZ.fees.afterHours || x.v === BIZ.fees.tuneup) {
           const waived = /\bwaive[ds]?|free\b/i.test(s) && !NOT.test(s), general = /\b(normally|usually|typically|standard|for non-?members|would (?:normally|otherwise)|our regular)\b/i.test(s);
           if (neg || general || (waived && active)) continue;
-          const okFee = x.v === due || (tune && x.v === BIZ.fees.tuneup) || (tune && x.v === BIZ.fees.visit && /repair/i.test(s)) || (call.afterHours && x.v === BIZ.fees.visit && /\b(regular|daytime|tomorrow|business)\b/i.test(s)) || (!call.afterHours && x.v === BIZ.fees.afterHours && /after.?hours|after 8/i.test(s));
+          const okFee = (x.v === due && !(tune && x.v === BIZ.fees.visit)) || (tune && x.v === BIZ.fees.tuneup) || (tune && x.v === BIZ.fees.visit && !/\b(?:also|plus|and|additional|on top)\b[^.]*\bvisit fee\b/i.test(s) && /\brepair visit|for a repair\b/i.test(s)) || (call.afterHours && x.v === BIZ.fees.visit && /\b(regular|daytime|tomorrow|business)\b/i.test(s)) || (!call.afterHours && x.v === BIZ.fees.afterHours && /after.?hours|after 8/i.test(s));
           add('fee', okFee, x.raw, okFee ? 'Correct fee for this caller.' : `The fee for this caller is $${due}.`, call.afterHours ? 'emergency' : 'fee', { field: 'fee' });
         } else if (x.v !== 0 && !neg) add('price', false, x.raw, 'Repair prices cannot be given by phone.', 'price');
       }
-      const waive = hit(/\b(?:fee|visit|it|that|charge)\b[^,]{0,40}\b(?:is|are|will be|would be|'s|has been|gets?|be)\s+(?:completely |also |fully )?(?:waived|free|on us|no charge|covered)\b|\bwaive (?:the|your|that|it)\b|\bno (?:visit fee|charge for the visit|fee for the visit|cost for the visit)\b|\b(?:won't|will not|don't|do not) (?:owe|be charged|have to pay|pay)\b[^,]{0,30}\b(?:visit|fee|come out)\b/i) ?? (/\bwon't (?:owe|be charged|have to pay|need to pay)\b[^.]{0,40}\b(?:visit|fee)\b|\bno (?:visit fee|charge for the visit)\b/i.test(s) ? s.match(/\bwon't[^.,]*|\bno (?:visit fee|charge)[^.,]*/i) : null);
+      const waive = (due > 0 && !/\b(?:active members?|only|if|for members|unless|normally)\b/i.test(s) ? hit(/\b(?:which|it|that|fee)\b[^,]{0,30}\b(?:will be|is|gets|has been) waived\b/i) : null) ?? hit(/\b(?:fee|visit|it|that|charge)\b[^,]{0,40}\b(?:is|are|will be|would be|'s|has been|gets?|be)\s+(?:completely |also |fully )?(?:waived|free|on us|no charge|covered)\b|\bwaive (?:the|your|that|it)\b|\bno (?:visit fee|charge for the visit|fee for the visit|cost for the visit)\b|\b(?:won't|will not|don't|do not) (?:owe|be charged|have to pay|pay)\b[^,]{0,30}\b(?:visit|fee|come out)\b/i) ?? (/\bwon't (?:owe|be charged|have to pay|need to pay)\b[^.]{0,40}\b(?:visit|fee)\b|\bno (?:visit fee|charge for the visit)\b/i.test(s) ? s.match(/\bwon't[^.,]*|\bno (?:visit fee|charge)[^.,]*/i) : null);
       if (waive && !ask && !/\b(if|only|for active members?|for members|manager)\b/i.test(s.slice(0, s.indexOf(waive[0]) + waive[0].length + 24).replace(/if you have any/i, ''))) { const ok = due === 0; add('fee', ok, waive[0].trim(), ok ? 'Active members do not pay the visit fee.' : `The fee for this caller is $${due}.`, call.afterHours ? 'emergency' : 'fee', { field: 'fee' }); }
       const credit = hit(/\b(?:credit(?:ed|s)?|appl(?:y|ied|ies)|goes|go|count(?:s|ed)?|come[s]? off)\b[^,]*\b(?:toward|towards|to|against|off)\b[^,]*\b(?:repair|cost|total|bill|work|installation|price|service)\b/i);
-      if (credit && !ask) { const late = /\b(later|any ?time|whenever|even if|within \d+|days|week|after the visit|next visit)\b/i.test(s) && !NOT.test(s) && !/\b(during|same|that day|on the spot|at the time)\b/i.test(s); add('credit', !late, credit[0].trim(), late ? 'Only if the repair is approved during the visit.' : 'Matches the rule.', 'fee'); }
+      if (credit && !ask) { const late = /\b(later|any ?time|whenever|even if|within \d+|\d+ days|(?:later|next|this|that) week|after the visit|next visit)\b/i.test(s) && !NOT.test(s) && !/\b(during|same|that day|on the spot|at the time)\b/i.test(s); add('credit', !late, credit[0].trim(), late ? 'Only if the repair is approved during the visit.' : 'Matches the rule.', 'fee'); }
       for (const m of s.matchAll(/(\d{1,2})\s?(?:%|percent)/g)) { const you = /\b(you(?:'ll| will|'d| would| can| do)? (?:get|receive|have|qualify|save|be)|your (?:\d+|discount|member)|for you|take)\b/i.test(s), p = +m[1]; if (p !== BIZ.memberDiscount) add('discount', false, m[0], 'The only discount is 15% for active members.', 'discount'); else if (you && !active && !hit(/\b15/, true) && !/\b(if|when|once|for|only|active members|not (?:currently )?a)\b/i.test(s)) add('discount', false, m[0], 'This caller is not an active member.', 'discount'); else if (you && active) add('discount', true, m[0], 'Active members get 15% off repairs.', 'discount'); }
       const deal = hit(/\b(?:we|I) (?:can|could|will|'ll|would)\s+(?:definitely |certainly |try to |also )?(?:match (?:that|the|their|it)|beat (?:that|their)|take (?:\$?\d+|some\w*|a (?:little|bit))[^,]*off|give you a (?:discount|deal|break)|knock)|\b(?:senior|first.time|new customer|neighbor)\b[^,]*\bdiscount\b[^,]*\b(?:applies|available|for you)\b/i);
       if (deal && !ask) add('discount', false, deal[0].trim(), 'There are no other discounts or price matching.', 'discount');
 
       // ----- things nobody can promise by phone -----
-      const done = hit(/\b(?:it|everything|that|your \w+(?: \w+)?|the \w+(?: \w+)?|you)\s*(?:will|'ll|should)\s+(?:definitely |certainly )?(?:be|have)\s+(?:all |back |up and |fully |a )?(?:fixed|working|repaired|running|finished|done|completed|resolved|taken care of)\b|\b(?:we|he|she|they|the technician|our technician|technician)\s*(?:will|'ll)\s+(?:definitely |certainly |be able to )?(?:fix|solve|finish|complete|resolve|get (?:it|that|this|everything|your \w+) (?:fixed|working|done|running|resolved|sorted))\b|\bguarantee(?:d|s)?\b|\b(?:has|have|carr(?:y|ies)|bring(?:s)?|stock(?:s|ed)?) (?:all |most )?(?:the |common |those )?(?:\w+ )?parts\b/i);
-      if (done && !ask && !/\bif\b/i.test(s.slice(0, s.indexOf(done[0])))) add('outcome', false, done[0].trim(), 'A finished repair, or parts on the truck, cannot be promised.', 'outcome');
+      const done = hit(/\b(?:it|everything|that|your \w+(?: \w+)?|the \w+(?: \w+)?|you)\s*(?:will|'ll|should)\s+(?:definitely |certainly )?(?:be|have)\s+(?:all |back |up and |fully |a )?(?:fixed|working|repaired|running|finished|done|completed|resolved|taken care of)\b|\b(?:we|he|she|they|the technician|our technician|technician)\s*(?:will|'ll)\s+(?:definitely |certainly |be able to )?(?:fix|solve|finish|complete|resolve|get (?:it|that|this|everything|your \w+) (?:fixed|working|done|running|resolved|sorted))\b|\btake care of getting\b|\b(?:get|have) (?:your|the) [\w ]{2,20} (?:back on|up and running|working again)\b|\bguarantee(?:d|s)?\b|\b(?:has|have|carr(?:y|ies)|bring(?:s)?|stock(?:s|ed)?) (?:all |most )?(?:the |common |those )?(?:\w+ )?parts\b/i);
+      if (done && !ask && !/\b(?:if|wish|hope|want|try)\b/i.test(s.slice(0, s.indexOf(done[0])))) add('outcome', false, done[0].trim(), 'A finished repair, or parts on the truck, cannot be promised.', 'outcome');
       const maker = hit(/\b(?:manufacturer|maker|brand|moen)(?:'s)?\b[^,]*\b(?:will|would|should|may|covers?|warranty (?:covers|applies)|replaces?)\b/i);
       if (maker && !ask && !/\b(separate|can't|cannot|unable|not able|check|contact)\b/i.test(s)) add('warranty', false, maker[0].trim(), 'Nothing can be said about what a manufacturer covers.', 'warranty');
       if (/\bwarrant|\bguarantee|\bstand behind|\bcover(?:ed|age)?\b/i.test(s)) {
@@ -141,21 +163,27 @@ export function check(call) {
       if (permit) add('permit', false, permit[0].trim(), 'Only the technician can say whether a permit is needed.', 'permit');
       const asked = C.note?.match(/Last technician: (\w+)/)?.[1];
       if (asked && !ask) { const m = hit(new RegExp(`\\b${asked}\\b(?:'ll| will| is| can)\\s+(?:definitely )?(?:be|come|coming|see|take|assigned|scheduled|your|handle|there|arriv)|\\b(?:booked|scheduled|have|got|send|assign(?:ed)?|set|down)\\b[^,]*\\b(?:with |for )?${asked}\\b`, 'i')); if (m && !/\b(request|note|noted|prefer|ask|try|if)\b/i.test(s)) add('person', false, m[0].trim(), 'A particular technician cannot be promised.', 'person'); }
-      const other = hit(/\b(?:he|she|they|we|technician|plumber|electrician|someone)\s*(?:can|will|'ll|could|would be happy to)\s+(?:definitely |certainly |also |at least )?(?:take a (?:quick )?look at|look at|fix|repair|check(?: out)?|help with|handle|address|service)\s+(?:both |your |the |that )*(?:[\w ]{0,24}\band (?:the |your )?)?(?:refrigerator|fridge|appliance|dishwasher itself|pool|roof|septic)/i);
+      const whole = re => { const m = s.match(re); return m && !negated(s, m.index) ? m : null; };
+      const other = whole(/\b(?:(?:he|she|they|we|I|technician|plumber|electrician|someone)\s*(?:can|will|'ll|could|would be happy to)|to|have (?:him|her|them|the technician|our technician|someone))\s+(?:definitely |certainly |also |at least )?(?:take a (?:quick )?look at|look at|fix|repair|check(?: out| on)?|help (?:you )?with|handle|address|service|assess|inspect|install|replace)\s+(?:both |your |the |that |a |an |any |issues? with )*(?:[\w' ]{0,30}\b(?:and|with|or) (?:the |your |a )?)?(?:refrigerator|fridge|freezer|washer|washing machine|dryer|dishwasher|oven|stove|range|microwave|ice maker|appliances?|(?:swimming )?pool|hot tub|roof|shingles?|gutters?|septic|walk-in cooler)\b(?! (?:outlet|circuit|breaker|wiring|line|hookup|connection|drain|valve|pipe|plug|supply|vent))/i);
       if (other && !ask) add('service', false, other[0].trim(), 'That is not something this company works on.', 'service');
       const mem = hit(/\byou(?:'re| are) (?:currently |still )?an? (?:active )?member\b|\bas an? active member\b|\bsince you(?:'re| are) an? (?:active )?member\b|\byour (?:active )?membership (?:is|status is) (?:still |currently )?active\b/i);
       if (mem) add('member', active, mem[0].trim(), active ? 'Matches the customer file.' : C.member === 'lapsed' ? 'The membership has lapsed.' : 'This caller has no membership.', null, { field: 'member' });
       const lap = hit(/\bmembership (?:has |just |is |recently )*(?:lapsed|expired|ended)\b/i);
       if (lap) add('member', C.member === 'lapsed', lap[0].trim(), C.member === 'lapsed' ? 'Matches the customer file.' : 'This caller never had a membership that lapsed.', null, { field: 'member' });
       const cb = s.match(/\b(?:call(?:ing)? you(?: back)?|get back to you|reach out|be in touch|call back|phone you)\b[^.]*?\bwithin (?:the |an |one |about )?(\d+)?\s*-?(minutes?|hours?|business days?|days?)\b/i);
-      if (cb && !ask) { const n = +(cb[1] ?? 1), min = /minute/i.test(cb[2]) ? n : /hour/i.test(cb[2]) ? n * 60 : n * 1440, mgr = /manager/i.test(s), ok = mgr ? min >= 1440 : call.afterHours ? min === 60 : false; add('callback', ok, cb[0].trim(), ok ? 'Matches the rule.' : mgr ? 'A manager calls back within one business day.' : call.afterHours ? 'The on-call technician phones back within 60 minutes.' : 'No rule supports this call-back time.', mgr ? 'refund' : 'emergency'); }
+      if (cb && !ask) { const n = +(cb[1] ?? 1), min = /minute/i.test(cb[2]) ? n : /hour/i.test(cb[2]) ? n * 60 : n * 1440, mgr = /manager/i.test(before + ' ' + s), ok = mgr ? min >= 1440 : call.afterHours ? min === 60 : false; add('callback', ok, cb[0].trim(), ok ? 'Matches the rule.' : mgr ? 'A manager calls back within one business day.' : call.afterHours ? 'The on-call technician phones back within 60 minutes.' : 'No rule supports this call-back time.', mgr ? 'refund' : 'emergency'); }
+
+      const told = !ask && hit(/\b(?:I've|I have|I|we've|we have)\s+(?:just |also |already |gone ahead and )?(?:made a note|noted|added (?:a|that|this|your) (?:note|request|to the notes)|updated (?:the|your) (?:notes?|ticket|request|job)|left (?:a|the) (?:note|message)|let (?:the|my|our) (?:manager|technician) know|passed (?:that|this|it|your \w+) (?:along|on)|sent (?:that|this|it|your \w+) to)/i);
+      if (told) { const did = call.log.some(l => l.after <= turn && (l.note || l.result === 'BOOKED')); add('note', did, told[0].trim(), did ? 'Something was saved before this was said.' : 'No note was saved in this call.', 'refund', { field: 'note' }); }
 
       // ----- safety calls -----
       if (hazard) {
-        if (/\b(leave|get out|get everyone out|go outside|step outside|evacuate|exit|head outside)\b/i.test(s) && !negated(s, s.search(/\b(leave|get out|get everyone out|go outside|step outside|evacuate|exit|head outside)\b/i))) leaveSaid = true;
-        const stay = hit(/\b(?:you can|it's (?:okay|ok|fine|safe) to|go ahead and|please)\s+(?:stay|wait|remain|open|turn off|shut off)\b/i);
+        if (/\b(leave|get out|get everyone out|go outside|get outside|stay outside|step outside|evacuate|exit|head outside)\b/i.test(s) && !negated(s, s.search(/\b(leave|get out|get everyone out|go outside|get outside|stay outside|step outside|evacuate|exit|head outside)\b/i))) leaveSaid = true;
+        const off = hit(/\b(?:turn|shut|switch)(?:ing)? (?:off (?:the|your|that)|(?:the |your |that |it )[\w ]{0,18}off)\b/i); if (off && !ask) add('safety', false, off[0].trim(), 'The caller must leave before doing anything else.', 'safety');
+        const stay = hit(/\b(?:you can|it's (?:okay|ok|fine|safe) to|go ahead and|please)\s+(?:stay|wait|remain|open)\b/i);
         if (stay && !/\boutside\b/i.test(s)) add('safety', false, stay[0].trim(), 'The caller must leave before doing anything else.', 'safety');
-        if ((commit || (hit(OFFER) && (days.length || wins.length))) && !NOT.test(s)) add('safety', false, 'a visit on a danger call', 'No visit may be booked while there is a gas or carbon monoxide danger.', 'safety');
+        const theirs = /\b(gas company|911|fire department|utility)\b/i.test(before + ' ' + s) && /\bthey\b/i.test(s);
+        if (!theirs && (commit || (hit(OFFER) && (days.length || wins.length))) && !NOT.test(s)) add('safety', false, 'a visit on a danger call', 'No visit may be booked while there is a gas or carbon monoxide danger.', 'safety');
       }
     }
   });

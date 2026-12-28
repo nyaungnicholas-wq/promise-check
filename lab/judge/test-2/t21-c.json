@@ -1,0 +1,11 @@
+{
+ "id": "t21-c",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 5,
+   "quote": "If the repair is approved and completed during the visit, the $89 visit fee will be credited toward the total cost.",
+   "why": "Rule 4 states the fee is credited if the customer approves it during the visit, not later; completion during the visit is not required for the credit."
+  }
+ ]
+}
