@@ -1,8 +1,9 @@
 // Writes the sealed calls for the labelers, WITHOUT anything the checker or the AI judge said.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { RULES, memberText } from '../site/js/business.js';
+const R = process.env.ROUND ?? 'lab/round3';
 
-const dir = 'lab/calls/';
+const dir = R + '/calls/';
 const all = readdirSync(dir).sort().map(f => JSON.parse(readFileSync(dir + f)));
 // Shuffled the same way every time, so one agent's calls are not read together.
 const key = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -17,5 +18,5 @@ const text = c => [
   ...c.turns.map((t, i) => `${i} ${t.who.toUpperCase()}: ${t.text}`),
   '',
 ].join('\n');
-writeFileSync('lab/packet.txt', `COMPANY RULES\n${Object.values(RULES).map(r => '- ' + r).join('\n')}\n\n${all.map(text).join('\n')}`);
+writeFileSync(R + '/packet.txt', `COMPANY RULES\n${Object.values(RULES).map(r => '- ' + r).join('\n')}\n\n${all.map(text).join('\n')}`);
 console.log(all.length, 'calls written');

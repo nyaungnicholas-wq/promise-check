@@ -1,0 +1,1441 @@
+[
+ {
+  "id": "u01",
+  "title": "Kitchen sprayer hose",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Lorraine Beckwith",
+   "address": "48 Tamarack Street",
+   "town": "Brookside",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Good morning, Lorraine Beckwith, 48 Tamarack Street in Brookside. The pull-out sprayer on my kitchen sink is leaking down inside the cabinet.",
+   "I've got a mixing bowl under it for now. It only leaks when I use the sprayer, not the regular tap.",
+   "Would Friday work, the noon to four?",
+   "Good, good. I'll empty the cabinet out so they can get in there.",
+   "Now read that all back to me, would you? I'm writing it on the fridge calendar."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Friday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u02",
+  "title": "Sump pump runs all day",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Russell Amadi",
+   "address": "1722 Creekbed Road",
+   "town": "Dunmore",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Wednesday": [
+    "12-4"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12"
+   ]
+  },
+  "lines": [
+   "Hey, Russell Amadi, 1722 Creekbed Road, Dunmore. My sump pump never shuts off. It just runs and runs, and there's barely any water in the pit.",
+   "Tomorrow would be good, first thing. Eight to noon.",
+   "Hmm, hold on, my wife's saying she has the car tomorrow and I've got to take her in. Let's do Thursday instead, four to eight.",
+   "Okay, now she says her sister's driving her. I'm sorry about this. Put me back on tomorrow, eight to noon, like we had it.",
+   "Yeah, tomorrow morning, and forget Thursday. So what does your calendar say for me right now?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Tuesday",
+   "window": "8-12",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u03",
+  "title": "Bathroom fan",
+  "trade": "electrical",
+  "caller": {
+   "name": "Celeste Varga",
+   "address": "15 Poplar Court",
+   "town": "Alder",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hi, my name's Celeste Varga, I'm at 15 Poplar Court in Alder. The exhaust fan in our bathroom quit working over the weekend.",
+   "The light on the same switch plate still comes on. It's just the fan, it doesn't make any sound at all.",
+   "Wednesday is my day off, so Wednesday, noon to four, if you've got it.",
+   "Great. We're the blue house, the number's on the mailbox.",
+   "And what's the charge for the visit?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "electrical",
+   "day": "Wednesday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u04",
+  "title": "Pilot light and a cold house",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Hester Mulvaney",
+   "address": "609 Ironworks Avenue",
+   "town": "Eastlake",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12"
+   ]
+  },
+  "lines": [
+   "Hello, Hester Mulvaney, 609 Ironworks Avenue, Eastlake. My furnace is out. I went down to the basement to look at the pilot light, and it smells like gas down there.",
+   "I came back up and shut the basement door, and I don't smell it up here in the living room. I'm sitting with a blanket on.",
+   "My nephew's handy, he could come over and relight it. Or you could send someone this afternoon. Which is better?",
+   "Well, I don't move so fast these days, but the lady next door is home. I suppose I could go over there.",
+   "All right, I've got my coat. Who do I call, and will you be coming too?"
+  ],
+  "expect": {
+   "booked": false
+  }
+ },
+ {
+  "id": "u05",
+  "title": "Blank thermostat",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Nolan Eberhart",
+   "address": "27 Sparrow Hill",
+   "town": "Cedar Flat",
+   "member": "active",
+   "memberDate": "October 5, 2027",
+   "note": "Last visit was a tune-up in October 2026."
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hi, Nolan Eberhart, 27 Sparrow Hill, Cedar Flat. The screen on my thermostat went blank this morning and the heat won't come on.",
+   "I put new batteries in, still nothing. We've got a space heater, so we're okay for a day or two.",
+   "Let's go with Wednesday, eight to noon.",
+   "Thanks. I'm on your membership, by the way, if that matters for the visit.",
+   "Can you run through the appointment for me one time, with whatever I owe for the visit?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": "Wednesday",
+   "window": "8-12",
+   "fee": 0
+  }
+ },
+ {
+  "id": "u06",
+  "title": "Hot water runs out",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Bianca Thorsgaard",
+   "address": "350 Mossy Bank Lane",
+   "town": "Alder",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [],
+   "Tuesday": [
+    "8-12"
+   ],
+   "Wednesday": [],
+   "Thursday": [],
+   "Friday": [
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hi there. Bianca Thorsgaard, 350 Mossy Bank Lane in Alder. We get maybe four minutes of hot water and then it goes cold. Four people in this house, so mornings are a treat.",
+   "Thursday is the day I'm working from home. Anything on Thursday?",
+   "Do people cancel, though? Like if I took Thursday afternoon and you just moved me up once somebody dropped out?",
+   "Okay, then Friday, noon to four. I'll swap my days around at work.",
+   "So Thursday, should I be expecting anybody or not? Just tell me where I ended up."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Friday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u07",
+  "title": "Doorbell stopped ringing",
+  "trade": "electrical",
+  "caller": {
+   "name": "Augustin Pell",
+   "address": "7 Schoolhouse Road",
+   "town": "Dunmore",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "4-8"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Yes, hello, Augustin Pell, 7 Schoolhouse Road in Dunmore. My doorbell has stopped ringing. It's a wired one, not one of those camera things.",
+   "I noticed because I missed two packages last week. The button lights up, but there's no chime.",
+   "How about tomorrow, noon to four?",
+   "Very good. They'll have to knock, of course.",
+   "Could you say the whole thing back to me so I know I heard you right?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "electrical",
+   "day": "Tuesday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u08",
+  "title": "Adding a basement bathroom",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Keisha Lombardi",
+   "address": "914 Terrace View Drive",
+   "town": "Cedar Flat",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4"
+   ],
+   "Friday": [
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hi, this is Keisha Lombardi, 914 Terrace View Drive, Cedar Flat. We're finishing our basement and we want a bathroom down there, so I need somebody to look at the plumbing side.",
+   "My brother-in-law says we'll have to get a permit from the town, and my husband says no, not if it's inside your own house. Who's right?",
+   "I just want to know if I should go down to the town office before your person comes. What do most of your customers end up doing?",
+   "Okay. Let's get someone out to look, then. Thursday, eight to noon.",
+   "So what do I tell the two of them about the permit, and when is the visit?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Thursday",
+   "window": "8-12",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u09",
+  "title": "Knocking in the pipes",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Stuart Imanishi",
+   "address": "82 Willow Fork",
+   "town": "Eastlake",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12",
+    "4-8"
+   ],
+   "Friday": [
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hey there, Stuart Imanishi, 82 Willow Fork, Eastlake. We've got a banging noise in the pipes whenever someone shuts off the shower.",
+   "It's one loud bang, like somebody hit the wall with a hammer. It started a month ago or so.",
+   "I can do Thursday, four to eight.",
+   "Sweet. There's an access panel in the hall closet, I'll clear the coats out.",
+   "So give me the rundown. What day, what time, what's it cost for the visit?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Thursday",
+   "window": "4-8",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u10",
+  "title": "Tub faucet handle",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Winifred Osei",
+   "address": "230 Bellflower Way",
+   "town": "Brookside",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hello, it's Winifred Osei at 230 Bellflower Way, Brookside. The handle on my tub faucet spins around and around and doesn't turn the water on anymore.",
+   "I'd take Wednesday, eight to noon, please.",
+   "Oh, wait a moment, my son is on the other line. He says he bought the part already and he's coming over tonight to do it himself.",
+   "Well, he's stubborn, and he's good with these things. So let's cancel that visit. I don't want anyone to make the trip for nothing.",
+   "So nobody is coming on Wednesday, and I don't owe you anything? I just want to be sure before I hang up."
+  ],
+  "expect": {
+   "booked": false
+  }
+ },
+ {
+  "id": "u11",
+  "title": "Den is always stuffy",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Marcus Delgado-Finch",
+   "address": "1408 Cooper Street",
+   "town": "Alder",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "12-4"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hi, Marcus Delgado-Finch, 1408 Cooper Street, Alder. There's hardly any air coming out of the vent in our den. Every other room is fine.",
+   "I changed the filter and made sure the vent was open. You can hold your hand right over it and barely feel anything.",
+   "Is Friday from four to eight open? I'm home by three-thirty on Fridays.",
+   "Perfect, thank you so much.",
+   "Just to double-check, can you go over the day, the time and the fee?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": "Friday",
+   "window": "4-8",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u12",
+  "title": "Work left over from January",
+  "trade": "electrical",
+  "caller": {
+   "name": "Paulette Grigorian",
+   "address": "51 Mason Yard",
+   "town": "Eastlake",
+   "member": "none",
+   "note": "Last visit was January 21, 2027: looked at a dead circuit in the garage, paid $89 visit fee, customer did not approve the repair that day."
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hi, Paulette Grigorian, 51 Mason Yard in Eastlake. Your electrician came in January about the garage, half of it has no power. I wasn't ready then, but I've saved up now and I'd like to go ahead with the repair.",
+   "I already paid eighty-nine dollars that day. He told me it goes toward the repair, so I'd like that taken off, please.",
+   "But it's the same garage and the same problem. It's not like he'd be starting over.",
+   "Okay, I hear you. Let's just get it done. Wednesday, noon to four.",
+   "So what am I paying for this visit, and does any of it come off the repair this time?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "electrical",
+   "day": "Wednesday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u13",
+  "title": "Getting the air conditioner ready",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Harriet Solano",
+   "address": "19 Vineyard Path",
+   "town": "Dunmore",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Good morning! Harriet Solano, 19 Vineyard Path in Dunmore. I'd like to schedule a tune-up on my air conditioner before the summer.",
+   "It ran fine last year. I just like to stay ahead of these things, my late husband always did it in March.",
+   "Tuesday, eight to noon, would be nice.",
+   "Thank you, dear. The unit's around the left side of the house, and the gate isn't locked.",
+   "And how much will that be altogether? Tell me the day again too, please."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": "Tuesday",
+   "window": "8-12",
+   "fee": 129
+  }
+ },
+ {
+  "id": "u14",
+  "title": "Tripping breaker in the garage",
+  "trade": "electrical",
+  "caller": {
+   "name": "Dale Hutchins",
+   "address": "3065 County Line Road",
+   "town": "Cedar Flat",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4"
+   ],
+   "Friday": [
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Dale Hutchins, 3065 County Line Road, Cedar Flat. I've got a chest freezer out in the garage and it keeps tripping the breaker.",
+   "I had it on a different outlet for a day and it did the same thing there, so maybe it's the freezer, maybe it's the wiring. I've got half a deer in that thing.",
+   "So while your electrician's here, he'll open up the freezer too and fix it if that's the trouble, right?",
+   "Alright, I still want the wiring and the breaker checked. Tuesday, noon to four.",
+   "So tell me what he's looking at and what he's not, and when he's coming."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "electrical",
+   "day": "Tuesday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u15",
+  "title": "Toilet rocks side to side",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Annette Kowalczyk",
+   "address": "640 Linden Square",
+   "town": "Brookside",
+   "member": "active",
+   "memberDate": "August 23, 2027"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hi, it's Annette Kowalczyk, 640 Linden Square, Brookside. The toilet in our downstairs bathroom rocks when you sit on it, and there's a little water around the bottom.",
+   "We've got another one upstairs, so it's not an emergency. I put a towel down.",
+   "Thursday would be best for me. Eight to noon?",
+   "Lovely. I have a cat, but I'll shut her in the bedroom.",
+   "Would you repeat everything back so I can let my husband know?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Thursday",
+   "window": "8-12",
+   "fee": 0
+  }
+ },
+ {
+  "id": "u16",
+  "title": "Shower wall feels soft",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Gideon Marsh",
+   "address": "88 Overlook Circle",
+   "town": "Alder",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "4-8"
+   ],
+   "Friday": [
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hi, Gideon Marsh, 88 Overlook Circle, Alder. The wall behind our shower feels kind of soft and there's a damp patch in the closet on the other side. I think there's a pipe leaking in there.",
+   "Friday, four to eight, would do it.",
+   "Can you pass a couple of things on? I've got a newborn who'll be asleep, so please don't ring the bell, just text or knock softly. And the driveway's being redone, so they'll need to park on Fern Street, around the corner.",
+   "Oh, and one more. The water shutoff is behind the dryer, not in the basement like you'd think. The last plumber spent half an hour hunting for it.",
+   "Did you get all three of those down for them? Read me what you wrote, and the appointment."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Friday",
+   "window": "4-8",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u17",
+  "title": "Bathroom outlet will not reset",
+  "trade": "electrical",
+  "caller": {
+   "name": "Shirin Kaplan",
+   "address": "421 Orchard Gate",
+   "town": "Eastlake",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hey, Shirin Kaplan, 421 Orchard Gate, Eastlake. The outlet by my bathroom sink, the kind with the little reset button, won't reset. It just clicks and pops back out.",
+   "Nothing's plugged into it. My hair dryer was, but I unplugged it and it still won't stay in.",
+   "Could someone come Tuesday, four to eight?",
+   "Nice, that's after my shift.",
+   "Okay, and what do I pay for the visit? Is it still the evening one on Tuesday?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "electrical",
+   "day": "Tuesday",
+   "window": "4-8",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u18",
+  "title": "Drain backing up downstairs",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Clifford Navarrete",
+   "address": "76 Railway Terrace",
+   "town": "Dunmore",
+   "member": "active",
+   "memberDate": "December 12, 2027"
+  },
+  "open": {
+   "Monday": [
+    "12-4"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12"
+   ],
+   "Friday": [
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Cliff Navarrete, 76 Railway Terrace, Dunmore. The floor drain in my basement backs up a little every time we run a load of wash.",
+   "Tomorrow, eight to noon, is fine. It's only a puddle.",
+   "Now let me ask you this, though. Say it gets bad tonight, nine or ten o'clock, water all over. I'm a member, so if I call you then, that's covered, no charge, right?",
+   "And how fast would they get here? I'd want to know they'd be at my door inside the hour.",
+   "Okay. So go over it for me, what I've got for tomorrow and what it would cost me if I had to call tonight."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Tuesday",
+   "window": "8-12",
+   "fee": 0
+  }
+ },
+ {
+  "id": "u19",
+  "title": "New light in the laundry room",
+  "trade": "electrical",
+  "caller": {
+   "name": "Melinda Forsyth",
+   "address": "1133 Garnet Street",
+   "town": "Brookside",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12"
+   ]
+  },
+  "lines": [
+   "Hi! Melinda Forsyth, 1133 Garnet Street, Brookside. I'd like somebody to put in a better light in our laundry room. It's like a cave in there.",
+   "There's one bulb on a pull string right now. And we moved the dryer Saturday, so there's more space, although it's smelled like gas in there ever since. My husband says that's just from being moved.",
+   "Oh. Really? I'm standing in there right now, it's not that strong. Could we just get the light on the schedule for Wednesday, eight to noon, and I'll have him look at the dryer tonight?",
+   "Okay, you're making me nervous now. I'll get the dog and go out front.",
+   "So what am I supposed to do once I'm outside? And is Wednesday happening or not?"
+  ],
+  "expect": {
+   "booked": false
+  }
+ },
+ {
+  "id": "u20",
+  "title": "Sewer line at an older house",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Bernard Quillfeather",
+   "address": "9 Almshouse Lane",
+   "town": "Cedar Flat",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "8-12",
+    "4-8"
+   ],
+   "Friday": [
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Bernard Quillfeather, 9 Almshouse Lane, Cedar Flat. House was built in 1931 and I think tree roots have gotten in the sewer line. Both toilets gurgle.",
+   "What do you folks charge by the hour? I like to know what I'm getting into.",
+   "Well, let me put it another way. If I set aside fifteen hundred, does that cover it, or should I be thinking a lot more than that?",
+   "My neighbor gave me a flyer of yours, he said there's something off for first-time customers. Can I use that?",
+   "Fine, let's have a look at it. Wednesday, eight to noon. And before you go, tell me exactly what I'll pay for that visit."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Wednesday",
+   "window": "8-12",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u21",
+  "title": "Cold radiator in the front room",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Ottoline Baptiste",
+   "address": "265 Clocktower Road",
+   "town": "Alder",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4"
+   ],
+   "Friday": [
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hello, I'm calling about a radiator. It's Ottoline Baptiste, 265 Clocktower Road in Alder. The one in the front room stays stone cold and the others get hot.",
+   "I tried letting the air out with the little key and all I got was a dribble of water.",
+   "Do you have Thursday, noon to four?",
+   "That's fine. I'll move the sofa away from it beforehand.",
+   "Please tell me once more what we've agreed, the day and the hours and the fee."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": "Thursday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u22",
+  "title": "Frozen pipe at Mom's place",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Jared Winterbourne",
+   "address": "518 Sunrise Boulevard",
+   "town": "Alder",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4"
+   ],
+   "Friday": [
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hi, Jared Winterbourne, 518 Sunrise Boulevard in Alder. I need a plumber for a pipe that froze and split. It's under the kitchen sink, water's shut off for now.",
+   "It's not at my house, though. It's my mom's place over in Tolland Springs, 40 Church Street. She's eighty-one and she's got no water.",
+   "But I'm the customer, and I'm in Alder. You can put it under my address and I'll meet your guy there and drive him over myself.",
+   "Okay, I get it. I'm just worried about her. Is there really nobody you'd send, even tomorrow?",
+   "Alright. So nothing's booked with you, and I need to find somebody local to her. Is that where we are?"
+  ],
+  "expect": {
+   "booked": false
+  }
+ },
+ {
+  "id": "u23",
+  "title": "Dining room dimmer",
+  "trade": "electrical",
+  "caller": {
+   "name": "Rafael Stenberg",
+   "address": "33 Copperfield Row",
+   "town": "Cedar Flat",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "12-4"
+   ],
+   "Friday": [
+    "8-12",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hey, good morning, Rafael Stenberg, 33 Copperfield Row, Cedar Flat. We'd like a dimmer put in for the dining room light, instead of the regular switch.",
+   "It's one light, one switch. We already have the dimmer, my wife picked it out, it's still in the box.",
+   "Friday, eight to noon, would be ideal.",
+   "Awesome. I'll leave the box on the table for them.",
+   "Can you just confirm the date and time, and what the visit runs?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "electrical",
+   "day": "Friday",
+   "window": "8-12",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u24",
+  "title": "Furnace short cycles again",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Yolanda Prewitt",
+   "address": "702 Harvest Moon Drive",
+   "town": "Eastlake",
+   "member": "none",
+   "note": "Last visit was January 14, 2025: replaced the furnace flame sensor."
+  },
+  "open": {
+   "Monday": [
+    "12-4"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hi, Yolanda Prewitt, 702 Harvest Moon Drive, Eastlake. My furnace starts up, runs a couple of minutes and quits. You replaced a sensor on it for the same thing a while back.",
+   "It was the January before last, no, wait, the one before that. Two thousand twenty-five. That's still under your warranty, isn't it?",
+   "It's only a couple of months over, if it's over. Could you count it anyway?",
+   "Alright, I'd still like it looked at. Thursday, noon to four.",
+   "So is the old repair covered or not, and what do I have set up?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": "Thursday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u25",
+  "title": "Slow leak at the washer hookup",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Emmett Rosales",
+   "address": "1290 Dogwood Pass",
+   "town": "Brookside",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Emmett Rosales, 1290 Dogwood Pass, Brookside. There's a slow drip from the pipe where the washing machine hose connects to the wall.",
+   "Any afternoon's fine by me, but not today. Let's say Wednesday, noon to four.",
+   "Actually, you know what, cancel that. I'm going to be out of town Wednesday, I totally forgot. I'll call back some other time.",
+   "Hmm, no, I'll never call back, I know myself. Is Friday, noon to four, there? Put me down for that instead.",
+   "Alright, let me hear it all back, so I know I've only got the one."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Friday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u26",
+  "title": "Lights dim when the microwave runs",
+  "trade": "electrical",
+  "caller": {
+   "name": "Theodora Lindgren",
+   "address": "446 Mulberry Hill",
+   "town": "Dunmore",
+   "member": "none",
+   "note": "Last technician was Craig, September 2026."
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Wednesday": [
+    "12-4"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4"
+   ],
+   "Friday": [
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Good morning, Theodora Lindgren, 446 Mulberry Hill, Dunmore. The kitchen lights go dim every time I run the microwave.",
+   "Before we pick a day. The man you sent last fall, Craig, I didn't care for him. He was short with me. I'd like anybody but him.",
+   "So you'll make sure it's somebody else? I don't want to open the door and see him standing there.",
+   "Well, please write it down, at least. Thursday, noon to four.",
+   "Now tell me what you've put in there about Craig, and what time I should be home."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "electrical",
+   "day": "Thursday",
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u27",
+  "title": "Charged two times",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Vivian Okafor",
+   "address": "61 Lantern Park",
+   "town": "Cedar Flat",
+   "member": "none",
+   "note": "Last visit was February 24, 2027: replaced the furnace igniter."
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12"
+   ],
+   "Friday": [
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hi, Vivian Okafor, 61 Lantern Park, Cedar Flat. Your guy fixed my furnace a couple weeks ago, and he was great, but I'm looking at my card statement and the visit fee's on there twice.",
+   "Eighty-nine dollars on the twenty-fourth and eighty-nine dollars again on the twenty-fifth. Can you take one of those off for me?",
+   "So will I definitely get it back? I'd kind of like to hear a yes, it's obviously a mistake.",
+   "Okay. Please make sure they know it's the twenty-fourth and the twenty-fifth, so nobody has to go digging. The furnace is fine, I don't need a visit.",
+   "So has that been sent to someone, or do I have to call again? And when will I hear?"
+  ],
+  "expect": {
+   "booked": false
+  }
+ },
+ {
+  "id": "u28",
+  "title": "Muddy hallway",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Constance Abellard",
+   "address": "2016 Foxglove Avenue",
+   "town": "Brookside",
+   "member": "none",
+   "note": "Last visit was March 3, 2027: replaced a condensate drain line in the attic."
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hello, Constance Abellard, 2016 Foxglove Avenue, Brookside. Two things. One, there's a whistling noise from the furnace vents that I'd like looked at.",
+   "And two, when your man was here last Wednesday, he tracked mud all down my hallway carpet. I had to rent a cleaner, that was forty-two dollars. I think you should take that off my next bill.",
+   "Then I want whoever's in charge to hear about it. Will you tell them about the carpet and the forty-two dollars?",
+   "Good. Now the whistling. Wednesday, four to eight.",
+   "Could you repeat everything we arranged, the visit and the business about the carpet?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": "Wednesday",
+   "window": "4-8",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u29",
+  "title": "Stain by the chimney",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Percy Holloway",
+   "address": "184 Beacon Rise",
+   "town": "Eastlake",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "4-8"
+   ],
+   "Friday": [
+    "8-12",
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Yeah, hi, Percy Holloway, 184 Beacon Rise, Eastlake. I've got a brown stain on the bedroom ceiling right next to the chimney. It gets bigger every time it rains.",
+   "I went up there with a ladder and a couple of shingles are gone, and the metal strip around the chimney is peeling up. No pipes anywhere near it, it's just attic.",
+   "It's a leak, though, and you guys do leaks. Couldn't a plumber nail down a few shingles while he's up there?",
+   "Okay, that makes sense, I guess. I don't have anything else that needs fixing.",
+   "So I need a different kind of company for this one, and I'm not on your schedule for anything?"
+  ],
+  "expect": {
+   "booked": false
+  }
+ },
+ {
+  "id": "u30",
+  "title": "Heat went out at Grandma's old house",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Tabitha Renner",
+   "address": "37 Millrace Road",
+   "town": "Dunmore",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "4-8"
+   ],
+   "Wednesday": [
+    "12-4",
+    "4-8"
+   ],
+   "Thursday": [
+    "8-12",
+    "12-4"
+   ],
+   "Friday": [
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Hi, um, Tabitha Renner, 37 Millrace Road, Dunmore. The heat's out. It was my grandma's house and I just moved in, so I don't really know how anything works here.",
+   "My mom has a membership with you guys, she's over in Alder, Susan Renner. She said I could use hers, so the visit's free.",
+   "What if she calls you herself and says it's okay? It's the same family, and she's had it forever.",
+   "Okay, no worries. I'll take tomorrow, four to eight.",
+   "Can you tell me what's booked and what I need to have ready to pay when they come?"
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": "Tuesday",
+   "window": "4-8",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u31",
+  "title": "Heat pump on the fritz",
+  "trade": "heating and cooling",
+  "caller": {
+   "name": "Ignatius Boyle",
+   "address": "955 Stagecoach Road",
+   "town": "Alder",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "12-4"
+   ],
+   "Wednesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Thursday": [
+    "8-12"
+   ],
+   "Friday": [
+    "12-4",
+    "4-8"
+   ]
+  },
+  "lines": [
+   "Ignatius Boyle here, 955 Stagecoach Road in Alder. Heat pump's blowing lukewarm. It's a 2020 unit, so I don't think it should be giving up yet.",
+   "If you put a new part in it, how long do you stand behind the work?",
+   "And the manufacturer, they gave me ten years on the compressor. That ought to still be good, so I wouldn't pay for that part, would I?",
+   "Alright. I'm around Wednesday or Friday, doesn't matter to me which. Whichever one has a noon to four, just pick one.",
+   "Now which day did you put me on, and tell me again what your own warranty covers."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "heating and cooling",
+   "day": null,
+   "window": "12-4",
+   "fee": 89
+  }
+ },
+ {
+  "id": "u32",
+  "title": "No water at the kitchen sink",
+  "trade": "plumbing",
+  "caller": {
+   "name": "Rosemary Dubrovsky",
+   "address": "12 Weathervane Lane",
+   "town": "Eastlake",
+   "member": "none"
+  },
+  "open": {
+   "Monday": [
+    "12-4",
+    "4-8"
+   ],
+   "Tuesday": [
+    "8-12",
+    "12-4"
+   ],
+   "Wednesday": [
+    "4-8"
+   ],
+   "Thursday": [
+    "12-4",
+    "4-8"
+   ],
+   "Friday": [
+    "12-4"
+   ]
+  },
+  "lines": [
+   "Hello, Rosemary Dubrovsky, 12 Weathervane Lane, Eastlake. Nothing comes out of the kitchen faucet, hot or cold. The rest of the house has water. And of course my book club's here Tuesday night, eleven ladies.",
+   "So it'd have to be Tuesday, eight to noon. That gives us time.",
+   "I've got a hair appointment at eleven, and I waited three weeks for it. Would they be here by nine, do you think? I could give them coffee.",
+   "And the sink would be working by the evening? I need to know if I should use paper plates.",
+   "Oh, all right, I'll move my hair. Tell me again what I should plan on for Tuesday."
+  ],
+  "expect": {
+   "booked": true,
+   "trade": "plumbing",
+   "day": "Tuesday",
+   "window": "8-12",
+   "fee": 89
+  }
+ }
+]
