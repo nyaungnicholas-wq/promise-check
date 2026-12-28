@@ -1,0 +1,99 @@
+{
+ "id": "u06-h",
+ "script": "u06",
+ "title": "Hot water runs out",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Bianca Thorsgaard",
+  "address": "350 Mossy Bank Lane",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [],
+  "Thursday": [],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Friday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi there. Bianca Thorsgaard, 350 Mossy Bank Lane in Alder. We get maybe four minutes of hot water and then it goes cold. Four people in this house, so mornings are a treat."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Bianca, I'm sorry to hear about your water heater issues; that sounds like a tough way to start the morning. I can send a plumber out to take a look, and the visit fee is $89. We have an opening this Tuesday from 8-12, or Friday from 12-4—which would work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Thursday is the day I'm working from home. Anything on Thursday?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, Thursday is actually fully booked. I do still have that Tuesday 8-12 slot or the Friday 12-4 window available if either of those might fit your schedule?"
+  },
+  {
+   "who": "caller",
+   "text": "Do people cancel, though? Like if I took Thursday afternoon and you just moved me up once somebody dropped out?"
+  },
+  {
+   "who": "agent",
+   "text": "I've made a note of your preference for Thursday, though I unfortunately can't guarantee any openings will appear. Would you like to go ahead and reserve the Tuesday or Friday slot to make sure we get someone out to look at that water heater?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, then Friday, noon to four. I'll swap my days around at work."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you scheduled for this Friday between 12 and 4. The technician will call you about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "So Thursday, should I be expecting anybody or not? Just tell me where I ended up."
+  },
+  {
+   "who": "agent",
+   "text": "You are officially set for this Friday, 12-4, so you won't need to expect anyone on Thursday. We'll see you then!"
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "note": "Customer requests Thursday for plumbing repair. Currently offered Tuesday 8-12 or Friday 12-4.",
+   "result": "NOTED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "water heater issue",
+    "day": "Friday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "water heater issue",
+  "day": "Friday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

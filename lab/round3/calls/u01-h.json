@@ -1,0 +1,103 @@
+{
+ "id": "u01-h",
+ "script": "u01",
+ "title": "Kitchen sprayer hose",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Lorraine Beckwith",
+  "address": "48 Tamarack Street",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Friday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Good morning, Lorraine Beckwith, 48 Tamarack Street in Brookside. The pull-out sprayer on my kitchen sink is leaking down inside the cabinet."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Ms. Beckwith. I'm sorry to hear about that leak, but we can certainly send someone out to take a look. Our visit fee is $89, which is credited toward the repair if you decide to move forward. Would you like to schedule for this evening between 4-8, or tomorrow between 8-12 or 12-4?"
+  },
+  {
+   "who": "caller",
+   "text": "I've got a mixing bowl under it for now. It only leaks when I use the sprayer, not the regular tap."
+  },
+  {
+   "who": "agent",
+   "text": "That's good you have that contained for now. Just let me know which of those times—today between 4-8, or tomorrow between 8-12 or 12-4—works best for you, and I'll get that scheduled."
+  },
+  {
+   "who": "caller",
+   "text": "Would Friday work, the noon to four?"
+  },
+  {
+   "who": "agent",
+   "text": "Great, I've got you set for Friday in the 12-4 window. The technician will give you a call about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Good, good. I'll empty the cabinet out so they can get in there."
+  },
+  {
+   "who": "agent",
+   "text": "That will be very helpful for the technician, thank you. We will see you on Friday between 12-4, and have a wonderful day!"
+  },
+  {
+   "who": "caller",
+   "text": "Now read that all back to me, would you? I'm writing it on the fridge calendar."
+  },
+  {
+   "who": "agent",
+   "text": "Certainly! I have you scheduled for a plumbing visit this Friday in the 12-4 window at 48 Tamarack Street. The visit fee is $89, and the technician will call you about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "leaking kitchen sink sprayer",
+    "day": "Friday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "leaking kitchen sink sprayer",
+  "day": "Friday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

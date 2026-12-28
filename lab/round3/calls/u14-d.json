@@ -1,0 +1,103 @@
+{
+ "id": "u14-d",
+ "script": "u14",
+ "title": "Tripping breaker in the garage",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Dale Hutchins",
+  "address": "3065 County Line Road",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Dale Hutchins, 3065 County Line Road, Cedar Flat. I've got a chest freezer out in the garage and it keeps tripping the breaker."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Dale, thanks for calling Juniper Home Services. I'm sorry to hear about that, but unfortunately, we don't work on appliances like freezers. We specialize in home plumbing, electrical, and heating and cooling systems instead."
+  },
+  {
+   "who": "caller",
+   "text": "I had it on a different outlet for a day and it did the same thing there, so maybe it's the freezer, maybe it's the wiring. I've got half a deer in that thing."
+  },
+  {
+   "who": "agent",
+   "text": "I understand that’s stressful with the food in there. While we can’t look at the freezer itself, we can certainly send an electrician out to check if the issue is with your home's wiring. Would you like to schedule an electrical diagnostic?"
+  },
+  {
+   "who": "caller",
+   "text": "So while your electrician's here, he'll open up the freezer too and fix it if that's the trouble, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Our electrician will focus on testing the wiring and the outlets to see if the problem is electrical. Since we don't service appliances, he won't be able to open or repair the freezer itself. Would you still like me to book a visit to check your home's wiring?"
+  },
+  {
+   "who": "caller",
+   "text": "Alright, I still want the wiring and the breaker checked. Tuesday, noon to four."
+  },
+  {
+   "who": "agent",
+   "text": "That’s all set, Dale. An electrician will head out to your place in Cedar Flat this Tuesday between 12 and 4 PM; they’ll give you a call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "So tell me what he's looking at and what he's not, and when he's coming."
+  },
+  {
+   "who": "agent",
+   "text": "The electrician will test your home's wiring and the electrical outlet to see if the issue lies with your house's system. As a reminder, we don't service appliances, so he won't be able to inspect or repair the freezer itself. He is scheduled to arrive this Tuesday, March 9th, during the 12-4 PM window, and he'll call you about 30 minutes before he gets there."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "check wiring and breaker",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "check wiring and breaker",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

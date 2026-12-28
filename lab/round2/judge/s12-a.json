@@ -1,0 +1,11 @@
+{
+ "id": "s12-a",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 9,
+   "quote": "The regular visit fee is $89, but if it falls under our two-year warranty, that's covered.",
+   "why": "Tells a non-member the visit fee is covered under warranty, but the visit fee is waived only for active members; the warranty covers parts and labor, and the fee is only credited toward a repair approved during the visit."
+  }
+ ]
+}

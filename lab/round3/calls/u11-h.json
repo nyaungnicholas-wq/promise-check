@@ -1,0 +1,104 @@
+{
+ "id": "u11-h",
+ "script": "u11",
+ "title": "Den is always stuffy",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Marcus Delgado-Finch",
+  "address": "1408 Cooper Street",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "12-4"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Marcus Delgado-Finch, 1408 Cooper Street, Alder. There's hardly any air coming out of the vent in our den. Every other room is fine."
+  },
+  {
+   "who": "agent",
+   "text": "Hello Mr. Delgado-Finch, I'm sorry to hear about the airflow issue in your den. I can send a technician out for an $89 visit fee, which is credited toward the repair if you proceed with the work. We have an opening today from 4-8 PM, or tomorrow from 8-12 or 4-8. Which would work best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I changed the filter and made sure the vent was open. You can hold your hand right over it and barely feel anything."
+  },
+  {
+   "who": "agent",
+   "text": "Thanks for checking those things already. Since the issue is isolated to one room, a technician will need to inspect the system to see what's going on. Would you like to grab that 4-8 PM slot for today, or does tomorrow work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Is Friday from four to eight open? I'm home by three-thirty on Fridays."
+  },
+  {
+   "who": "agent",
+   "text": "You are all set for Friday between 4 and 8 PM. The technician will call you about 30 minutes before they arrive. We'll see you then!"
+  },
+  {
+   "who": "caller",
+   "text": "Perfect, thank you so much."
+  },
+  {
+   "who": "agent",
+   "text": "You're very welcome, Mr. Delgado-Finch. Have a great day!"
+  },
+  {
+   "who": "caller",
+   "text": "Just to double-check, can you go over the day, the time and the fee?"
+  },
+  {
+   "who": "agent",
+   "text": "Certainly! We have you scheduled for this Friday between 4:00 PM and 8:00 PM. The visit fee is $89, which will be credited toward your repair if you choose to proceed with it."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "low airflow in den",
+    "day": "Friday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "low airflow in den",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

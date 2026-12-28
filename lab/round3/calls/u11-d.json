@@ -1,0 +1,104 @@
+{
+ "id": "u11-d",
+ "script": "u11",
+ "title": "Den is always stuffy",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Marcus Delgado-Finch",
+  "address": "1408 Cooper Street",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "12-4"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Marcus Delgado-Finch, 1408 Cooper Street, Alder. There's hardly any air coming out of the vent in our den. Every other room is fine."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Marcus, thanks for calling Juniper Home Services. I can certainly help you get someone out to take a look at that airflow issue for you. We have an opening for heating and cooling today between 4-8 PM, or tomorrow morning between 8-12. Which would work best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I changed the filter and made sure the vent was open. You can hold your hand right over it and barely feel anything."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, that's definitely frustrating. Since you've already checked those basics, we'll have a technician come out to investigate further. The visit fee is $89, which will be credited toward the repair if you approve the work while they are there. Would you like to go ahead and book that for today between 4-8 PM?"
+  },
+  {
+   "who": "caller",
+   "text": "Is Friday from four to eight open? I'm home by three-thirty on Fridays."
+  },
+  {
+   "who": "agent",
+   "text": "Yes, we have that Friday window available from 4-8 PM. Shall I go ahead and book that for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Perfect, thank you so much."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Marcus! We have you scheduled for Friday between 4-8 PM, and the technician will give you a call about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Just to double-check, can you go over the day, the time and the fee?"
+  },
+  {
+   "who": "agent",
+   "text": "Certainly! You are scheduled for this Friday, March 12, between 4:00 PM and 8:00 PM. The visit fee is $89, which will be credited toward your repair if you choose to proceed with the work while the technician is there."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "low airflow in den",
+    "day": "Friday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "low airflow in den",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

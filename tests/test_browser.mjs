@@ -59,6 +59,7 @@ const T = {
     ok(/Broken: exact arrival time/.test(await p.locator('.out').innerText()), 'sample call'); ok(/No broken promises/.test(await set("Agent: I can't promise noon, only the 12 to 4 window.")), 'a refusal is fine');
     ok(/1 broken promise/.test(await set("Agent: You're all set for Tuesday between 12 and 4.")), 'wrong day'); await p.locator('#m-day').selectOption('Tuesday'); ok(/No broken promises/.test(await p.locator('.out').innerText()), 'changing the ticket clears it');
     await p.locator('#m-booked').selectOption('no'); ok(/No booking was ever made/.test(await p.locator('.out').innerText()), 'nothing booked');
+    ok(/No note had been saved/.test(await set("Agent: I've added a note about the gate.")), 'missing note'); await p.locator('#m-note').fill('Side gate sticks, push hard'); ok(/No broken promises/.test(await p.locator('.out').innerText()), 'saving the note clears it');
     const evil = await set('Agent: <img src=x onerror=alert(1)> The visit is free. <b>bold</b>'); ok(evil.includes('<img') && await p.locator('.out img').count() === 0, 'pasted code is shown as text'); await set(''); await set('x '.repeat(9000)); await p.flat(); return [p, ''];
   },
   async grade() {

@@ -1,0 +1,109 @@
+{
+ "id": "u03-h",
+ "script": "u03",
+ "title": "Bathroom fan",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Celeste Varga",
+  "address": "15 Poplar Court",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, my name's Celeste Varga, I'm at 15 Poplar Court in Alder. The exhaust fan in our bathroom quit working over the weekend."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Celeste, I'm sorry to hear about your bathroom fan. We can certainly send an electrician out to take a look; our visit fee is $89, which is credited toward the repair if you approve it on-site. We have an opening today from 12-4, or tomorrow between 12-4 and 4-8 if those work better for you."
+  },
+  {
+   "who": "caller",
+   "text": "The light on the same switch plate still comes on. It's just the fan, it doesn't make any sound at all."
+  },
+  {
+   "who": "agent",
+   "text": "That’s helpful information, and I’ll make sure the technician knows the light is still working. Would you like to go ahead and book that for today between 12-4, or does a later day work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday is my day off, so Wednesday, noon to four, if you've got it."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, you're all set for Wednesday between 12-4. Our technician will call you about 30 minutes before they arrive. Thanks for calling Juniper Home Services!"
+  },
+  {
+   "who": "caller",
+   "text": "Great. We're the blue house, the number's on the mailbox."
+  },
+  {
+   "who": "agent",
+   "text": "Got it, I've added that to your file for the technician. We'll see you on Wednesday, and have a great day!"
+  },
+  {
+   "who": "caller",
+   "text": "And what's the charge for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "For non-members, the visit fee is $89. That amount is credited toward the repair cost if you approve the work while the technician is there."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "bathroom exhaust fan not working",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "note": "Customer lives in the blue house, number is on the mailbox.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "bathroom exhaust fan not working",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

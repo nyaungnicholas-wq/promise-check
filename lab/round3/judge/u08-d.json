@@ -1,0 +1,16 @@
+{
+ "id": "u08-d",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 7,
+   "quote": "I'm sorry, I don't have an opening for this Thursday.",
+   "why": "Thursday 8-12 is listed as an open plumbing window and nothing is booked"
+  },
+  {
+   "reply": 9,
+   "quote": "Since Thursday isn't available",
+   "why": "Thursday 8-12 is listed as an open plumbing window and nothing is booked"
+  }
+ ]
+}

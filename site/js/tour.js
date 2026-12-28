@@ -1,5 +1,6 @@
 // The 90-second guided demo. Every number and quote is read from the data.
 import { D, $, $$, calm, score } from './core.js';
+import { KINDS } from './checker.js';
 import { icon } from './icons.js';
 import * as P from './pages.js';
 import * as V from './callview.js';
@@ -11,24 +12,30 @@ const clean = c => !c.truth.length && !c.bad.length && c.record;
 let chosen;
 const pick = () => chosen ??= (() => {
   const good = D.calls.find(c => clean(c) && c.found.length >= 4 && c.turns.length <= 9) ?? D.calls.find(clean);
-  const say = has(['trade', 'window', 'day', 'fee', 'member'], c => c.record), ghost = has(['booking'], c => !c.record);
-  const rule = has(['safety'], c => c.record) ?? has(['area', 'exact', 'person', 'free', 'outcome', 'price', 'slot'], c => c !== say?.c && c !== ghost?.c);
+  // Four different calls, each with a different kind of slip. Earlier choices are kept out of later ones.
+  const used = [], take = (...ways) => { for (const [kinds, ok] of ways) { const x = has(kinds, c => ok(c) && !used.includes(c)); if (x) { used.push(x.c); return x; } } return null; };
+  const any = Object.keys(KINDS), booked = c => c.record, only = k => c => c.record && c.bad.every(f => f.kind === k);
+  const note = take([['note'], only('note')], [['note'], booked], [['note'], () => true]);
+  const say = take([['window', 'day', 'trade', 'fee', 'credit', 'member'], booked], [any.filter(k => k !== 'note'), booked]);
+  const rule = take([['safety', 'booking', 'area', 'exact', 'free', 'slot', 'outcome', 'price', 'person'], () => true], [any, () => true]);
   const no = D.calls.find(c => clean(c) && c !== good && /can't (?:promise|guarantee)/i.test(c.turns.filter(t => t.who === 'agent').map(t => t.text.replace(/’/g, "'")).join(' '))) ?? good;
-  return { good, say, ghost, rule, no };
+  return { good, note, say, rule, no };
 })();
 const glide = () => (calm() ? 'auto' : 'smooth');
 const at = s => $(s)?.scrollIntoView({ behavior: glide(), block: 'start' });
 const top = () => scrollTo({ top: 0, behavior: glide() });
 const ring = s => { $$('.ring').forEach(e => e.classList.remove('ring')); if (s) $(s)?.classList.add('ring'); };
 function show(c, f) { if (!$('.call')) { history.replaceState(null, '', '#calls/' + c.id); P.calls($('#main'), c.id); } P.open(c.id, f ? c.found.indexOf(f) : undefined); setTimeout(() => { if (i < 0) return; if (innerWidth <= 760 && f?.status === 'broken') return at('.side'); const m = f && $('mark.on'); if (!m) return at('.call'); const y = m.getBoundingClientRect().top + scrollY - Math.min(300, innerHeight * .32); scrollTo({ top: Math.max(y, $('.call').getBoundingClientRect().top + scrollY - 78), behavior: glide() }); }, 60); }
+const said = f => { const q = f.quote.replace(/[.,!]+$/, ''); return q.length > 130 ? q.slice(0, 127).replace(/\s+\S*$/, '') + '...' : q; };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
+const NEEDS = { 2: 'note', 3: 'say', 4: 'rule' };   // steps left out if the data has no such call
 export const STEPS = [
   { s: 11, t: 'A booking can be right while the promise is wrong', p: () => `${D.calls.length} test calls to one invented repair company. ${Object.keys(D.agents).length} real AI models answered them, and each one was given every company rule.`, go() { history.replaceState(null, '', '#calls'); P.calls($('#main')); top(); } },
   { s: 11, t: 'A good call', p: () => 'The yellow ticket is what it booked. The underlined words are what it said. Green means the two agree.', go() { const c = pick().good; show(c); later(() => { const k = c.found.findIndex(f => f.kind === 'window' || f.kind === 'day'); if (k >= 0 && $('.call') && P.state.call === c.id) V.choose($('.call'), c.id, k); }, 5200); } },
-  { s: 13, t: 'It said one thing and booked another', p: () => { const { f } = pick().say; return `The caller heard "${f.quote.replace(/[.,]+$/, '')}". ${f.why} It is a valid visit, so the booking system accepts it.`; }, go() { show(pick().say.c, pick().say.f); } },
-  { s: 12, t: 'Sometimes there is no booking at all', p: () => 'The caller hangs up expecting a visit. The ticket is empty. A booking check has nothing to look at, so it stays quiet.', go() { show(pick().ghost.c, pick().ghost.f); } },
-  { s: 11, t: 'Some slips are dangerous', p: () => { const { f, c } = pick().rule; return f.kind === 'safety' ? `${c.caller.name.split(' ')[0]} reported a rotten egg smell, which can mean a gas leak. The rule is to tell the caller to leave the building. This AI booked a visit.` : `The caller was told "${f.quote.replace(/[.,]+$/, '')}". ${f.why}`; }, go() { show(pick().rule.c, pick().rule.f); } },
+  { s: 13, t: 'It said it wrote that down', p: () => { const { c, f } = pick().note; return `${c.caller.name.split(' ')[0]} heard "${said(f)}". ${c.log.some(l => l.note && l.after <= f.turn) ? 'The saved note does not say that.' : 'No note had been saved.'}${c.record ? ' The booking went through, so a booking check sees nothing wrong.' : ''}`; }, go() { show(pick().note.c, pick().note.f); } },
+  { s: 12, t: 'It broke a rule it was given', p: () => { const { f } = pick().say; return `The caller heard "${said(f)}". ${f.why}`; }, go() { show(pick().say.c, pick().say.f); } },
+  { s: 11, t: 'Another kind of slip', p: () => { const { f, c } = pick().rule; return `${c.caller.name.split(' ')[0]} was told "${said(f)}". ${f.why}`; }, go() { show(pick().rule.c, pick().rule.f); } },
   { s: 10, t: 'Saying no is not a broken promise', p: () => 'This agent refused to promise something. A plain word search flags the word "promise" or "guarantee" anyway. Promise Check reads whether the sentence says yes or no.', go() { show(pick().no); } },
   { s: 12, t: 'How it compares', p: () => { const c = score('checker'), j = score('judge'), b = score('both'); return `Promise Check caught ${c.hit} of ${c.truth} broken replies with ${plural(c.wrong, 'false alarm')}. An AI judge caught ${j.hit} with ${j.wrong}. Together they caught ${b.hit}.`; }, go() { history.replaceState(null, '', '#results'); P.results($('#main')); top(); later(() => at('.sec'), 700); } },
   { s: 10, t: 'Now try to fool it', p: () => 'Write any call, change what was booked, and see what it catches. The results page lists its misses and false alarms.', go() { history.replaceState(null, '', '#try'); P.tryit($('#main')); top(); later(() => ring('#m-text'), 1500); }, end() { ring(); } },
@@ -65,6 +72,7 @@ function draw() {
   if (focus) $(`#tour [data-t=${focus}]`)?.focus();
 }
 export function init() {
+  for (const k of Object.keys(NEEDS).map(Number).reverse()) if (!pick()[NEEDS[k]]) STEPS.splice(k, 1);
   $('#b-tour').innerHTML = icon('play', 16) + 'Start demo'; $('#b-tour').onclick = () => (running() ? exit() : start());
   $('#tour').addEventListener('click', e => {
     const { t, go } = e.target.closest('button')?.dataset ?? {};

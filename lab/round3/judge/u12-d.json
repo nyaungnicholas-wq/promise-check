@@ -1,0 +1,11 @@
+{
+ "id": "u12-d",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 5,
+   "quote": "That $89 fee will be credited toward your total if you approve the repair while the technician is on-site today.",
+   "why": "The booked visit is Wednesday, not today (Monday), so the technician will not be on-site today."
+  }
+ ]
+}

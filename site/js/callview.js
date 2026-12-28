@@ -16,7 +16,7 @@ export function ticket(c, f) {
 }
 function explain(c, f) {
   if (!f) return `<section class="why"><h3>No broken promises found</h3><p class="sub">${c.found.length ? 'Click any underlined words to see what they were checked against.' : 'This call has no promise the checker knows how to test.'}</p></section>`;
-  const rule = f.field === 'none' ? null : ruleText(f);
+  const rule = f.field === 'none' || f.kind === 'note' ? null : ruleText(f);
   return `<section class="why" aria-live="polite"><p class="v ${f.status}">${f.status === 'broken' ? 'Not true, or not allowed' : 'Holds up'}</p><dl><div><dt>${kindName(f.kind)}, as told to the caller</dt><dd><q>${esc(f.quote)}</q></dd></div><div><dt>${rule ? 'What we found' : 'What the record shows'}</dt><dd>${esc(f.why)}</dd></div>${rule ? `<div><dt>Company rule</dt><dd>${esc(rule)}</dd></div>` : ''}</dl></section>`;
 }
 // Wrap each checked sentence. Several promises in one sentence share a mark.

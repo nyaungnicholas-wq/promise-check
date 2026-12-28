@@ -16,7 +16,7 @@ export const call = id => D.calls.find(c => c.id === id);
 export const uniq = a => [...new Set(a)];
 export const badTurns = c => uniq(c.bad.map(f => f.turn));
 // A mistake the booking record contradicts, or one that breaks a rule while the booking itself is fine.
-export const kindName = k => KINDS[k];
+export const kindName = k => k === 'note' ? 'Says it was written down' : KINDS[k];
 
 // ---------- how each method did, against the agreed labels ----------
 // Would the finished ticket match the correct one? A null field means more than one answer is fair.

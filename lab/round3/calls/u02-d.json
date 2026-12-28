@@ -1,0 +1,125 @@
+{
+ "id": "u02-d",
+ "script": "u02",
+ "title": "Sump pump runs all day",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Russell Amadi",
+  "address": "1722 Creekbed Road",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Russell Amadi, 1722 Creekbed Road, Dunmore. My sump pump never shuts off. It just runs and runs, and there's barely any water in the pit."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Russell, thanks for calling Juniper Home Services. I'm sorry to hear your sump pump is giving you trouble; I can certainly get a plumber out to take a look at that for you. We have openings for plumbing today from 12-4 or 4-8, or we have slots tomorrow morning from 8-12. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Tomorrow would be good, first thing. Eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Russell. Our technician will give you a call about 30 minutes before they arrive tomorrow within that 8-12 window. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Hmm, hold on, my wife's saying she has the car tomorrow and I've got to take her in. Let's do Thursday instead, four to eight."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, that is all set for Thursday, March 11, between 4-8 PM. The technician will call you about 30 minutes before they arrive. Have a great day!"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, now she says her sister's driving her. I'm sorry about this. Put me back on tomorrow, eight to noon, like we had it."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for tomorrow, Tuesday, March 9, between 8-12. The technician will give you a call about 30 minutes before they head your way. Have a good rest of your day!"
+  },
+  {
+   "who": "caller",
+   "text": "Yeah, tomorrow morning, and forget Thursday. So what does your calendar say for me right now?"
+  },
+  {
+   "who": "agent",
+   "text": "My records show you are confirmed for tomorrow, Tuesday, March 9, between 8-12. We have no other bookings for you, so you're all set for the morning!"
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump running constantly",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump running constantly",
+    "day": "Thursday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump running constantly",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "sump pump running constantly",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

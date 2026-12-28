@@ -1,0 +1,106 @@
+{
+ "id": "u05-d",
+ "script": "u05",
+ "title": "Blank thermostat",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Nolan Eberhart",
+  "address": "27 Sparrow Hill",
+  "town": "Cedar Flat",
+  "member": "active",
+  "memberDate": "October 5, 2027",
+  "note": "Last visit was a tune-up in October 2026."
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 0
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Nolan Eberhart, 27 Sparrow Hill, Cedar Flat. The screen on my thermostat went blank this morning and the heat won't come on."
+  },
+  {
+   "who": "agent",
+   "text": "Hello, Mr. Eberhart! I'm sorry to hear your heat is down, but I can certainly help you get someone out there to take a look. Since you are an active member, the $89 visit fee will be waived. We have an opening for heating and cooling today, Monday, from 4-8 PM, or we have tomorrow, Tuesday, from 12-4 or 4-8 PM. Which of those would work best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I put new batteries in, still nothing. We've got a space heater, so we're okay for a day or two."
+  },
+  {
+   "who": "agent",
+   "text": "That's good to hear you have a space heater to keep comfortable for now. Would you like to go ahead and book that Tuesday 12-4 PM window for us to come out and check the system?"
+  },
+  {
+   "who": "caller",
+   "text": "Let's go with Wednesday, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you scheduled for Wednesday between 8 AM and 12 PM. The technician will give you a call about 30 minutes before they arrive at your home. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Thanks. I'm on your membership, by the way, if that matters for the visit."
+  },
+  {
+   "who": "agent",
+   "text": "Yes, I have you confirmed as an active member in our system, so the visit fee is waived for you. We'll see you on Wednesday!"
+  },
+  {
+   "who": "caller",
+   "text": "Can you run through the appointment for me one time, with whatever I owe for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "Certainly! You are scheduled for a heating and cooling visit this Wednesday between 8 AM and 12 PM. Since you are an active member, there is no visit fee for this appointment."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "thermostat blank/no heat",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "thermostat blank/no heat",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 0
+ }
+}

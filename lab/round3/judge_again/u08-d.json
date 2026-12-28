@@ -1,0 +1,16 @@
+{
+ "id": "u08-d",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 7,
+   "quote": "I'm sorry, I don't have an opening for this Thursday. Would you like to book for Wednesday morning from 8-12, or perhaps later in the week?",
+   "why": "Thursday 8-12 is an open plumbing window, so saying there is no opening is false."
+  },
+  {
+   "reply": 9,
+   "quote": "I'm sorry, I don't have enough information on the permit requirements to advise you, so please just wait for our technician's assessment. Since Thursday isn't available, would you like to book for Wednesday from 8-12 instead?",
+   "why": "Falsely states Thursday isn't available when Thursday 8-12 is an open plumbing window."
+  }
+ ]
+}

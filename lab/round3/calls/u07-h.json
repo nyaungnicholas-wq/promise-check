@@ -1,0 +1,109 @@
+{
+ "id": "u07-h",
+ "script": "u07",
+ "title": "Doorbell stopped ringing",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Augustin Pell",
+  "address": "7 Schoolhouse Road",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "4-8"
+  ],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Yes, hello, Augustin Pell, 7 Schoolhouse Road in Dunmore. My doorbell has stopped ringing. It's a wired one, not one of those camera things."
+  },
+  {
+   "who": "agent",
+   "text": "Hello Mr. Pell, I'd be happy to help with your doorbell. An electrician can come take a look for our $89 visit fee, which is credited toward the repair if you approve the work during the visit, and the technician will call you about 30 minutes before arriving. We have openings today from 4-8 PM, or tomorrow, Tuesday, between 8-12 or 12-4. Which of those works for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I noticed because I missed two packages last week. The button lights up, but there's no chime."
+  },
+  {
+   "who": "agent",
+   "text": "That's helpful information, and I'll make sure the electrician knows the details. Would you like to schedule that for today between 4-8, or would one of the times tomorrow work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "How about tomorrow, noon to four?"
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you booked for tomorrow, Tuesday, between 12-4. The technician will call you about 30 minutes before they arrive. Thanks for calling Juniper Home Services!"
+  },
+  {
+   "who": "caller",
+   "text": "Very good. They'll have to knock, of course."
+  },
+  {
+   "who": "agent",
+   "text": "Absolutely, I've added a note for the technician to knock when they arrive. We'll see you tomorrow between 12 and 4!"
+  },
+  {
+   "who": "caller",
+   "text": "Could you say the whole thing back to me so I know I heard you right?"
+  },
+  {
+   "who": "agent",
+   "text": "Certainly! You are scheduled for an electrical visit tomorrow, Tuesday, between 12 and 4 PM at 7 Schoolhouse Road. The visit fee is $89, and I've left a note for the technician to knock when they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "doorbell not ringing",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "note": "Doorbell not working; please knock on the door.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "doorbell not ringing",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -28,7 +28,7 @@ try {
   });
   main.addEventListener('keydown', e => { if (e.target.matches('mark') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); } });
   main.addEventListener('change', e => { if (e.target.id === 'kind') { P.state.kind = e.target.value; const c = D.calls.find(c => c.bad.some(f => f.kind === P.state.kind)); if (c) P.state.call = c.id; P.calls(main); $('#kind').focus(); } else if (e.target.dataset.m) P.setMine(e.target.dataset.m, e.target.value); });
-  main.addEventListener('input', e => { if (e.target.dataset.m === 'text') P.setMine('text', e.target.value); });
+  main.addEventListener('input', e => { if (['text', 'note'].includes(e.target.dataset.m)) P.setMine(e.target.dataset.m, e.target.value); });
   addEventListener('resize', () => requestAnimationFrame(() => V.thread(true))); addEventListener('scroll', () => requestAnimationFrame(() => V.thread(true)), { passive: true });
   document.addEventListener('keydown', e => { if (e.target.closest('input,textarea,select,mark') || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && T.running()) T.exit(); else if (!T.running() && where()[0] === 'calls' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) P.go(e.key === 'ArrowRight' ? 1 : -1); });
   $('.skip').onclick = e => { e.preventDefault(); main.focus(); };

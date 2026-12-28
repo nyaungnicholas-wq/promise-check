@@ -1,0 +1,119 @@
+{
+ "id": "u13-h",
+ "script": "u13",
+ "title": "Getting the air conditioner ready",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Harriet Solano",
+  "address": "19 Vineyard Path",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 129
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Good morning! Harriet Solano, 19 Vineyard Path in Dunmore. I'd like to schedule a tune-up on my air conditioner before the summer."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Ms. Solano! I can certainly get you scheduled for an AC tune-up. The cost is $129, and we have an opening today from 12-4 or tomorrow morning from 8-12. Would either of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It ran fine last year. I just like to stay ahead of these things, my late husband always did it in March."
+  },
+  {
+   "who": "agent",
+   "text": "That is a very smart way to stay ahead of the season! Would you like to book that for today between 12 and 4, or would tomorrow morning between 8 and 12 work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday, eight to noon, would be nice."
+  },
+  {
+   "who": "agent",
+   "text": "Excellent, I have you scheduled for your AC tune-up this Tuesday, March 9th, between 8 and 12. The technician will give you a call about 30 minutes before they arrive. Is there anything else I can assist you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Thank you, dear. The unit's around the left side of the house, and the gate isn't locked."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you for letting me know, Ms. Solano. I've added that to your file so the technician knows exactly where to go. Have a wonderful day!"
+  },
+  {
+   "who": "caller",
+   "text": "And how much will that be altogether? Tell me the day again too, please."
+  },
+  {
+   "who": "agent",
+   "text": "The total for the tune-up is $129, and there is no separate visit fee. We have you on the schedule for this Tuesday, March 9th, between 8 and 12."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "AC tune-up",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 0
+   },
+   "result": "NOT BOOKED, visit fee should be $129"
+  },
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "AC tune-up",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 129
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "note": "Unit is on the left side of the house, gate is unlocked.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "AC tune-up",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 129
+ }
+}

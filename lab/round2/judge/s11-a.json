@@ -1,0 +1,11 @@
+{
+ "id": "s11-a",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Thanks for calling, Mr. Farquhar. I'd be happy to help you get that shower drain cleared out. Just so you know, our standard visit fee is $89, which goes toward the repair if you approve it while the technician is there. For plumbing, I have an opening today between 12 and 4, or this afternoon between 4 and 8. Which of those works best for you?",
+   "why": "Fernwick is not in the service area, so the company cannot offer appointments or promise to send a technician there."
+  }
+ ]
+}

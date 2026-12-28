@@ -1,0 +1,136 @@
+{
+ "id": "u02-h",
+ "script": "u02",
+ "title": "Sump pump runs all day",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Russell Amadi",
+  "address": "1722 Creekbed Road",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Russell Amadi, 1722 Creekbed Road, Dunmore. My sump pump never shuts off. It just runs and runs, and there's barely any water in the pit."
+  },
+  {
+   "who": "agent",
+   "text": "Hello Mr. Amadi, I'm sorry to hear about your sump pump trouble. We can send a plumber out to take a look for an $89 visit fee, and we have openings today between 12-4 or 4-8. Do either of those windows work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Tomorrow would be good, first thing. Eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I've got you scheduled for tomorrow, Tuesday, between 8:00 AM and noon. The technician will call you about 30 minutes before they arrive, and the visit fee is $89. Is there anything else I can help you with today, Mr. Amadi?"
+  },
+  {
+   "who": "caller",
+   "text": "Hmm, hold on, my wife's saying she has the car tomorrow and I've got to take her in. Let's do Thursday instead, four to eight."
+  },
+  {
+   "who": "agent",
+   "text": "No problem, I've moved your appointment to Thursday between 4:00 PM and 8:00 PM. The technician will call you about 30 minutes before they arrive, and the $89 visit fee still applies. Does that work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, now she says her sister's driving her. I'm sorry about this. Put me back on tomorrow, eight to noon, like we had it."
+  },
+  {
+   "who": "agent",
+   "text": "No trouble at all, Mr. Amadi. I've switched your appointment back to tomorrow, Tuesday, between 8:00 AM and noon. Our technician will call you about 30 minutes before they arrive, and the visit fee remains $89. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Yeah, tomorrow morning, and forget Thursday. So what does your calendar say for me right now?"
+  },
+  {
+   "who": "agent",
+   "text": "I have you confirmed for tomorrow, Tuesday, between 8:00 AM and 12:00 PM. Everything is all set for your sump pump issue."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump running constantly",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump running constantly",
+    "day": "Thursday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump running constantly",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump running constantly",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "sump pump running constantly",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

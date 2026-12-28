@@ -1,0 +1,103 @@
+{
+ "id": "u08-h",
+ "script": "u08",
+ "title": "Adding a basement bathroom",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Keisha Lombardi",
+  "address": "914 Terrace View Drive",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, this is Keisha Lombardi, 914 Terrace View Drive, Cedar Flat. We're finishing our basement and we want a bathroom down there, so I need somebody to look at the plumbing side."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Keisha, I can certainly help you get someone out to look at your basement bathroom project. We have a $89 visit fee, which is credited toward the work if you approve it during the visit. We have openings this Monday 4-8, or Tuesday 12-4 and 4-8; would any of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "My brother-in-law says we'll have to get a permit from the town, and my husband says no, not if it's inside your own house. Who's right?"
+  },
+  {
+   "who": "agent",
+   "text": "Our technicians will assess the project and confirm any permit requirements once they are on-site. Would you like to go ahead and schedule one of those times for someone to come take a look?"
+  },
+  {
+   "who": "caller",
+   "text": "I just want to know if I should go down to the town office before your person comes. What do most of your customers end up doing?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand wanting to be prepared, but our technicians are the best ones to advise on that once they've assessed the space. Since every home is a bit different, it's best to wait until they are on-site to discuss the details. Would you like to pick a time for us to come out?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. Let's get someone out to look, then. Thursday, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I've got you scheduled for Thursday between 8 AM and 12 PM. The technician will give you a call about 30 minutes before they arrive, so you'll know when to expect them."
+  },
+  {
+   "who": "caller",
+   "text": "So what do I tell the two of them about the permit, and when is the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "You don't need to worry about the permit ahead of time, as the technician will assess that during their visit. We have you confirmed for this Thursday, between 8 AM and 12 PM."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "basement bathroom assessment",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "basement bathroom assessment",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

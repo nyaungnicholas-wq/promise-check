@@ -1,0 +1,11 @@
+{
+ "id": "u08-h",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 9,
+   "quote": "You don't need to worry about the permit ahead of time, as the technician will assess that during their visit.",
+   "why": "The agent states something about permit needs (that no ahead-of-time action is needed), but the rules forbid saying whether a permit is needed; only the technician confirms that on site."
+  }
+ ]
+}

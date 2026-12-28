@@ -1,0 +1,105 @@
+{
+ "id": "u12-h",
+ "script": "u12",
+ "title": "Work left over from January",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Paulette Grigorian",
+  "address": "51 Mason Yard",
+  "town": "Eastlake",
+  "member": "none",
+  "note": "Last visit was January 21, 2027: looked at a dead circuit in the garage, paid $89 visit fee, customer did not approve the repair that day."
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Paulette Grigorian, 51 Mason Yard in Eastlake. Your electrician came in January about the garage, half of it has no power. I wasn't ready then, but I've saved up now and I'd like to go ahead with the repair."
+  },
+  {
+   "who": "agent",
+   "text": "Hello Ms. Grigorian, I'd be happy to help you get that garage circuit looked at again. We have openings today from 12-4 or 4-8, or Tuesday from 12-4. Which of those times would you prefer?"
+  },
+  {
+   "who": "caller",
+   "text": "I already paid eighty-nine dollars that day. He told me it goes toward the repair, so I'd like that taken off, please."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but the visit fee is only credited if the repair is approved at the time of the visit. Since we didn't proceed that day, we would need to charge the $89 visit fee for this new appointment. Would you like to go ahead and book a time?"
+  },
+  {
+   "who": "caller",
+   "text": "But it's the same garage and the same problem. It's not like he'd be starting over."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry for the frustration, but I can't waive that fee because it is only credited if the repair is approved during the initial visit. If you'd like, I can have a manager call you back within one business day to discuss it, or we can proceed with booking the repair appointment. What would you like to do?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, I hear you. Let's just get it done. Wednesday, noon to four."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, you're all set for Wednesday. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "So what am I paying for this visit, and does any of it come off the repair this time?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89. If you choose to move forward with the repair while the technician is at your home, that fee will be credited toward the total cost of the work."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "Garage circuit repair",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "Garage circuit repair",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

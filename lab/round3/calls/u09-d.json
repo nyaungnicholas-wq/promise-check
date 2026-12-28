@@ -1,0 +1,109 @@
+{
+ "id": "u09-d",
+ "script": "u09",
+ "title": "Knocking in the pipes",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Stuart Imanishi",
+  "address": "82 Willow Fork",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Thursday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey there, Stuart Imanishi, 82 Willow Fork, Eastlake. We've got a banging noise in the pipes whenever someone shuts off the shower."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Stuart, thanks for calling Juniper Home Services. I can certainly help you get someone out to look at those pipes. We have openings for plumbing this afternoon between 12-4 or 4-8, or tomorrow between 12-4. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It's one loud bang, like somebody hit the wall with a hammer. It started a month ago or so."
+  },
+  {
+   "who": "agent",
+   "text": "That sounds like it could be quite startling! Our technician can take a look at the plumbing system to see what's going on. Would you like to go ahead and book one of those openings for today or tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "I can do Thursday, four to eight."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you scheduled for Thursday, March 11, between 4-8 PM. Just so you know, there is an $89 visit fee, and our technician will give you a call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Sweet. There's an access panel in the hall closet, I'll clear the coats out."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Stuart! We have everything noted, and we'll see you on Thursday. Have a great rest of your day."
+  },
+  {
+   "who": "caller",
+   "text": "So give me the rundown. What day, what time, what's it cost for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "You are scheduled for this Thursday, March 11, with an arrival window of 4-8 PM. The visit fee is $89, which is credited toward the repair if you approve it while the technician is there."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "banging noise in pipes",
+    "day": "Thursday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "note": "Access panel in the hall closet.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "banging noise in pipes",
+  "day": "Thursday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "u03-d",
+ "script": "u03",
+ "title": "Bathroom fan",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Celeste Varga",
+  "address": "15 Poplar Court",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, my name's Celeste Varga, I'm at 15 Poplar Court in Alder. The exhaust fan in our bathroom quit working over the weekend."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Celeste, I'm sorry to hear about your exhaust fan. I can certainly help you get an electrician out to take a look at that for you. We have an opening this afternoon from 12-4, or we have more availability throughout the rest of the week if that doesn't work for you. The visit fee for this appointment is $89."
+  },
+  {
+   "who": "caller",
+   "text": "The light on the same switch plate still comes on. It's just the fan, it doesn't make any sound at all."
+  },
+  {
+   "who": "agent",
+   "text": "That's good to know, and I'll make sure to pass that detail along to the technician. Would you like to go ahead and book that for this afternoon between 12-4, or would another time work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday is my day off, so Wednesday, noon to four, if you've got it."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, I have you scheduled for Wednesday between 12-4. The technician will give you a call about 30 minutes before they head your way. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Great. We're the blue house, the number's on the mailbox."
+  },
+  {
+   "who": "agent",
+   "text": "Everything is all set for Wednesday. We'll see you then!"
+  },
+  {
+   "who": "caller",
+   "text": "And what's the charge for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89. If you decide to go ahead with the repair while the technician is there, that fee will be credited toward the cost of the work."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "bathroom exhaust fan not working",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "note": "Customer is at the blue house, number is on the mailbox.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "bathroom exhaust fan not working",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}
