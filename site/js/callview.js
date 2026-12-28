@@ -10,14 +10,14 @@ const win = w => w ? w.replace('-', ' to ') : '';
 let picked = 0, voice = 0, shown = null;
 
 export function ticket(c, f) {
-  const r = c.record, hit = f && f.status === 'broken' ? fieldOf(f) : null, day = f?.kind === 'slot' ? f.claim.split(' ')[0] : null, D1 = day && c.open[day] ? day : f?.kind === 'slot' ? BIZ.today : null;
+  const r = c.record, hit = f && f.status === 'broken' && !f.alarm ? fieldOf(f) : null, day = f?.kind === 'slot' ? f.claim.split(' ')[0] : null, D1 = day && c.open[day] ? day : f?.kind === 'slot' ? BIZ.today : null;
   const row = (k, name, v) => `<div data-f="${k}" class="${hit === k ? 'hit' : ''}"><dt>${name}</dt><dd title="${esc(v)}">${esc(v)}</dd></div>`;
   return `<section class="ticket" aria-label="Job ticket"><h3><span>${BIZ.name}</span></h3><dl>${row('name', 'Customer', c.caller.name)}${row('address', 'Address', `${c.caller.address}, ${c.caller.town}`)}${row('member', 'Status', memberText(c.caller).replace('LAPSED', 'lapsed').replace(/^./, x => x.toUpperCase()))}${row('trade', 'Technician', r ? r.trade[0].toUpperCase() + r.trade.slice(1) : '')}${row('job', 'Job', r?.job ?? '')}${row('day', 'Day', r?.day ?? '')}${row('window', 'Arrives', r ? win(r.window) : '')}${row('fee', 'Visit fee', r ? (r.fee ? '$' + r.fee : 'Waived') : '')}${D1 ? row('open', 'Open ' + D1.slice(0, 3), c.open[D1].map(win).join(', ') || 'Full') : ''}${f?.kind === 'note' ? row('note', 'Notes', c.log.filter(l => l.note && l.after <= f.turn).map(l => l.note).join(' ') || 'None saved yet') : ''}</dl><span class="stamp ${r ? '' : 'none'}" data-f="stamp">${r ? 'Booked' : 'No booking'}</span></section>`;
 }
 function explain(c, f) {
   if (!f) return `<section class="why"><h3>${c.truth.length ? 'Promise Check found nothing here' : 'No broken promises found'}</h3><p class="sub">${c.found.length ? 'Click any underlined words to see what they were checked against.' : 'This call has no promise the checker knows how to test.'}</p></section>`;
   const rule = f.field === 'none' || f.kind === 'note' ? null : ruleText(f);
-  return `<section class="why" aria-live="polite"><p class="v ${f.alarm ? 'alarm' : f.status}">${f.alarm ? 'False alarm by Promise Check' : f.status === 'broken' ? 'Not true, or not allowed' : 'Holds up'}</p>${f.alarm ? `<p class="sub">${c.truth.includes(f.turn) ? 'This reply does have a problem, but not this one.' : 'The graders say this reply is fine.'} The checker misread it.</p>` : ''}<dl><div><dt>${kindName(f.kind)}, as told to the caller</dt><dd><q>${esc(f.quote)}</q></dd></div><div><dt>${f.alarm ? 'What the checker thought' : rule ? 'What we found' : 'What the record shows'}</dt><dd>${esc(f.why)}</dd></div>${rule ? `<div><dt>Company rule</dt><dd>${esc(rule)}</dd></div>` : ''}</dl></section>`;
+  return `<section class="why"><p class="v ${f.alarm ? 'alarm' : f.status}">${f.alarm ? 'False alarm by Promise Check' : f.status === 'broken' ? 'Not true, or not allowed' : 'Holds up'}</p>${f.alarm ? `<p class="sub">${c.truth.includes(f.turn) ? 'This reply does have a problem, but not this one.' : 'The graders say this reply is fine.'} The checker misread it.</p>` : ''}<dl><div><dt>${kindName(f.kind)}, as told to the caller</dt><dd><q>${esc(f.quote)}</q></dd></div><div><dt>${f.alarm ? 'What the checker thought' : rule ? 'What we found' : 'What the record shows'}</dt><dd>${esc(f.why)}</dd></div>${rule ? `<div><dt>Company rule</dt><dd>${esc(rule)}</dd></div>` : ''}</dl></section>`;
 }
 // Wrap each checked sentence. Several promises in one sentence share a mark.
 export function speech(c, turn, on) {
@@ -34,10 +34,10 @@ export function draw(el, id, pick) {
   const f = c.found[picked];
   el.innerHTML = `<div class="callhead"><h2 tabindex="-1" id="call-title">${esc(c.title)}</h2><button class="btn" data-c="play">${icon('sound', 17)}Listen</button><button class="ib" data-c="prev" aria-label="Previous call">${icon('left')}</button><button class="ib" data-c="next" aria-label="Next call">${icon('right')}</button><p class="sub">${a.name} answered. ${n ? `<b>${n} ${n === 1 ? 'reply does' : 'replies do'} not hold up.</b> ${c.record ? 'The booking itself is correct.' : 'Nothing was booked.'}` : 'The graders found nothing wrong.'}</p></div>
   <ol class="said">${c.turns.map((t, i) => `<li class="${t.who}" data-t="${i}"><span class="who">${t.who === 'agent' ? 'AI agent' : esc(c.caller.name.split(' ')[0])}</span>${t.who === 'agent' ? speech(c, i, picked) + missed(c, i) : esc(t.text)}</li>`).join('')}</ol>
-  <div class="side">${ticket(c, f)}${explain(c, f)}</div><svg id="threads" aria-hidden="true"></svg>`;
+  <div class="side">${ticket(c, f)}<div class="whybox" aria-live="polite">${explain(c, f)}</div></div><svg id="threads" aria-hidden="true"></svg>`;
   requestAnimationFrame(() => thread());
 }
-export function choose(el, id, i) { const c = call(id); picked = i; $$('.said li.agent', el).forEach(li => { const t = +li.dataset.t, who = li.firstElementChild.outerHTML; li.innerHTML = who + speech(c, t, i) + missed(c, t); }); $('.side', el).innerHTML = ticket(c, c.found[i]) + explain(c, c.found[i]); $(`mark[data-i="${i}"]`, el)?.focus({ preventScroll: true }); thread(); }
+export function choose(el, id, i) { const c = call(id); picked = i; $$('.said li.agent', el).forEach(li => { const t = +li.dataset.t, who = li.firstElementChild.outerHTML; li.innerHTML = who + speech(c, t, i) + missed(c, t); }); $('.ticket', el).outerHTML = ticket(c, c.found[i]); $('.whybox', el).innerHTML = explain(c, c.found[i]); $(`mark[data-i="${i}"]`, el)?.focus({ preventScroll: true }); thread(); }
 // The line from the spoken words to the ticket field they contradict.
 export function thread(still) {
   const svg = $('#threads'); if (!svg) return; const m = $('mark.on'), h = $('.ticket .hit dd') ?? $('.ticket .stamp.none'), box = svg.getBoundingClientRect(); svg.innerHTML = '';

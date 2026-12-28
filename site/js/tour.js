@@ -45,7 +45,7 @@ let i = -1, timers = [], t0 = 0, spent = 0, paused = false, raf = 0;
 function later(fn, ms) { timers.push({ fn, at: ms }); }
 export const running = () => i >= 0;
 export function start() { document.body.classList.add('touring'); $('#tour').hidden = false; play(0); $('#tour [data-t=pause]')?.focus(); }
-export function exit() { if (i < 0) return; STEPS[i].end?.(); i = -1; timers = []; cancelAnimationFrame(raf); $('#tour').hidden = true; document.body.classList.remove('touring'); $('#b-tour').focus(); dispatchEvent(new Event('hashchange')); }
+export function exit() { if (i < 0) return; STEPS[i].end?.(); i = -1; timers = []; cancelAnimationFrame(raf); $('#tour').hidden = true; document.body.classList.remove('touring'); dispatchEvent(new Event('hashchange')); $('#b-tour').focus({ preventScroll: true }); }
 function play(k) {
   V.hush(); if (i >= 0) STEPS[i].end?.();
   timers = []; i = k; spent = 0; paused = false; t0 = performance.now(); draw(); STEPS[i].go();
@@ -66,10 +66,10 @@ function finish() {
   $('#tour h2').focus();
 }
 function draw() {
-  const s = STEPS[i], b = (k, ic, l) => `<button class="ib" data-t="${k}" aria-label="${l}" title="${l}">${icon(ic)}</button>`, focus = document.activeElement?.dataset?.t;
+  const s = STEPS[i], b = (k, ic, l) => `<button class="ib" data-t="${k}" aria-label="${l}" title="${l}">${icon(ic)}</button>`, now = document.activeElement?.closest('#tour') ? document.activeElement.dataset : {}, focus = now.t ? `[data-t=${now.t}]` : now.go ? `[data-go="${now.go}"]` : null;
   $('#tour').innerHTML = `<div aria-live="polite"><h2>${s.t}</h2><p></p></div><div class="row"><div class="steps">${STEPS.map((x, k) => `<button data-go="${k}" aria-label="Step ${k + 1} of ${STEPS.length}" ${k === i ? 'aria-current="step"' : ''}><i style="--p:${k < i ? 100 : 0}%"></i></button>`).join('')}</div>${b('back', 'back', 'Previous step')}${b('pause', 'pause', 'Pause')}${b('skip', 'skip', 'Next step')}${b('replay', 'replay', 'Start again')}${b('exit', 'x', 'Leave the demo')}</div>`;
   $('#tour p').textContent = s.p();
-  if (focus) $(`#tour [data-t=${focus}]`)?.focus();
+  if (focus) $('#tour ' + focus)?.focus();
 }
 export function init() {
   for (const k of Object.keys(NEEDS).map(Number).reverse()) if (!pick()[NEEDS[k]]) STEPS.splice(k, 1);

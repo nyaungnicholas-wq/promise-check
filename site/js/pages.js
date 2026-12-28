@@ -52,7 +52,7 @@ Agent: The visit is free, and most leaks run about $200 to fix.
 Caller: The side gate sticks, so tell him to push hard.
 Agent: I've added a note about the gate.`;
 let mine = { text: sample, member: 'none', town: 'Alder', booked: 'yes', trade: 'plumbing', day: 'Thursday', window: '12-4', note: '' };
-export function parse(text) { const turns = []; for (const raw of text.split(/\n+/)) { const m = raw.match(/^\s*(agent|ai|rep|csr|receptionist|assistant|caller|customer|user|client)\s*[:\-]\s*(.*)$/i); if (m) turns.push({ who: /caller|customer|user|client/i.test(m[1]) ? 'caller' : 'agent', text: m[2].trim() }); else if (turns.length && raw.trim()) turns.at(-1).text += ' ' + raw.trim(); else if (raw.trim()) turns.push({ who: 'agent', text: raw.trim() }); } return turns.filter(t => t.text).map(t => ({ ...t, text: t.text.slice(0, 1500) })); }
+export function parse(text) { const turns = []; for (const raw of text.split(/\n+/)) { const m = raw.match(/^\s*(agent|ai|rep|csr|receptionist|assistant|caller|customer|user|client)\s*[:\-]\s*(.*)$/i); if (m) turns.push({ who: /caller|customer|user|client/i.test(m[1]) ? 'caller' : 'agent', text: m[2].trim() }); else if (turns.length && raw.trim()) turns.at(-1).text += ' ' + raw.trim(); else if (raw.trim()) turns.push({ who: 'agent', text: raw.trim() }); } return turns.filter(t => t.text).map(t => ({ ...t, text: t.text.slice(0, 1500), cut: t.text.length > 1500 })); }
 const opt = (v, l, on) => `<option value="${v}" ${v === on ? 'selected' : ''}>${l ?? v}</option>`;
 export function tryit(main) {
   const sel = (k, n, os) => `<div class="f"><label for="m-${k}">${n}</label><select id="m-${k}" data-m="${k}">${os.map(o => Array.isArray(o) ? opt(...o, mine[k]) : opt(o, o, mine[k])).join('')}</select></div>`;
@@ -60,10 +60,12 @@ export function tryit(main) {
   judgeMine();
 }
 export function judgeMine() {
-  const turns = parse(mine.text), record = mine.booked === 'yes' ? { trade: mine.trade, job: '', day: mine.day, window: mine.window, fee: mine.member === 'active' ? 0 : 89 } : null, all = Object.fromEntries(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(d => [d, d === 'Monday' ? [] : BIZ.windows]));
+  const turns = parse(mine.text), long = turns.some(t => t.cut);
+  if (!turns.some(t => t.who === 'agent')) { $('.out').innerHTML = '<h2>Add a line that starts with Agent:</h2>'; return; }
+  const record = mine.booked === 'yes' ? { trade: mine.trade, job: '', day: mine.day, window: mine.window, fee: mine.member === 'active' ? 0 : 89 } : null, all = Object.fromEntries(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(d => [d, d === 'Monday' ? [] : BIZ.windows]));
   const f = check({ trade: mine.trade, caller: { name: 'Caller', address: '', town: mine.town, member: mine.member }, open: all, turns, log: [...(record ? [{ after: 0, request: record, result: 'BOOKED' }] : []), ...(mine.note.trim() ? [{ after: -1, note: mine.note, result: 'NOTED' }] : [])], record, afterHours: false }), b = f.filter(x => x.status === 'broken'), k = f.filter(x => x.status === 'kept');
   const li = x => `<li><p class="v ${x.status}">${x.status === 'broken' ? 'Broken' : 'Holds up'}: ${kindName(x.kind).toLowerCase()}</p><p><q>${esc(x.quote)}</q></p><p class="sub">${esc(x.why)} ${x.status === 'broken' && x.rule && x.kind !== 'note' ? esc(RULES[x.rule]) : ''}</p></li>`;
-  $('.out').innerHTML = `<h2>${!turns.some(t => t.who === 'agent') ? 'Add a line that starts with Agent:' : b.length ? `${b.length} broken ${b.length === 1 ? 'promise' : 'promises'}` : 'No broken promises found'}</h2><p class="sub" style="font-size:15px">Today is Monday and today is full. Every other day is open.</p><ul style="margin-top:8px">${b.map(li).join('')}${k.map(li).join('')}</ul>`;
+  $('.out').innerHTML = `<h2>${b.length ? `${b.length} broken ${b.length === 1 ? 'promise' : 'promises'}` : long ? 'Nothing found in the part that was checked' : 'No broken promises found'}</h2>${long ? '<p><b>One line is too long. Only its first 1,500 characters were checked.</b></p>' : ''}<p class="sub" style="font-size:15px">Today is Monday and today is full. Every other day is open.</p><ul style="margin-top:8px">${b.map(li).join('')}${k.map(li).join('')}</ul>`;
 }
 export const setMine = (k, v) => { mine[k] = v; judgeMine(); };
 

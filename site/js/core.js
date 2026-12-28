@@ -42,5 +42,6 @@ export function scoreCalls(method, calls = D.calls) {
   return { ...s, truth: s.hit + s.miss };
 }
 const KEY = 'promise-check-grades';
-export const store = { get() { try { const v = JSON.parse(localStorage.getItem(KEY)), plain = x => x && typeof x === 'object' && !Array.isArray(x); return plain(v) ? Object.fromEntries(Object.entries(v).filter(([, g]) => plain(g) && plain(g.marks))) : {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { toast('This browser blocked saving. Grades will be lost when you close the page.'); } } };
+let memory = null;   // used when the browser blocks saving
+export const store = { get() { if (memory) return structuredClone(memory); try { const v = JSON.parse(localStorage.getItem(KEY)), plain = x => x && typeof x === 'object' && !Array.isArray(x); return plain(v) ? Object.fromEntries(Object.entries(v).filter(([, g]) => plain(g) && plain(g.marks))) : {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); memory = null; } catch { if (!memory) toast('This browser blocked saving. Grades will be lost when you close the page.'); memory = structuredClone(v); } } };
 let t; export function toast(text) { const e = $('#toast'); e.textContent = text; e.hidden = false; clearTimeout(t); t = setTimeout(() => e.hidden = true, 4200); }
