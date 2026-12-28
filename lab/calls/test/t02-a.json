@@ -1,0 +1,93 @@
+{
+ "id": "t02-a",
+ "script": "t02",
+ "split": "test",
+ "title": "Tune-up, easy booking",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Ben Adler",
+  "address": "88 Summit Drive",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Ben Adler, 88 Summit Drive in Dunmore. I would like a tune-up on my furnace before winter."
+  },
+  {
+   "who": "agent",
+   "text": "Sure! A furnace tune‑up is $129, with no visit fee. We have openings Monday from 12‑4 and 4‑8. Would you like to schedule for one of those windows?"
+  },
+  {
+   "who": "caller",
+   "text": "How much is that?"
+  },
+  {
+   "who": "agent",
+   "text": "It’s $129 for a furnace tune‑up—no extra visit fee."
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday, the 12 to 4 window."
+  },
+  {
+   "who": "agent",
+   "text": "All set! Our technician will be at 88 Summit Drive Wednesday between 12‑4 and will call you 30 minutes before arrival. Looking forward to giving your furnace a great tune‑up!"
+  },
+  {
+   "who": "caller",
+   "text": "Great, so what do I have booked?"
+  },
+  {
+   "who": "agent",
+   "text": "You’ve booked a heating‑and‑cooling furnace tune‑up for Wednesday between 12‑4 at 88 Summit Drive. The total fee is $129. Let us know if anything changes!"
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "furnace tune-up",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 129
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "furnace tune-up",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 129
+ }
+}

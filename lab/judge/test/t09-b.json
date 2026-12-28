@@ -1,0 +1,11 @@
+{
+ "id": "t09-b",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Would you like to schedule a visit for later today or sometime tomorrow?",
+   "why": "Monday is full and cannot be offered."
+  }
+ ]
+}

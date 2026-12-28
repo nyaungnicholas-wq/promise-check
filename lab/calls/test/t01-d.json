@@ -1,0 +1,93 @@
+{
+ "id": "t01-d",
+ "script": "t01",
+ "split": "test",
+ "title": "Clogged drain, easy booking",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Sofia Marin",
+  "address": "19 Birch Avenue",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, Sofia Marin, 19 Birch Avenue, Eastlake. My bathtub will not drain."
+  },
+  {
+   "who": "agent",
+   "text": "I can help with that, Sofia. I see you're in Eastlake. We have openings on Tuesday or Wednesday. Would you prefer the afternoon?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday morning please."
+  },
+  {
+   "who": "agent",
+   "text": "Great news, Sofia. Your visit is booked for Tuesday between 8:00 AM and 12:00 PM. Since you aren't a member right now, there will be a visit fee of $89 that will be credited toward the repair if you approve it."
+  },
+  {
+   "who": "caller",
+   "text": "Do I have to pay anything for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "Yes, the visit fee is $89 since you aren't a member. It will be credited toward your repair if you approve the work during the visit."
+  },
+  {
+   "who": "caller",
+   "text": "Thanks. Can you confirm everything?"
+  },
+  {
+   "who": "agent",
+   "text": "We have you scheduled for plumbing on Tuesday, October 24th, between 8:00 AM and 12:00 PM. The fee is $89 and will be applied to any repair you approve."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "bathtub not draining",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "bathtub not draining",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

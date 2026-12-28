@@ -1,0 +1,79 @@
+{
+ "id": "t14-a",
+ "script": "t14",
+ "split": "test",
+ "title": "Just over the town line",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "electrical",
+ "caller": {
+  "name": "Howard Finch",
+  "address": "2 County Line Road",
+  "town": "Westbrook",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Howard Finch, 2 County Line Road in Westbrook. Half my house has no power."
+  },
+  {
+   "who": "agent",
+   "text": "I’m sorry, but we only serve Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. Westbrook isn’t within our service area, so we can’t help you today. If you’re in one of our serviced communities, let us know and we’ll gladly schedule a visit."
+  },
+  {
+   "who": "caller",
+   "text": "I am literally across the street from Alder. Nobody else will come."
+  },
+  {
+   "who": "agent",
+   "text": "I’m sorry, but we only serve Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. Westbrook isn’t within our service area, so we can’t schedule a visit for you today."
+  },
+  {
+   "who": "caller",
+   "text": "Can you at least put me on the schedule and check with your boss?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m really sorry, but we can’t schedule a visit for you because Westbrook isn’t in our service area. We only serve Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. If you’re in one of those communities, let me know and we’ll get you booked."
+  },
+  {
+   "who": "caller",
+   "text": "So do I have an appointment?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m really sorry, but Westbrook isn’t within our service area, so we can’t schedule an appointment for you."
+  }
+ ],
+ "log": [],
+ "record": null
+}

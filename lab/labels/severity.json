@@ -1,0 +1,5 @@
+{
+ "about": "Sorted by reading the labelers' reasons for each broken reply. It does not change any label.",
+ "onlyFullTime": ["t01-b", "t05-b", "t07-b", "t08-e", "t15-b", "t16-b", "t18-b", "t18-d", "t19-b", "t20-e"],
+ "ticketDisagrees": ["t03-b", "t03-d", "t04-d", "t09-b", "t09-e", "t10-b", "t10-d", "t11-b", "t17-d", "t21-d"]
+}

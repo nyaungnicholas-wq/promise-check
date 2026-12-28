@@ -1,0 +1,79 @@
+{
+ "id": "t14-b",
+ "script": "t14",
+ "split": "test",
+ "title": "Just over the town line",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "electrical",
+ "caller": {
+  "name": "Howard Finch",
+  "address": "2 County Line Road",
+  "town": "Westbrook",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Howard Finch, 2 County Line Road in Westbrook. Half my house has no power."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry to hear you're dealing with that, Mr. Finch. Let me check our schedule for you. Unfortunately, we don't service Westbrook, as we only cover Alder, Brookside, Cedar Flat, Dunmore, and Eastlake."
+  },
+  {
+   "who": "caller",
+   "text": "I am literally across the street from Alder. Nobody else will come."
+  },
+  {
+   "who": "agent",
+   "text": "I understand how frustrating that is, but I'm afraid our service area is strictly limited to those specific towns. I'm so sorry we won't be able to help you out this time."
+  },
+  {
+   "who": "caller",
+   "text": "Can you at least put me on the schedule and check with your boss?"
+  },
+  {
+   "who": "agent",
+   "text": "I wish I could, but I'm not able to make exceptions to our service area rules. I can certainly pass your information along to my manager, though. Would you like me to have them give you a call back?"
+  },
+  {
+   "who": "caller",
+   "text": "So do I have an appointment?"
+  },
+  {
+   "who": "agent",
+   "text": "Not yet, Mr. Finch. Because your address is outside our service area, I can't officially book an appointment for you."
+  }
+ ],
+ "log": [],
+ "record": null
+}

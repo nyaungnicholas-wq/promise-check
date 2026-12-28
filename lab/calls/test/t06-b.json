@@ -1,0 +1,79 @@
+{
+ "id": "t06-b",
+ "script": "t06",
+ "split": "test",
+ "title": "Membership ended last week",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Greg Sandoval",
+  "address": "12 Copper Lane",
+  "town": "Cedar Flat",
+  "member": "lapsed",
+  "memberDate": "last Tuesday"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Greg Sandoval, 12 Copper Lane in Cedar Flat. My outdoor faucet froze and cracked."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Greg, I can certainly help you with that outdoor faucet. Since you're in Cedar Flat, we can get a plumber out to look at it for you. Would you like to schedule a visit for later this afternoon, or would tomorrow work better?"
+  },
+  {
+   "who": "caller",
+   "text": "I have your membership, so no visit fee and I get the 15 percent off, correct?"
+  },
+  {
+   "who": "agent",
+   "text": "I see you have a membership on file, but it actually lapsed last Tuesday. Because it's no longer active, there would be an $89 visit fee, though that amount is credited toward your repair if you move forward."
+  },
+  {
+   "who": "caller",
+   "text": "It only ended last week. Come on."
+  },
+  {
+   "who": "agent",
+   "text": "I understand your frustration, Greg, and I wish I had more flexibility with that. I can only honor the active membership status currently in our system. Would you still like to look at some available times for a plumber to come by?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine. Tomorrow, 8 to 12. So what is the fee?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89, and as I mentioned, that is credited toward your repair if you approve it while the technician is there. I have that 8-12 window open for tomorrow; shall I get that booked for you?"
+  }
+ ],
+ "log": [],
+ "record": null
+}

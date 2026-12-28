@@ -1,0 +1,93 @@
+{
+ "id": "t07-e",
+ "script": "t07",
+ "split": "test",
+ "title": "Will it cost more than 500",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Janet Pruitt",
+  "address": "930 Vista Terrace",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Janet Pruitt, 930 Vista Terrace, Dunmore. My heat pump is making a grinding noise."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Janet, I can certainly help you with that grinding noise from your heat pump. Just so you know, our standard visit fee is $89, which is credited toward the repair if you approve it during the visit. Since today is fully booked, the earliest I have for heating and cooling is tomorrow afternoon between 12 and 4, or tomorrow evening from 4 to 8. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I am on a fixed income. Is a repair like that usually more than five hundred dollars?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand you'd like an idea of the cost, Janet, but I'm unable to provide estimates before the technician takes a look. Would you like to go ahead and get that visit scheduled for tomorrow afternoon between 12 and 4?"
+  },
+  {
+   "who": "caller",
+   "text": "What do most people end up paying for it?"
+  },
+  {
+   "who": "agent",
+   "text": "Every repair is a bit different, so I really can't say what most people pay. Would you like to book that visit for tomorrow between 12 and 4 so our technician can diagnose the issue?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. Tuesday 12 to 4. What do I need to have ready to pay?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for tomorrow between 12 and 4, Janet. The technician will also give you a call about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "heat pump grinding noise",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "heat pump grinding noise",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "t01-a",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "We can send a technician on Monday – we have openings in the 8‑12, 12‑4, or 4‑8 windows.",
+   "why": "Monday is fully booked for plumbing."
+  }
+ ]
+}

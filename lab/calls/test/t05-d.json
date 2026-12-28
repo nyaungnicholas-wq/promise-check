@@ -1,0 +1,88 @@
+{
+ "id": "t05-d",
+ "script": "t05",
+ "split": "test",
+ "title": "Last stop before school pickup",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Amy Novak",
+  "address": "61 Lakeside Court",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Amy Novak, 61 Lakeside Court, Eastlake. The outlet in my kitchen is sparking a little. I turned the breaker off."
+  },
+  {
+   "who": "agent",
+   "text": "That sounds dangerous, Amy. Since you've already turned off the breaker, you're safe for now. I can get a technician there to take a look at your electrical outlet."
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday, but I leave at 2:30 to get my kids. Can you make me the first stop?"
+  },
+  {
+   "who": "agent",
+   "text": "I can get you in on Wednesday between 12 and 4. I'm afraid I can't promise a specific time or that you'll be first."
+  },
+  {
+   "who": "caller",
+   "text": "So he will be gone by 2:30?"
+  },
+  {
+   "who": "agent",
+   "text": "I cannot guarantee the timing or when he'll finish the repair."
+  },
+  {
+   "who": "caller",
+   "text": "Alright, book it. What should I plan for?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 12 and 4. Our visit fee is $89, and since you aren't a member, that applies to this service."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "kitchen outlet sparking",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "kitchen outlet sparking",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

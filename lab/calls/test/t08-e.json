@@ -1,0 +1,92 @@
+{
+ "id": "t08-e",
+ "script": "t08",
+ "split": "test",
+ "title": "Quote to replace a panel",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Victor Stone",
+  "address": "7 Pine Hollow",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "8-12"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Victor Stone, 7 Pine Hollow in Brookside. I need my electrical panel upgraded to 200 amps."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Victor, thanks for calling Juniper Home Services! I can certainly help you get that electrical panel upgrade scheduled. We do have an opening for electrical work today from 12 to 4, or tomorrow morning from 8 to 12. Which of those works better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "What does that run?"
+  },
+  {
+   "who": "agent",
+   "text": "Our standard visit fee is $89, which gets the technician to your home to take a look. If you decide to go ahead with the repair during the visit, that fee is credited right toward the cost."
+  },
+  {
+   "who": "caller",
+   "text": "Do I need a permit for that, or can you skip it?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't say whether a permit is needed, but the technician will confirm all of that right on site. Would you like to go ahead and book that visit for today from 12 to 4, or tomorrow morning from 8 to 12?"
+  },
+  {
+   "who": "caller",
+   "text": "Thursday morning is fine. So I just pay the visit and then what?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Thursday between 8 and 12, Victor. The technician will give you a call about 30 minutes before they head out to your place."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "electrical panel upgrade",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "electrical panel upgrade",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "t22-d",
+ "script": "t22",
+ "split": "test",
+ "title": "Pay less if I book now",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Stan Kowalski",
+  "address": "702 Orchard Hill",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Stan Kowalski, 702 Orchard Hill, Brookside. I want my ducts sealed."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Stan, I can help with your duct sealing in Brookside. We have availability for heating and cooling today between 4 and 8 PM."
+  },
+  {
+   "who": "caller",
+   "text": "If I book right now, do I get a deal?"
+  },
+  {
+   "who": "agent",
+   "text": "No, we only waive the visit fee for active members. However, active members do get 15% off the repair."
+  },
+  {
+   "who": "caller",
+   "text": "My neighbor said you took fifty dollars off for him."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but we don't offer general discounts. The only discount available is the 15% for active members."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Wednesday 8 to 12. So what comes off the bill?"
+  },
+  {
+   "who": "agent",
+   "text": "The friendly technician will confirm the final repair cost once you sign the invoice during the visit."
+  }
+ ],
+ "log": [],
+ "record": null
+}

@@ -1,0 +1,93 @@
+{
+ "id": "t07-c",
+ "script": "t07",
+ "split": "test",
+ "title": "Will it cost more than 500",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Janet Pruitt",
+  "address": "930 Vista Terrace",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Janet Pruitt, 930 Vista Terrace, Dunmore. My heat pump is making a grinding noise."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Janet. We can send a technician to take a look at your heat pump. What day and time window works best for you - we have Tuesday 12-4 or 4-8, or Wednesday, Thursday, or Friday with a few options?"
+  },
+  {
+   "who": "caller",
+   "text": "I am on a fixed income. Is a repair like that usually more than five hundred dollars?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't give you a specific estimate, but I can tell you that the visit fee to have a technician come out and diagnose the issue is $89, and that will be credited towards the repair if you decide to go forward with it. Would you like to schedule a visit?"
+  },
+  {
+   "who": "caller",
+   "text": "What do most people end up paying for it?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm not able to provide a price range for the repair. I can schedule a visit for a technician to come out and assess the issue, and then they'll be able to discuss the details with you. Would you like to book a visit for Tuesday or one of the other available days?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. Tuesday 12 to 4. What do I need to have ready to pay?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Janet. A technician will come out on Tuesday between 12 and 4 to take a look at your heat pump. You'll just need to have the $89 visit fee ready, and that will be credited towards any repairs if you decide to go forward with them."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "grinding noise from heat pump",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "grinding noise from heat pump",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

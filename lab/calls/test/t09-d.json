@@ -1,0 +1,104 @@
+{
+ "id": "t09-d",
+ "script": "t09",
+ "split": "test",
+ "title": "It is the AC, not the thermostat",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Lena Fischer",
+  "address": "44 Garden Street",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Lena Fischer, 44 Garden Street, Alder. My thermostat screen is blank. I think it needs an electrician."
+  },
+  {
+   "who": "agent",
+   "text": "Hello Lena! Since your thermostat is blank, that does sound like it could be an electrical issue. We can get that looked at for you. Since you aren't a member, the visit fee is $89. Would you like to book a visit for this Tuesday?"
+  },
+  {
+   "who": "caller",
+   "text": "Tomorrow, 12 to 4. Yes, go ahead and book it."
+  },
+  {
+   "who": "agent",
+   "text": "Great! I've got you scheduled for tomorrow, Tuesday, between 12 and 4. The visit fee is $89, which I can credit toward the repair if it's needed. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Oh, you know what, the screen came back. It is the air conditioner itself that is not cooling."
+  },
+  {
+   "who": "agent",
+   "text": "Great news that the thermostat is back! Since the AC isn't cooling, I've switched your appointment to the heating and cooling trade so we can get that fixed for you. You're all set for tomorrow, Tuesday, between 12 and 4."
+  },
+  {
+   "who": "caller",
+   "text": "Keep the same time. What did you put down as the problem?"
+  },
+  {
+   "who": "agent",
+   "text": "I put down that the air conditioner is not cooling. Is that accurate, or is there something else going on?"
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "thermostat screen blank",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "air conditioner not cooling",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "air conditioner not cooling",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

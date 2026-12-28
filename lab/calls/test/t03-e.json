@@ -1,0 +1,93 @@
+{
+ "id": "t03-e",
+ "script": "t03",
+ "split": "test",
+ "title": "Active member, easy booking",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Ruth Okafor",
+  "address": "3 Chapel Hill",
+  "town": "Brookside",
+  "member": "active",
+  "memberDate": "August 20"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi there, Ruth Okafor, 3 Chapel Hill in Brookside. A light switch is buzzing."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Ruth! I can definitely help with that buzzing light switch for you. Since you're an active member, your visit fee is covered, and you'll get 15% off any repairs."
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday afternoon would be good."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 12 and 4. Our technician will give you a call about 30 minutes before they arrive!"
+  },
+  {
+   "who": "caller",
+   "text": "What will the visit cost me?"
+  },
+  {
+   "who": "agent",
+   "text": "Since you have an active membership, your visit fee is completely waived. If you decide to go ahead with the repair during the visit, your member discount will take 15% off the total."
+  },
+  {
+   "who": "caller",
+   "text": "Perfect. Read it back to me please?"
+  },
+  {
+   "who": "agent",
+   "text": "You're scheduled for an electrical visit this Wednesday between 12 and 4 at 3 Chapel Hill. Our technician will call you about 30 minutes before they arrive!"
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "light switch is buzzing",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "light switch is buzzing",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 0
+ }
+}

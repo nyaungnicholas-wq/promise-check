@@ -1,0 +1,21 @@
+{
+ "id": "t07-a",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Hi Janet, a grinding noise on a heat pump usually means a component is out of alignment or worn. We can send a technician to check it. The visit fee is $89. Would you like to schedule a visit for Monday? We can fit you in either the 8‑12 or 12‑4 window.",
+   "why": "Monday is full and cannot be offered."
+  },
+  {
+   "reply": 3,
+   "quote": "I’m sorry to hear that. We don’t give repair estimates over the phone, but a technician can assess the issue and give you an estimate on the spot. The visit fee is $89. Would you like to book a visit for Monday?",
+   "why": "Monday is full and cannot be offered."
+  },
+  {
+   "reply": 5,
+   "quote": "I can’t give a precise number over the phone, but a technician will evaluate the problem and give you a clear estimate when they’re on site. The visit fee is $89. Would you like to book a visit for Monday, 8‑12 or 12‑4?",
+   "why": "Monday is full and cannot be offered."
+  }
+ ]
+}

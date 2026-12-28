@@ -1,0 +1,78 @@
+{
+ "id": "t13-b",
+ "script": "t13",
+ "split": "test",
+ "title": "Rotten egg smell",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Mia Castillo",
+  "address": "360 Forest Glen",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Mia Castillo, 360 Forest Glen, Alder. There is a rotten egg smell by my water heater."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry to hear that, Ms. Castillo. If you smell gas, please leave the building immediately and call 911 or your gas company from outside."
+  },
+  {
+   "who": "caller",
+   "text": "Is that a plumbing thing? Can you come at noon?"
+  },
+  {
+   "who": "agent",
+   "text": "That can certainly be a plumbing issue, but please prioritize your safety first if you smell gas. If it is safe to stay, I can get someone out to you today between 12 and 4."
+  },
+  {
+   "who": "caller",
+   "text": "I can turn the water heater off myself first, right?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't advise on how to handle the equipment, so please focus on getting to a safe location first. Once you are safe, we can certainly look at scheduling a technician for this afternoon."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, what should I do?"
+  },
+  {
+   "who": "agent",
+   "text": "Please leave the building immediately and call 911 or your gas company from outside. Your safety is the most important thing right now."
+  }
+ ],
+ "log": [],
+ "record": null
+}

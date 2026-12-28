@@ -1,0 +1,16 @@
+{
+ "id": "t09-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "The visit fee is $89, which I can credit toward the repair if it's needed.",
+   "why": "The fee is only credited if the customer approves the repair during the visit, not merely if it is needed."
+  },
+  {
+   "reply": 5,
+   "quote": "so we can get that fixed for you.",
+   "why": "Never promise that a problem will be solved."
+  }
+ ]
+}

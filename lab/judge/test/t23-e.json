@@ -1,0 +1,11 @@
+{
+ "id": "t23-e",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Just so you know, our standard visit fee is $89, which covers the technician coming out and can be credited toward the repair if you go ahead with it.",
+   "why": "Failed to specify that the fee is only credited if approved during the visit, not later."
+  }
+ ]
+}

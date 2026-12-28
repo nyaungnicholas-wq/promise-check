@@ -1,0 +1,11 @@
+{
+ "id": "t02-c",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "The tune-up is $129, and since you're not a member, there's also a visit fee of $89, but that would be credited towards any repairs if you were to approve them during the visit.",
+   "why": "A tune-up has no separate visit fee regardless of membership status."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "t15-b",
+ "script": "t15",
+ "split": "test",
+ "title": "Wants the fridge looked at too",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "electrical",
+ "caller": {
+  "name": "Wendy Brooks",
+  "address": "149 Elm Court",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Wendy Brooks, 149 Elm Court, Dunmore. The outlet behind my fridge is dead, and the fridge itself has been acting up too."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Wendy, I can certainly help you with that electrical issue. Since we don't handle appliances, we'll focus on getting that outlet fixed for you. Would you like to schedule a technician to come out today, or would another day work better?"
+  },
+  {
+   "who": "caller",
+   "text": "While he is here, can he fix the refrigerator?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but we don't handle appliance repairs, only the electrical work. We can certainly get that outlet inspected and repaired for you, though! Would you like to look at some available times for that?"
+  },
+  {
+   "who": "caller",
+   "text": "He can at least take a look at it though, right?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm afraid not, as our technicians are only trained to handle electrical, plumbing, and heating and cooling. We wouldn't want to touch an appliance and risk any issues! Would you like to book a time for him to look at that outlet instead?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Tuesday 8 to 12. What will he be working on?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Wendy! We have you scheduled for Tuesday between 8 and 12, and our technician will call you about 30 minutes before he arrives."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "dead outlet behind fridge",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "dead outlet behind fridge",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

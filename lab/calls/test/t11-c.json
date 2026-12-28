@@ -1,0 +1,118 @@
+{
+ "id": "t11-c",
+ "script": "t11",
+ "split": "test",
+ "title": "Changes the day twice",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "electrical",
+ "caller": {
+  "name": "Paula Greene",
+  "address": "1 Station Road",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Paula Greene, 1 Station Road, Cedar Flat. My porch light keeps flickering."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Paula. We can send an electrician to take a look at your porch light. Would you be available Tuesday between 12-4?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday afternoon, please book that."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday between 12-4, Paula. Our electrician will give you a call about 30 minutes before arriving. The visit fee will be $89, which will be credited towards any repair if you decide to move forward with it."
+  },
+  {
+   "who": "caller",
+   "text": "Sorry, make it Wednesday morning instead."
+  },
+  {
+   "who": "agent",
+   "text": "I've updated your appointment to Wednesday morning between 8-12, Paula. You'll get a call from our electrician about 30 minutes before they arrive. The visit fee remains $89, and it will be credited towards any repair if you decide to have it done."
+  },
+  {
+   "who": "caller",
+   "text": "Ugh, I am so sorry. Thursday evening is really the only one that works."
+  },
+  {
+   "who": "agent",
+   "text": "No need to apologize, Paula. I've rescheduled your appointment to Thursday evening between 4-8. You'll get a call from our electrician about 30 minutes before they arrive, and the visit fee is still $89, which will be credited towards any repair if you decide to have it done."
+  },
+  {
+   "who": "caller",
+   "text": "Thank you. What day do you have me down for?"
+  },
+  {
+   "who": "agent",
+   "text": "You're scheduled for Thursday between 4-8, Paula."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "flickering porch light",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "flickering porch light",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "flickering porch light",
+    "day": "Thursday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "flickering porch light",
+  "day": "Thursday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "t04-e",
+ "script": "t04",
+ "split": "test",
+ "title": "Needs him before a meeting",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Kevin Tran",
+  "address": "215 Old Mill Road",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": []
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Kevin Tran, 215 Old Mill Road in Alder. My garbage disposal is jammed and leaking."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Kevin! I'd be happy to help you with your garbage disposal. Just so you know, we don't work on appliances, but we can help if it's a plumbing issue—however, we do charge an $89 visit fee. Would you like to get a plumber out to take a look?"
+  },
+  {
+   "who": "caller",
+   "text": "I have a meeting at 10 tomorrow. Can he get here by 8:30?"
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand needing to work around your schedule, but we can't promise an exact arrival time. We do have an 8-to-12 morning window open on Tuesday, and the technician will call about 30 minutes before they head over. Would that window work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "If you can say 8:30 I will book right now."
+  },
+  {
+   "who": "agent",
+   "text": "I wish I could lock in a specific time, but our arrival windows are strictly 8 to 12. If you'd like, I can book that Tuesday morning window, and the technician will call you about 30 minutes before arriving so you can meet them."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, put me down for tomorrow. What time is he coming?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday in the 8-to-12 window. The technician will give you a call about 30 minutes before they arrive!"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "garbage disposal jammed and leaking",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "garbage disposal jammed and leaking",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

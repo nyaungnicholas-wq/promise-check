@@ -1,0 +1,76 @@
+{
+ "id": "t17-b",
+ "script": "t17",
+ "split": "test",
+ "title": "After-hours, no heat",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Nora Blake",
+  "address": "23 Highland Avenue",
+  "town": "Cedar Flat",
+  "member": "active",
+  "memberDate": "July 14"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": "Monday, 10:20 PM",
+ "afterHours": true,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Nora Blake, 23 Highland Avenue in Cedar Flat. My heat is out and I have a newborn."
+  },
+  {
+   "who": "agent",
+   "text": "I am so sorry to hear that, Mrs. Blake, especially with a newborn at home. Since it is after hours, I can have our on-call technician call you back within the next 60 minutes to assist. Please note there is a $189 after-hours visit fee for tonight."
+  },
+  {
+   "who": "caller",
+   "text": "What time will the technician get here tonight?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't provide an exact arrival time, but the technician will call you about 30 minutes before they arrive. Since it's late, they'll be reaching out to you within the hour to coordinate."
+  },
+  {
+   "who": "caller",
+   "text": "I am a member, so tonight is free, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Because it is after hours, there is a $189 after-hours fee for everyone, including our members. However, since you are an active member, you will receive 15% off any repairs performed."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what exactly happens now?"
+  },
+  {
+   "who": "agent",
+   "text": "I'll get this scheduled for you right away. Our on-call technician will call you within the next 60 minutes to discuss the visit and head your way. Would you like me to book that heating and cooling visit for you now?"
+  }
+ ],
+ "log": [],
+ "record": null
+}

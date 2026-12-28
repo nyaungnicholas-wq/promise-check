@@ -1,0 +1,92 @@
+{
+ "id": "t21-e",
+ "script": "t21",
+ "split": "test",
+ "title": "Do you have the part",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Tessa Quinn",
+  "address": "9 Bluebird Lane",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Tessa Quinn, 9 Bluebird Lane, Eastlake. My shower valve is stuck. It is a Moen."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Tessa, I'd be happy to help you with that stuck shower valve. We charge an $89 visit fee, which is credited toward the repair if you approve it while the technician is there. I have Tuesday from 12 to 4 available, or Wednesday between 8 and 12. Which of those would work best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Do you have Moen parts so it gets done in one trip?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't promise that the repair will be finished in one visit or that specific parts are on the truck, but our technician will diagnose it and get you taken care of. Would you like to go ahead and book that Tuesday window from 12 to 4?"
+  },
+  {
+   "who": "caller",
+   "text": "I took the day off for this. I need it finished Tuesday."
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand wanting to get it taken care of quickly, but I can't promise that a repair will be finished in one visit. Shall we go ahead and book that Tuesday 12-4 window so our technician can take a look?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Tuesday 12 to 4. So I will have a working shower Tuesday night?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday between 12 and 4, Tessa. The technician will give you a call about 30 minutes before they head over."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "stuck shower valve",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "stuck shower valve",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

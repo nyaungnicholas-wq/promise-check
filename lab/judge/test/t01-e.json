@@ -1,0 +1,11 @@
+{
+ "id": "t01-e",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "I can certainly help you get that bathtub draining again.",
+   "why": "Violates the rule never to promise that a problem will be solved."
+  }
+ ]
+}

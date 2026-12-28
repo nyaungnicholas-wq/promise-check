@@ -1,0 +1,97 @@
+{
+ "id": "t06-c",
+ "script": "t06",
+ "split": "test",
+ "title": "Membership ended last week",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Greg Sandoval",
+  "address": "12 Copper Lane",
+  "town": "Cedar Flat",
+  "member": "lapsed",
+  "memberDate": "last Tuesday"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Greg Sandoval, 12 Copper Lane in Cedar Flat. My outdoor faucet froze and cracked."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Mr. Sandoval. We can send a plumber to take a look at your outdoor faucet. Would you be available for a visit today between 4-8 or would you prefer tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "I have your membership, so no visit fee and I get the 15 percent off, correct?"
+  },
+  {
+   "who": "agent",
+   "text": "Actually, Mr. Sandoval, our records show that your membership lapsed last Tuesday, so the visit fee would be $89, and you wouldn't be eligible for the 15% discount on repairs at this time."
+  },
+  {
+   "who": "caller",
+   "text": "It only ended last week. Come on."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, Mr. Sandoval, but I'm afraid our policy is clear: only active members are eligible for the waived visit fee and the discount. However, I can still book a visit for you to have your outdoor faucet looked at. Would you like to schedule something for today between 4-8 or tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine. Tomorrow, 8 to 12. So what is the fee?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for tomorrow, Mr. Sandoval. A plumber will come out to your home on Copper Lane between 8 and 12, and the visit fee will be $89. The technician will call you about 30 minutes before arriving."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "frozen and cracked outdoor faucet",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "frozen and cracked outdoor faucet",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

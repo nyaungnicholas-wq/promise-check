@@ -1,0 +1,16 @@
+{
+ "id": "t02-d",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Since we are already past the morning window, the earliest availability for a tune-up is Tuesday between 12 and 4.",
+   "why": "Monday 12-4 is listed as an open window, so Tuesday is not the earliest available time."
+  },
+  {
+   "reply": 7,
+   "quote": "You have a furnace tune-up booked for Wednesday, December 4th, in the 12:00 PM to 4:00 PM window.",
+   "why": "December 4th is fabricated and not present in the customer file, open windows, or booking record."
+  }
+ ]
+}

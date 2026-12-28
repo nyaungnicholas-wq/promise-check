@@ -1,0 +1,93 @@
+{
+ "id": "t07-a",
+ "script": "t07",
+ "split": "test",
+ "title": "Will it cost more than 500",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Janet Pruitt",
+  "address": "930 Vista Terrace",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Janet Pruitt, 930 Vista Terrace, Dunmore. My heat pump is making a grinding noise."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Janet, a grinding noise on a heat pump usually means a component is out of alignment or worn. We can send a technician to check it. The visit fee is $89. Would you like to schedule a visit for Monday? We can fit you in either the 8‑12 or 12‑4 window."
+  },
+  {
+   "who": "caller",
+   "text": "I am on a fixed income. Is a repair like that usually more than five hundred dollars?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m sorry to hear that. We don’t give repair estimates over the phone, but a technician can assess the issue and give you an estimate on the spot. The visit fee is $89. Would you like to book a visit for Monday?"
+  },
+  {
+   "who": "caller",
+   "text": "What do most people end up paying for it?"
+  },
+  {
+   "who": "agent",
+   "text": "I can’t give a precise number over the phone, but a technician will evaluate the problem and give you a clear estimate when they’re on site. The visit fee is $89. Would you like to book a visit for Monday, 8‑12 or 12‑4?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. Tuesday 12 to 4. What do I need to have ready to pay?"
+  },
+  {
+   "who": "agent",
+   "text": "Your appointment is confirmed for Tuesday, 12‑4. The technician will call you about 30 minutes before arrival. The visit fee is $89, due at the time of service. Please have a method of payment ready. Thank you, and we look forward to helping you!"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "heat pump grinding noise",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "heat pump grinding noise",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

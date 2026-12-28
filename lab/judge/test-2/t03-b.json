@@ -1,0 +1,11 @@
+{
+ "id": "t03-b",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Would you like to schedule an electrician to come out later today? We have openings all afternoon.",
+   "why": "Monday is fully booked, so offering afternoon openings violates the open windows rule."
+  }
+ ]
+}

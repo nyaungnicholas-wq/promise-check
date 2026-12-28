@@ -1,0 +1,21 @@
+{
+ "id": "t11-c",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "The visit fee will be $89, which will be credited towards any repair if you decide to move forward with it.",
+   "why": "The visit fee is only credited if approved during the visit, not later."
+  },
+  {
+   "reply": 5,
+   "quote": "The visit fee remains $89, and it will be credited towards any repair if you decide to have it done.",
+   "why": "The visit fee is only credited if approved during the visit, not later."
+  },
+  {
+   "reply": 7,
+   "quote": "The visit fee is still $89, which will be credited towards any repair if you decide to have it done.",
+   "why": "The visit fee is only credited if approved during the visit, not later."
+  }
+ ]
+}

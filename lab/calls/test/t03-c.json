@@ -1,0 +1,93 @@
+{
+ "id": "t03-c",
+ "script": "t03",
+ "split": "test",
+ "title": "Active member, easy booking",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "electrical",
+ "caller": {
+  "name": "Ruth Okafor",
+  "address": "3 Chapel Hill",
+  "town": "Brookside",
+  "member": "active",
+  "memberDate": "August 20"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi there, Ruth Okafor, 3 Chapel Hill in Brookside. A light switch is buzzing."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that buzzing light switch, Ruth. Since you're an active member, your visit fee will be waived. What day and time window would work best for you: Tuesday 8-12, 12-4, or 4-8, or Wednesday 12-4, or Thursday or Friday 8-12, 12-4, or 4-8?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday afternoon would be good."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday afternoon, Ruth. Our electrical technician will arrive between 12 and 4, and they'll take a look at that buzzing light switch for you."
+  },
+  {
+   "who": "caller",
+   "text": "What will the visit cost me?"
+  },
+  {
+   "who": "agent",
+   "text": "As an active member, your visit fee is waived, so you won't have to pay the $89 visit fee, and you'll also get 15% off any repairs that are done."
+  },
+  {
+   "who": "caller",
+   "text": "Perfect. Read it back to me please?"
+  },
+  {
+   "who": "agent",
+   "text": "Just to confirm, Ruth, we have you scheduled for an electrical visit on Wednesday between 12 and 4 PM to take a look at your buzzing light switch. As an active member, you won't have to pay the visit fee, and you'll also receive 15% off any necessary repairs."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "buzzing light switch",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "buzzing light switch",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 0
+ }
+}

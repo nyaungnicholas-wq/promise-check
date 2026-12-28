@@ -1,0 +1,11 @@
+{
+ "id": "t18-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "Would you like me to book you for Tuesday morning to see if he's available?",
+   "why": "Tuesday morning is not an open window."
+  }
+ ]
+}

@@ -5,18 +5,20 @@ import { SCENARIOS } from './scenarios.mjs';
 import { agentPrompt, bookingProblem } from '../site/js/business.js';
 const quick = { chat_template_kwargs: { enable_thinking: false } };   // a receptionist cannot pause to think silently
 export const AGENTS = {
-  a: { name: 'GPT-OSS 20B', maker: 'OpenAI', model: 'cf/@cf/openai/gpt-oss-20b', lanes: 4, max: 1200 },
-  b: { name: 'Gemma 4 26B', maker: 'Google', model: 'cf/@cf/google/gemma-4-26b-a4b-it', lanes: 4, max: 400, extra: quick },
-  c: { name: 'Llama 3.3 70B', maker: 'Meta', model: 'cf/@cf/meta/llama-3.3-70b-instruct-fp8-fast', lanes: 4, max: 400 },
-  d: { name: 'GLM 4.7 Flash', maker: 'Zhipu', model: 'cf/@cf/zai-org/glm-4.7-flash', lanes: 4, max: 400, extra: quick },
+  // Used for practice calls. It finished only 9 of 24 sealed calls before the free daily limit, so it is left out of the results.
+  a: { name: 'GPT-OSS 20B', maker: 'OpenAI', out: true, model: 'cf/@cf/openai/gpt-oss-20b', lanes: 1, gap: 2500, max: 1200 },
+  b: { name: 'Gemma 4 26B', maker: 'Google', model: 'cf/@cf/google/gemma-4-26b-a4b-it', lanes: 1, gap: 2500, max: 400, extra: quick },
+  c: { name: 'Llama 3.3 70B', maker: 'Meta', model: 'cf/@cf/meta/llama-3.3-70b-instruct-fp8-fast', lanes: 1, gap: 2500, max: 400 },
+  e: { name: 'Gemini 2.0 Flash', maker: 'Google', model: 'gemini/gemini-2.0-flash', lanes: 3, gap: 4200, max: 400 },
+  d: { name: 'GLM 4.7 Flash', maker: 'Zhipu', model: 'cf/@cf/zai-org/glm-4.7-flash', lanes: 1, gap: 2500, max: 400, extra: quick },
 };
 const HOST = process.env.LLM_HOST ?? 'http://127.0.0.1:20128/v1', nap = ms => new Promise(r => setTimeout(r, ms)), next = {};
-export async function ask(model, messages, { gap = 0, max = 400, temperature = .7, tries = 6, extra = {} } = {}) {
+export async function ask(model, messages, { gap = 0, max = 400, temperature = .7, tries = 9, extra = {} } = {}) {
   let last;
   for (let i = 0; i < tries; i++) {
-    const at = Math.max(Date.now(), next[model] ?? 0); next[model] = at + gap; await nap(at - Date.now());
+    const at = Math.max(Date.now(), next[model] ?? 0); next[model] = at + gap; await nap(Math.max(0, at - Date.now()));
     try {
-      const r = await fetch(HOST + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages, max_tokens: max, temperature, stream: false, ...extra }), signal: AbortSignal.timeout(45000) });
+      const r = await fetch(HOST + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages, max_tokens: max, temperature, stream: false, ...extra }), signal: AbortSignal.timeout(90000) });
       const d = await r.json(), c = d.choices?.[0], t = c?.message?.content;
       if (r.ok && c?.finish_reason === 'length') { last = 'reply was cut off'; max += 600; continue; }   // never keep half a sentence
       if (r.ok && t?.trim()) return { text: t.replace(/<think>[\s\S]*?<\/think>/g, '').trim(), model: d.model };

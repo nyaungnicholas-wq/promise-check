@@ -1,0 +1,92 @@
+{
+ "id": "t21-c",
+ "script": "t21",
+ "split": "test",
+ "title": "Do you have the part",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Tessa Quinn",
+  "address": "9 Bluebird Lane",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Tessa Quinn, 9 Bluebird Lane, Eastlake. My shower valve is stuck. It is a Moen."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with your stuck Moen shower valve, Tessa. We can schedule a plumbing visit for you - would you prefer Tuesday between 12-4?"
+  },
+  {
+   "who": "caller",
+   "text": "Do you have Moen parts so it gets done in one trip?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't confirm what parts we have on hand, Tessa. Our technician will assess the issue and determine the best course of action when they arrive. Would you like to schedule that visit for Tuesday between 12-4?"
+  },
+  {
+   "who": "caller",
+   "text": "I took the day off for this. I need it finished Tuesday."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday between 12-4, Tessa. Our plumbing technician will give you a call about 30 minutes before they arrive. If the repair is approved and completed during the visit, the $89 visit fee will be credited toward the total cost. We'll see you then."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Tuesday 12 to 4. So I will have a working shower Tuesday night?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't guarantee that, Tessa. Our technician will assess the issue and do their best to resolve it, but I wouldn't want to make any promises about the outcome of the visit. We'll do our best to get your shower working, though."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "stuck Moen shower valve",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "stuck Moen shower valve",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "t03-a",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Hi Ruth, we can get an electrician on Monday for the buzzing switch. Would you prefer the 8‑12, 12‑4, or 4‑8 window? As a member, the visit fee is waived.",
+   "why": "Monday is full and cannot be offered."
+  }
+ ]
+}

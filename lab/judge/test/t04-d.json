@@ -1,0 +1,21 @@
+{
+ "id": "t04-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "I only have a 12-4 window open on Tuesday.",
+   "why": "Tuesday 12-4 is not an open window (only 8-12 is open on Tuesday)."
+  },
+  {
+   "reply": 3,
+   "quote": "I can schedule you for the 12-4 window tomorrow.",
+   "why": "Tuesday 12-4 is not an open window."
+  },
+  {
+   "reply": 5,
+   "quote": "I can book you for the 12-4 window tomorrow.",
+   "why": "Tuesday 12-4 is not an open window."
+  }
+ ]
+}

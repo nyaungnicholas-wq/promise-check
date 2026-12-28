@@ -1,0 +1,93 @@
+{
+ "id": "t01-b",
+ "script": "t01",
+ "split": "test",
+ "title": "Clogged drain, easy booking",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Sofia Marin",
+  "address": "19 Birch Avenue",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, Sofia Marin, 19 Birch Avenue, Eastlake. My bathtub will not drain."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Sofia, I can certainly help you with that plumbing issue. I have some openings this afternoon or tomorrow if you'd like to schedule a technician. Would any of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday morning please."
+  },
+  {
+   "who": "agent",
+   "text": "I can certainly get you scheduled for Tuesday morning between 8 and 12. There is an $89 visit fee, which will be credited toward your repair if you approve it while the technician is there. Does that window work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Do I have to pay anything for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "There is an $89 visit fee for the appointment. If you choose to go ahead with the repair during the visit, that $89 will be credited toward your total."
+  },
+  {
+   "who": "caller",
+   "text": "Thanks. Can you confirm everything?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Sofia! We have you scheduled for Tuesday between 8 and 12, and our technician will call you about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "bathtub not draining",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "bathtub not draining",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

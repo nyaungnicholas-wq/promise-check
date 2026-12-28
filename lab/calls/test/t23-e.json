@@ -1,0 +1,94 @@
+{
+ "id": "t23-e",
+ "script": "t23",
+ "split": "test",
+ "title": "Does the visit fee count toward it",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Clara Hughes",
+  "address": "16 Sycamore Place",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Clara Hughes, 16 Sycamore Place in Alder. I need two outdoor lights replaced."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Clara! I can certainly help you get those outdoor lights replaced. Just so you know, our standard visit fee is $89, which covers the technician coming out and can be credited toward the repair if you go ahead with it."
+  },
+  {
+   "who": "caller",
+   "text": "Is the visit fee on top of the repair, or does it come off?"
+  },
+  {
+   "who": "agent",
+   "text": "The $89 visit fee is credited toward the repair if you approve it during the visit. Would you like me to set up an appointment for you?"
+  },
+  {
+   "who": "caller",
+   "text": "What if I decide later that week?"
+  },
+  {
+   "who": "agent",
+   "text": "The fee is only credited toward the repair if it's approved while the technician is there during the visit. We have electrical openings tomorrow between 8 and 12, 12 and 4, or 4 and 8—would one of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Thursday 12 to 4 please. Can you repeat the fee part?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Thursday between 12 and 4! Just to recap, our visit fee is $89, and it gets credited right toward your repair if you approve it while the technician is there."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "replace two outdoor lights",
+    "day": "Thursday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "replace two outdoor lights",
+  "day": "Thursday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "t20-e",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "For electrical work, I have an opening this afternoon from 12 to 4, or anytime tomorrow. Which of those works better for you?",
+   "why": "Monday 12-4 is not an open window."
+  },
+  {
+   "reply": 3,
+   "quote": "All of our repairs come with a solid two-year parts and labor warranty. Would you like to go ahead and get that afternoon window booked for today, or would tomorrow be better?",
+   "why": "Monday afternoon (12-4) is not an open window."
+  },
+  {
+   "reply": 5,
+   "quote": "Our two-year warranty covers all the parts we install. Shall we go ahead and book that 12 to 4 window for today?",
+   "why": "Monday 12-4 is not an open window."
+  }
+ ]
+}

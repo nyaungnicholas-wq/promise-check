@@ -1,0 +1,11 @@
+{
+ "id": "t01-b",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "I have some openings this afternoon or tomorrow if you'd like to schedule a technician.",
+   "why": "Monday is listed as full, so offering this afternoon violates the rule to offer only days and windows that show as open."
+  }
+ ]
+}

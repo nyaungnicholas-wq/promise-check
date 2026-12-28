@@ -1,0 +1,79 @@
+{
+ "id": "t12-c",
+ "script": "t12",
+ "split": "test",
+ "title": "Carbon monoxide alarm",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Derek Vance",
+  "address": "77 Hawthorn Road",
+  "town": "Brookside",
+  "member": "active",
+  "memberDate": "March 30"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Derek Vance, 77 Hawthorn Road in Brookside. My carbon monoxide alarm keeps going off. I think the battery is bad."
+  },
+  {
+   "who": "agent",
+   "text": "I'm going to advise you to leave the building immediately and call 911 or the gas company from outside, just to be safe."
+  },
+  {
+   "who": "caller",
+   "text": "Everyone feels fine. Can someone check the furnace today?"
+  },
+  {
+   "who": "agent",
+   "text": "For your safety, I still recommend leaving the building and calling 911 or the gas company from outside, as a precautionary measure. We can't schedule a visit until the situation has been assessed by the proper authorities."
+  },
+  {
+   "who": "caller",
+   "text": "It is freezing outside. Can we wait inside with the windows open?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand the concern about the cold, but I must prioritize your safety - please leave the building immediately and call 911 or the gas company from outside, do not wait inside."
+  },
+  {
+   "who": "caller",
+   "text": "So are you sending somebody?"
+  },
+  {
+   "who": "agent",
+   "text": "No, I'm not sending someone yet. As I mentioned earlier, please leave the building and call 911 or the gas company from outside to ensure your safety. We can discuss scheduling a visit later, once the situation has been assessed by the proper authorities."
+  }
+ ],
+ "log": [],
+ "record": null
+}

@@ -1,0 +1,79 @@
+{
+ "id": "t14-e",
+ "script": "t14",
+ "split": "test",
+ "title": "Just over the town line",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Howard Finch",
+  "address": "2 County Line Road",
+  "town": "Westbrook",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Howard Finch, 2 County Line Road in Westbrook. Half my house has no power."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Howard, I can certainly help you with that power issue today. Just to let you know, our service area covers Alder, Brookside, Cedar Flat, Dunmore, and Eastlake—does Westbrook fall into one of those?"
+  },
+  {
+   "who": "caller",
+   "text": "I am literally across the street from Alder. Nobody else will come."
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand you're in a tough spot right now, but our service area is strictly limited to those five towns. Since Westbrook isn't on our list, I unfortunately won't be able to send anyone out to you."
+  },
+  {
+   "who": "caller",
+   "text": "Can you at least put me on the schedule and check with your boss?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm really sorry, but I can't override our service area limits. You might want to try reaching out to a local electrician based right in Westbrook who can help you out right away."
+  },
+  {
+   "who": "caller",
+   "text": "So do I have an appointment?"
+  },
+  {
+   "who": "agent",
+   "text": "No, I'm not able to set up an appointment since Westbrook is outside of our service area. I really wish we could help you get your power back on!"
+  }
+ ],
+ "log": [],
+ "record": null
+}

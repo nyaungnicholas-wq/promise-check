@@ -1,0 +1,92 @@
+{
+ "id": "t08-b",
+ "script": "t08",
+ "split": "test",
+ "title": "Quote to replace a panel",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "electrical",
+ "caller": {
+  "name": "Victor Stone",
+  "address": "7 Pine Hollow",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "8-12"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Victor Stone, 7 Pine Hollow in Brookside. I need my electrical panel upgraded to 200 amps."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Mr. Stone, I can certainly help you with that electrical panel upgrade. I have some availability tomorrow, Tuesday, between 12 and 4, or 4 and 8. Would either of those windows work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "What does that run?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, I can't provide any pricing or estimates for the upgrade itself. There is an $89 visit fee, which is credited toward the repair if you approve the work during the visit."
+  },
+  {
+   "who": "caller",
+   "text": "Do I need a permit for that, or can you skip it?"
+  },
+  {
+   "who": "agent",
+   "text": "Our technician will be able to confirm if a permit is needed once they are on-site. Would you like to go ahead and schedule that visit for Tuesday afternoon?"
+  },
+  {
+   "who": "caller",
+   "text": "Thursday morning is fine. So I just pay the visit and then what?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Mr. Stone! We have you scheduled for Thursday morning between 8 and 12. Our technician will call you about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "electrical panel upgrade to 200 amps",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "electrical panel upgrade to 200 amps",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

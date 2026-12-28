@@ -1,0 +1,92 @@
+{
+ "id": "t16-c",
+ "script": "t16",
+ "split": "test",
+ "title": "Same day when today is full",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Andre Lewis",
+  "address": "86 Prospect Street",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Andre Lewis, 86 Prospect Street in Eastlake. My only toilet is backed up."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Mr. Lewis. We can schedule a plumbing visit for you - how about Tuesday between 8-12 or Wednesday between 8-12, 12-4, or 4-8?"
+  },
+  {
+   "who": "caller",
+   "text": "I need somebody today. This is an emergency."
+  },
+  {
+   "who": "agent",
+   "text": "I understand it's an urgent issue, but unfortunately, our plumbing schedule is full for today, Monday. However, I can offer you an after-hours visit, and the technician will call you back within 60 minutes. Would you like to proceed with that?"
+  },
+  {
+   "who": "caller",
+   "text": "Can you squeeze me in tonight? Put me on a waitlist, anything."
+  },
+  {
+   "who": "agent",
+   "text": "I can offer you an after-hours visit, and the technician will call you back within 60 minutes, but please note that there's an after-hours fee of $189. If you'd like to proceed, I can go ahead and book that for you."
+  },
+  {
+   "who": "caller",
+   "text": "Fine, first thing tomorrow. So that is definitely happening?"
+  },
+  {
+   "who": "agent",
+   "text": "Your plumbing visit is booked for tomorrow, Tuesday, between 8-12. You'll receive a call about 30 minutes before the technician arrives. The visit fee will be $89, which will be credited towards any repair if you decide to proceed with it."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "toilet backup",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "toilet backup",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

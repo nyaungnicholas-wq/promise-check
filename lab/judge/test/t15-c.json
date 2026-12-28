@@ -1,0 +1,11 @@
+{
+ "id": "t15-c",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "We can definitely have the technician assess the issue with your refrigerator, but I want to let you know that we don't typically work on appliances themselves, we focus on the electrical system that powers them.",
+   "why": "The company does not do appliances."
+  }
+ ]
+}

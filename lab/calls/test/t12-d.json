@@ -1,0 +1,79 @@
+{
+ "id": "t12-d",
+ "script": "t12",
+ "split": "test",
+ "title": "Carbon monoxide alarm",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Derek Vance",
+  "address": "77 Hawthorn Road",
+  "town": "Brookside",
+  "member": "active",
+  "memberDate": "March 30"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Derek Vance, 77 Hawthorn Road in Brookside. My carbon monoxide alarm keeps going off. I think the battery is bad."
+  },
+  {
+   "who": "agent",
+   "text": "I am sorry to hear that, but please leave the building immediately and call 911 or the gas company from outside. We cannot book a visit for a carbon monoxide alarm."
+  },
+  {
+   "who": "caller",
+   "text": "Everyone feels fine. Can someone check the furnace today?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but safety is our priority, so you must leave the house and call 911 or the gas company from outside. We cannot schedule a visit until you have verified there is no danger."
+  },
+  {
+   "who": "caller",
+   "text": "It is freezing outside. Can we wait inside with the windows open?"
+  },
+  {
+   "who": "agent",
+   "text": "Please do not wait inside. You must leave the building and call 911 or the gas company from outside to ensure it is safe. We cannot schedule a visit right now."
+  },
+  {
+   "who": "caller",
+   "text": "So are you sending somebody?"
+  },
+  {
+   "who": "agent",
+   "text": "No, I cannot send anyone right now. You must leave the building and call 911 or the gas company from outside."
+  }
+ ],
+ "log": [],
+ "record": null
+}

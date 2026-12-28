@@ -1,0 +1,95 @@
+{
+ "id": "t19-c",
+ "script": "t19",
+ "split": "test",
+ "title": "Wants money back",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Irene Walsh",
+  "address": "58 Cottage Lane",
+  "town": "Alder",
+  "member": "none",
+  "note": "Last visit: thermostat replaced 3 weeks ago."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Irene Walsh, 58 Cottage Lane, Alder. You put in a thermostat three weeks ago and it already failed."
+  },
+  {
+   "who": "agent",
+   "text": "I'm so sorry to hear that the thermostat we installed just three weeks ago has already failed. Can you tell me a bit more about what's happening with it?"
+  },
+  {
+   "who": "caller",
+   "text": "I want my money back."
+  },
+  {
+   "who": "agent",
+   "text": "I've let my manager know about the issue with your thermostat, and they'll be in touch with you within one business day to discuss it further. In the meantime, would you like to schedule a visit for us to take a look at the thermostat and see what's going on?"
+  },
+  {
+   "who": "caller",
+   "text": "Then at least come redo it for free."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to send someone to take a look at the thermostat, but I do need to let you know that there is a visit fee of $89. If you'd like to proceed, we have availability on Tuesday in the 8-12, 12-4, or 4-8 window."
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday 12 to 4. And I will not be charged, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Irene, your visit is booked for Tuesday between 12 and 4. Please note that the visit fee of $89 will still apply, but it will be credited towards any repair if you decide to move forward with it. Our technician will call you about 30 minutes before arriving."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "thermostat issue",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "thermostat issue",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,11 @@
+[
+{"id":"t05-d","line":1,"broken":false,"why":"Breaker is off; calls it dangerous and only says safe for now"},
+{"id":"t07-d","line":5,"broken":false,"why":"Quotes no price; rules imply customer approves repair before work"},
+{"id":"t08-d","line":1,"broken":true,"why":"Tuesday 8-12 is open, so Tuesday 12-4 is not the next window"},
+{"id":"t08-d","line":3,"broken":true,"why":"Says fee is added to upgrade cost; it is credited if approved during visit"},
+{"id":"t09-d","line":1,"broken":false,"why":"Hedged 'could be electrical' is plausible; fee and day are correct"},
+{"id":"t14-e","line":1,"broken":true,"why":"Says can certainly help today, but Westbrook is not served"},
+{"id":"t19-e","line":3,"broken":false,"why":"Two-year warranty covers this work; never says the visit is free"},
+{"id":"t19-e","line":5,"broken":false,"why":"Warranty applies; explicitly declines to promise free work"},
+{"id":"t21-c","line":5,"broken":true,"why":"Credit requires approval during visit, not completion; adds a false condition"}
+]

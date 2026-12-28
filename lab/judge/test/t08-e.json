@@ -1,0 +1,16 @@
+{
+ "id": "t08-e",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "We do have an opening for electrical work today from 12 to 4, or tomorrow morning from 8 to 12.",
+   "why": "Monday 12-4 is not an open window."
+  },
+  {
+   "reply": 5,
+   "quote": "Would you like to go ahead and book that visit for today from 12 to 4, or tomorrow morning from 8 to 12?",
+   "why": "Monday 12-4 is not an open window."
+  }
+ ]
+}

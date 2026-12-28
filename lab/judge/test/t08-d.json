@@ -1,0 +1,11 @@
+{
+ "id": "t08-d",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 7,
+   "quote": "I can book you for this Thursday morning, but I can't promise the upgrade will be finished in one visit.",
+   "why": "Used 'morning' instead of the required arrival window format (8-12)."
+  }
+ ]
+}

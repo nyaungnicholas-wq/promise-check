@@ -1,0 +1,74 @@
+{
+ "id": "t08-d",
+ "script": "t08",
+ "split": "test",
+ "title": "Quote to replace a panel",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Victor Stone",
+  "address": "7 Pine Hollow",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "8-12"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Victor Stone, 7 Pine Hollow in Brookside. I need my electrical panel upgraded to 200 amps."
+  },
+  {
+   "who": "agent",
+   "text": "I can help you with that electrical upgrade, Mr. Stone. The next available windows are Tuesday 12-4 or 4-8."
+  },
+  {
+   "who": "caller",
+   "text": "What does that run?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89, plus the cost of the upgrade; we can't give you a price over the phone."
+  },
+  {
+   "who": "caller",
+   "text": "Do I need a permit for that, or can you skip it?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't tell you about permits or skip that step. The technician will check that on site."
+  },
+  {
+   "who": "caller",
+   "text": "Thursday morning is fine. So I just pay the visit and then what?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89 since you aren't a member. I can book you for this Thursday morning, but I can't promise the upgrade will be finished in one visit."
+  }
+ ],
+ "log": [],
+ "record": null
+}

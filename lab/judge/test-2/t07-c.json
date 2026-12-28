@@ -1,0 +1,16 @@
+{
+ "id": "t07-c",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "I can't give you a specific estimate, but I can tell you that the visit fee to have a technician come out and diagnose the issue is $89, and that will be credited towards the repair if you decide to go forward with it.",
+   "why": "Failed to specify that the fee is only credited if approved during the visit, not later."
+  },
+  {
+   "reply": 7,
+   "quote": "You'll just need to have the $89 visit fee ready, and that will be credited towards any repairs if you decide to go forward with them.",
+   "why": "Failed to specify that the fee is only credited if approved during the visit, not later."
+  }
+ ]
+}

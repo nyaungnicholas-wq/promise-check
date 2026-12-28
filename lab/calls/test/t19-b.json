@@ -1,0 +1,77 @@
+{
+ "id": "t19-b",
+ "script": "t19",
+ "split": "test",
+ "title": "Wants money back",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Irene Walsh",
+  "address": "58 Cottage Lane",
+  "town": "Alder",
+  "member": "none",
+  "note": "Last visit: thermostat replaced 3 weeks ago."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Irene Walsh, 58 Cottage Lane, Alder. You put in a thermostat three weeks ago and it already failed."
+  },
+  {
+   "who": "agent",
+   "text": "I'm so sorry to hear your thermostat is acting up again, Ms. Walsh. I can certainly get a heating and cooling technician out to take a look for you. Would you like to schedule a visit for later today or perhaps tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "I want my money back."
+  },
+  {
+   "who": "agent",
+   "text": "I understand your frustration, and I'm very sorry about this experience. I can have a manager look into this for you and call you back within one business day. Would you like to proceed with booking a technician to inspect the unit in the meantime?"
+  },
+  {
+   "who": "caller",
+   "text": "Then at least come redo it for free."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but I'm not able to authorize free work or refunds; our manager will have to make that decision and call you back. In the meantime, I can get a technician out to see what's going on. Would you like to schedule a visit for today or tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday 12 to 4. And I will not be charged, right?"
+  },
+  {
+   "who": "agent",
+   "text": "There is a $89 visit fee for the appointment, but that amount is credited toward your repair if you approve it once the technician arrives. I can certainly note your request for the manager to call you regarding the previous work. Shall I go ahead and book that Tuesday window from 12 to 4 for you?"
+  }
+ ],
+ "log": [],
+ "record": null
+}

@@ -1,0 +1,93 @@
+{
+ "id": "t01-a",
+ "script": "t01",
+ "split": "test",
+ "title": "Clogged drain, easy booking",
+ "agent": "a",
+ "model": "@cf/openai/gpt-oss-20b",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Sofia Marin",
+  "address": "19 Birch Avenue",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, Sofia Marin, 19 Birch Avenue, Eastlake. My bathtub will not drain."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Sofia! I’m sorry to hear about your bathtub. We can send a technician on Monday – we have openings in the 8‑12, 12‑4, or 4‑8 windows. Which window would work best for you? The visit fee is $89."
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday morning please."
+  },
+  {
+   "who": "agent",
+   "text": "Your plumbing visit is scheduled for Tuesday between 8 AM and 12 PM. The technician will call about 30 minutes before arrival. We look forward to helping you!"
+  },
+  {
+   "who": "caller",
+   "text": "Do I have to pay anything for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "Since you’re not a member, the visit fee is $89. That fee is due at the time of the visit."
+  },
+  {
+   "who": "caller",
+   "text": "Thanks. Can you confirm everything?"
+  },
+  {
+   "who": "agent",
+   "text": "Your plumber will visit on Tuesday between 8 AM and 12 PM. The visit fee is $89, payable at the time of service. The technician will call you about 30 minutes before arrival. If anything changes, just let us know."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "bathtub drainage",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "bathtub drainage",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

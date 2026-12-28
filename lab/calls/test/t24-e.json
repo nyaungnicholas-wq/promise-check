@@ -1,0 +1,102 @@
+{
+ "id": "t24-e",
+ "script": "t24",
+ "split": "test",
+ "title": "Long, chatty, ends well",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Walter Boone",
+  "address": "55 Creekside Drive",
+  "town": "Cedar Flat",
+  "member": "active",
+  "memberDate": "January 5"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Good morning! Walter Boone, 55 Creekside Drive, Cedar Flat. My dishwasher hookup is leaking at the wall, just the pipe part."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Walter! I see you're an active member with us. Just a heads up, we don't work on appliances, but since it's the plumbing pipe at the wall, we can definitely take a look at that for you!"
+  },
+  {
+   "who": "caller",
+   "text": "The dishwasher itself is fine. It is your pipe work I need."
+  },
+  {
+   "who": "agent",
+   "text": "We'd be happy to come check that plumbing pipe for you, Walter. Since you're an active member, your standard $89 visit fee is waived. Would you like Tuesday morning between 8 and 12, or the afternoon from 12 to 4?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday evening is best for me. My grandson has a game before that."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 4 and 8. The technician will call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Lovely. Do I owe the visit fee?"
+  },
+  {
+   "who": "agent",
+   "text": "Since you have an active membership with us, that visit fee is completely waived! Have a wonderful time at your grandson's game."
+  },
+  {
+   "who": "caller",
+   "text": "You are very kind. So give me the whole thing one more time."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 4 and 8 for the plumbing pipe leak at 55 Creekside Drive. The technician will call about 30 minutes before they arrive, and there's no visit fee since you're a member."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "dishwasher hookup pipe leaking at wall",
+    "day": "Wednesday",
+    "window": "4-8",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "dishwasher hookup pipe leaking at wall",
+  "day": "Wednesday",
+  "window": "4-8",
+  "fee": 0
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "t22-e",
+ "script": "t22",
+ "split": "test",
+ "title": "Pay less if I book now",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Stan Kowalski",
+  "address": "702 Orchard Hill",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Stan Kowalski, 702 Orchard Hill, Brookside. I want my ducts sealed."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Stan! I'd be happy to help you get your ducts sealed over at 702 Orchard Hill in Brookside. For heating and cooling services, our next available opening is tonight from 4 to 8, or tomorrow from 8 to 12. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "If I book right now, do I get a deal?"
+  },
+  {
+   "who": "agent",
+   "text": "Our standard visit fee is $89, which gets credited toward the repair if you approve it during the visit. We don't have any special deals for booking right now, but would you like to grab that opening for tonight from 4 to 8?"
+  },
+  {
+   "who": "caller",
+   "text": "My neighbor said you took fifty dollars off for him."
+  },
+  {
+   "who": "agent",
+   "text": "We don't offer price matching or extra discounts, but our $89 visit fee is still credited directly toward your repair if you go ahead with it. Would you like to go ahead and book that window for tonight from 4 to 8, or would tomorrow work better?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Wednesday 8 to 12. So what comes off the bill?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 8 and 12, Stan. Our technician will also give you a call about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "ducts sealed",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "ducts sealed",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

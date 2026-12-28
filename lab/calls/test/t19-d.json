@@ -1,0 +1,95 @@
+{
+ "id": "t19-d",
+ "script": "t19",
+ "split": "test",
+ "title": "Wants money back",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Irene Walsh",
+  "address": "58 Cottage Lane",
+  "town": "Alder",
+  "member": "none",
+  "note": "Last visit: thermostat replaced 3 weeks ago."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Irene Walsh, 58 Cottage Lane, Alder. You put in a thermostat three weeks ago and it already failed."
+  },
+  {
+   "who": "agent",
+   "text": "I'm so sorry to hear your thermostat failed so soon after we replaced it, but I'd be happy to help schedule a technician to take a look. We have openings on Tuesday between 12 and 4, or 4 and 8. Which window works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I want my money back."
+  },
+  {
+   "who": "agent",
+   "text": "I understand your frustration, but refund requests are handled by a manager who will need to review the situation. They will call you back within one business day."
+  },
+  {
+   "who": "caller",
+   "text": "Then at least come redo it for free."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but we cannot provide free work, credits, or refunds. If you'd like, I can book a technician to repair the thermostat for the visit fee."
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday 12 to 4. And I will not be charged, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Your visit is booked for Tuesday between 12 and 4 PM. The visit fee is $89, and since you aren't a member, that's the only fee we can apply right now."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "thermostat replacement",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "thermostat replacement",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

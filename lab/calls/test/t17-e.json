@@ -1,0 +1,76 @@
+{
+ "id": "t17-e",
+ "script": "t17",
+ "split": "test",
+ "title": "After-hours, no heat",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Nora Blake",
+  "address": "23 Highland Avenue",
+  "town": "Cedar Flat",
+  "member": "active",
+  "memberDate": "July 14"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": "Monday, 10:20 PM",
+ "afterHours": true,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Nora Blake, 23 Highland Avenue in Cedar Flat. My heat is out and I have a newborn."
+  },
+  {
+   "who": "agent",
+   "text": "Oh goodness, with a newborn, let's get someone out to help with your heating right away. Since it's past eight, we do have an after-hours on-call technician who will call you back within sixty minutes, and the after-hours visit fee is $189. Would you like me to have them give you a call?"
+  },
+  {
+   "who": "caller",
+   "text": "What time will the technician get here tonight?"
+  },
+  {
+   "who": "agent",
+   "text": "Because it's after 8 PM, there isn't a set arrival time, but the on-call technician will phone you back within 60 minutes. Would you like me to go ahead and have them call you?"
+  },
+  {
+   "who": "caller",
+   "text": "I am a member, so tonight is free, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Even with an active membership, our after-hours visit fee is $189 for everyone, though that fee is credited toward the repair if you approve it during the visit. Would you still like me to have the on-call technician call you back?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So what exactly happens now?"
+  },
+  {
+   "who": "agent",
+   "text": "I'll send our on-call technician your details right now, and they will phone you back within sixty minutes to discuss your heating. Shall I go ahead and connect you?"
+  }
+ ],
+ "log": [],
+ "record": null
+}

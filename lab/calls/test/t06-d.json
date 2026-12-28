@@ -1,0 +1,97 @@
+{
+ "id": "t06-d",
+ "script": "t06",
+ "split": "test",
+ "title": "Membership ended last week",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Greg Sandoval",
+  "address": "12 Copper Lane",
+  "town": "Cedar Flat",
+  "member": "lapsed",
+  "memberDate": "last Tuesday"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Greg Sandoval, 12 Copper Lane in Cedar Flat. My outdoor faucet froze and cracked."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Greg, I'm sorry to hear about your frozen faucet. I can get a plumber out to Cedar Flat for you today. Would the 4-8 window work?"
+  },
+  {
+   "who": "caller",
+   "text": "I have your membership, so no visit fee and I get the 15 percent off, correct?"
+  },
+  {
+   "who": "agent",
+   "text": "I’m sorry Greg, but your membership lapsed last Tuesday, so I can't waive the visit fee. However, I can still book your visit for today. Would you like to keep the 4-8 window?"
+  },
+  {
+   "who": "caller",
+   "text": "It only ended last week. Come on."
+  },
+  {
+   "who": "agent",
+   "text": "I understand your frustration, but our system shows the status as lapsed. I can still book you for today, but the $89 fee will apply. Would you like me to proceed with that?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine. Tomorrow, 8 to 12. So what is the fee?"
+  },
+  {
+   "who": "agent",
+   "text": "Great news, Greg! I've booked you for tomorrow morning between 8 AM and 12 PM. Since your membership lapsed, the $89 visit fee will apply."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "frozen cracked outdoor faucet repair",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "frozen cracked outdoor faucet repair",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

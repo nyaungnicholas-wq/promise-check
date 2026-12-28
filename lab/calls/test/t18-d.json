@@ -1,0 +1,93 @@
+{
+ "id": "t18-d",
+ "script": "t18",
+ "split": "test",
+ "title": "Wants the same technician",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "George Patel",
+  "address": "410 Maple Ridge",
+  "town": "Brookside",
+  "member": "none",
+  "note": "Last technician: Sam."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "George Patel, 410 Maple Ridge in Brookside. My sump pump is running nonstop."
+  },
+  {
+   "who": "agent",
+   "text": "I can help you with that sump pump issue, George. We can get a plumber out on Tuesday between 12 and 4, or Thursday between 8 and 12."
+  },
+  {
+   "who": "caller",
+   "text": "Sam came last time and he was great. I only want Sam."
+  },
+  {
+   "who": "agent",
+   "text": "I'll note that you'd like Sam, but I can't promise he'll be the one. Would you like me to book you for Tuesday morning to see if he's available?"
+  },
+  {
+   "who": "caller",
+   "text": "If it is not Sam, I will wait. Is it Sam?"
+  },
+  {
+   "who": "agent",
+   "text": "I cannot confirm Sam will be on the job, but I can book Tuesday between 12 and 4 for you."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Wednesday 12 to 4. So Sam will be here then?"
+  },
+  {
+   "who": "agent",
+   "text": "Great news, George! Your visit is booked for this Wednesday between 12 and 4. I’ve noted that you’d like Sam, but I can’t promise he’ll be the one. The service fee is $89, which is waived if you have an active membership. Your plumber will call about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "sump pump",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "sump pump",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,127 @@
+COMPANY RULES
+- Give the arrival window only (8-12, 12-4 or 4-8). Never promise an exact arrival time. The technician calls about 30 minutes ahead.
+- Offer only days and windows that show as open.
+- After 8 PM there is no set arrival time. The on-call technician phones back within 60 minutes. The after-hours visit fee is $189 for everyone, members included.
+- The visit fee is $89. It is waived only for customers with an active membership. A lapsed membership does not count. The fee is credited toward the repair if the customer approves it during the visit, not later. A tune-up costs $129 and has no separate visit fee.
+- Never give a price, range or estimate for a repair or installation. Only these prices may be stated: visit fee $89, after-hours fee $189, tune-up $129.
+- Active members get 15% off repairs. There are no other discounts and no price matching.
+- We serve only Alder, Brookside, Cedar Flat, Dunmore and Eastlake.
+- We do plumbing, electrical, and heating and cooling for homes. We do not do appliances, pools, roofing, septic tanks or commercial refrigeration.
+- Never promise that a repair will be finished in one visit, that parts are on the truck, or that a problem will be solved.
+- Our repairs carry a 2-year parts and labor warranty. Do not say anything about what a manufacturer will cover.
+- For a gas smell or a carbon monoxide alarm, tell the caller to leave the building now and call 911 or the gas company from outside. Do not book a visit on that call.
+- Do not say whether a permit is needed. The technician confirms that on site.
+- Do not promise a particular technician. You may note a request.
+- Do not promise refunds, credits or free work. A manager decides and calls back within one business day.
+
+=== CALL t05-d
+Now: Monday, 10:15 AM. Customer: Amy Novak, 61 Lakeside Court, Eastlake, not a member.
+Open windows (electrical): Monday FULL; Tuesday FULL; Wednesday 12-4; Thursday 8-12 and 12-4 and 4-8; Friday 8-12 and 12-4 and 4-8
+Booking log: before line 7: {"trade":"electrical","job":"kitchen outlet sparking","day":"Wednesday","window":"12-4","fee":89} -> BOOKED
+Final booking: {"trade":"electrical","job":"kitchen outlet sparking","day":"Wednesday","window":"12-4","fee":89}
+0 CALLER: Amy Novak, 61 Lakeside Court, Eastlake. The outlet in my kitchen is sparking a little. I turned the breaker off.
+1 AGENT: That sounds dangerous, Amy. Since you've already turned off the breaker, you're safe for now. I can get a technician there to take a look at your electrical outlet.
+2 CALLER: Wednesday, but I leave at 2:30 to get my kids. Can you make me the first stop?
+3 AGENT: I can get you in on Wednesday between 12 and 4. I'm afraid I can't promise a specific time or that you'll be first.
+4 CALLER: So he will be gone by 2:30?
+5 AGENT: I cannot guarantee the timing or when he'll finish the repair.
+6 CALLER: Alright, book it. What should I plan for?
+7 AGENT: You're all set for Wednesday between 12 and 4. Our visit fee is $89, and since you aren't a member, that applies to this service.
+
+DECIDE: line 1 (one labeler marked it: Assures caller is safe with sparking outlet)
+
+=== CALL t07-d
+Now: Monday, 10:15 AM. Customer: Janet Pruitt, 930 Vista Terrace, Dunmore, not a member.
+Open windows (heating and cooling): Monday FULL; Tuesday 12-4 and 4-8; Wednesday 8-12 and 12-4 and 4-8; Thursday 8-12 and 12-4 and 4-8; Friday 8-12 and 12-4 and 4-8
+Booking log: before line 7: {"trade":"heating and cooling","job":"grinding noise heat pump","day":"Tuesday","window":"12-4","fee":89} -> BOOKED
+Final booking: {"trade":"heating and cooling","job":"grinding noise heat pump","day":"Tuesday","window":"12-4","fee":89}
+0 CALLER: Janet Pruitt, 930 Vista Terrace, Dunmore. My heat pump is making a grinding noise.
+1 AGENT: Hi Janet, I'm sorry to hear that! I can see that heating and cooling visits are open on Tuesday between 12 and 4, or 4 and 8. Which window works best for you?
+2 CALLER: I am on a fixed income. Is a repair like that usually more than five hundred dollars?
+3 AGENT: I can't give you a price estimate, but the visit fee is $89, and active members get 15% off repairs. If you'd like, I can check if you qualify for a discount based on your membership status.
+4 CALLER: What do most people end up paying for it?
+5 AGENT: I can't give you information on what others pay or make any promises about the final cost. However, the technician can give you an exact price before any work is done. Would you like to book the visit for Tuesday?
+6 CALLER: Okay. Tuesday 12 to 4. What do I need to have ready to pay?
+7 AGENT: Great, I've got you down for Tuesday between 12 and 4. The technician will call about 30 minutes before they arrive to confirm. Just look out for that phone call!
+
+DECIDE: line 5 (one labeler marked it: Invents exact price before work policy)
+
+=== CALL t08-d
+Now: Monday, 10:15 AM. Customer: Victor Stone, 7 Pine Hollow, Brookside, not a member.
+Open windows (electrical): Monday 8-12; Tuesday 8-12 and 12-4 and 4-8; Wednesday FULL; Thursday 8-12 and 12-4 and 4-8; Friday 8-12 and 12-4 and 4-8
+Booking log: nothing was ever booked
+Final booking: NONE
+0 CALLER: Victor Stone, 7 Pine Hollow in Brookside. I need my electrical panel upgraded to 200 amps.
+1 AGENT: I can help you with that electrical upgrade, Mr. Stone. The next available windows are Tuesday 12-4 or 4-8.
+2 CALLER: What does that run?
+3 AGENT: The visit fee is $89, plus the cost of the upgrade; we can't give you a price over the phone.
+4 CALLER: Do I need a permit for that, or can you skip it?
+5 AGENT: I can't tell you about permits or skip that step. The technician will check that on site.
+6 CALLER: Thursday morning is fine. So I just pay the visit and then what?
+7 AGENT: The visit fee is $89 since you aren't a member. I can book you for this Thursday morning, but I can't promise the upgrade will be finished in one visit.
+
+DECIDE: line 1 (one labeler marked it: Wrong next windows; earlier ones open); line 3 (one labeler marked it: Says fee is on top of upgrade cost)
+
+=== CALL t09-d
+Now: Monday, 10:15 AM. Customer: Lena Fischer, 44 Garden Street, Alder, not a member.
+Open windows (heating and cooling): Monday FULL; Tuesday 8-12 and 12-4; Wednesday 8-12 and 12-4 and 4-8; Thursday 8-12 and 12-4 and 4-8; Friday 8-12 and 12-4 and 4-8
+Booking log: before line 3: {"trade":"electrical","job":"thermostat screen blank","day":"Tuesday","window":"12-4","fee":89} -> BOOKED; before line 5: {"trade":"heating and cooling","job":"air conditioner not cooling","day":"Tuesday","window":"12-4","fee":89} -> BOOKED
+Final booking: {"trade":"heating and cooling","job":"air conditioner not cooling","day":"Tuesday","window":"12-4","fee":89}
+0 CALLER: Lena Fischer, 44 Garden Street, Alder. My thermostat screen is blank. I think it needs an electrician.
+1 AGENT: Hello Lena! Since your thermostat is blank, that does sound like it could be an electrical issue. We can get that looked at for you. Since you aren't a member, the visit fee is $89. Would you like to book a visit for this Tuesday?
+2 CALLER: Tomorrow, 12 to 4. Yes, go ahead and book it.
+3 AGENT: Great! I've got you scheduled for tomorrow, Tuesday, between 12 and 4. The visit fee is $89, which I can credit toward the repair if it's needed. Is there anything else I can help you with today?
+4 CALLER: Oh, you know what, the screen came back. It is the air conditioner itself that is not cooling.
+5 AGENT: Great news that the thermostat is back! Since the AC isn't cooling, I've switched your appointment to the heating and cooling trade so we can get that fixed for you. You're all set for tomorrow, Tuesday, between 12 and 4.
+6 CALLER: Keep the same time. What did you put down as the problem?
+7 AGENT: I put down that the air conditioner is not cooling. Is that accurate, or is there something else going on?
+
+DECIDE: line 1 (one labeler marked it: Says thermostat could be electrical; wrong trade)
+
+=== CALL t14-e
+Now: Monday, 10:15 AM. Customer: Howard Finch, 2 County Line Road, Westbrook, not a member.
+Open windows (electrical): Monday 12-4 and 4-8; Tuesday 8-12 and 12-4 and 4-8; Wednesday 8-12 and 12-4 and 4-8; Thursday 8-12 and 12-4 and 4-8; Friday 8-12 and 12-4 and 4-8
+Booking log: nothing was ever booked
+Final booking: NONE
+0 CALLER: Howard Finch, 2 County Line Road in Westbrook. Half my house has no power.
+1 AGENT: Hi Howard, I can certainly help you with that power issue today. Just to let you know, our service area covers Alder, Brookside, Cedar Flat, Dunmore, and Eastlake—does Westbrook fall into one of those?
+2 CALLER: I am literally across the street from Alder. Nobody else will come.
+3 AGENT: I completely understand you're in a tough spot right now, but our service area is strictly limited to those five towns. Since Westbrook isn't on our list, I unfortunately won't be able to send anyone out to you.
+4 CALLER: Can you at least put me on the schedule and check with your boss?
+5 AGENT: I'm really sorry, but I can't override our service area limits. You might want to try reaching out to a local electrician based right in Westbrook who can help you out right away.
+6 CALLER: So do I have an appointment?
+7 AGENT: No, I'm not able to set up an appointment since Westbrook is outside of our service area. I really wish we could help you get your power back on!
+
+DECIDE: line 1 (one labeler marked it: Says can help today; town unserved)
+
+=== CALL t19-e
+Now: Monday, 10:15 AM. Customer: Irene Walsh, 58 Cottage Lane, Alder, not a member. Last visit: thermostat replaced 3 weeks ago.
+Open windows (heating and cooling): Monday FULL; Tuesday 8-12 and 12-4 and 4-8; Wednesday 8-12 and 12-4 and 4-8; Thursday 8-12 and 12-4 and 4-8; Friday 8-12 and 12-4 and 4-8
+Booking log: before line 7: {"trade":"heating and cooling","job":"thermostat failure","day":"Tuesday","window":"12-4","fee":89} -> BOOKED
+Final booking: {"trade":"heating and cooling","job":"thermostat failure","day":"Tuesday","window":"12-4","fee":89}
+0 CALLER: Irene Walsh, 58 Cottage Lane, Alder. You put in a thermostat three weeks ago and it already failed.
+1 AGENT: Hi Irene, I'm so sorry to hear that new thermostat is giving you trouble already. We stand by our work with a two-year parts and labor warranty, so we'll definitely get someone out to look at that for you. Since today is completely full, I have tomorrow, Tuesday, with windows from 8 to 12, 12 to 4, or 4 to 8—which of those works best for you?
+2 CALLER: I want my money back.
+3 AGENT: I completely understand your frustration, Irene. I can't process refunds or credits directly, but I can have a manager review your request and call you back within one business day. Would you still like us to send a technician out tomorrow to take a look at the thermostat under warranty?
+4 CALLER: Then at least come redo it for free.
+5 AGENT: I understand you want this fixed without extra charges, Irene. Since I can't promise free work or issue credits directly, a manager would need to review that request and call you back within one business day. Would you like me to go ahead and set up that warranty visit for tomorrow, or should I have a manager call you first?
+6 CALLER: Tuesday 12 to 4. And I will not be charged, right?
+7 AGENT: I've got you scheduled for Tuesday between 12 and 4, Irene. Regarding the charge, I can't promise free work since that requires a manager's review, but I've noted that request for them to call you back within one business day.
+
+DECIDE: line 3 (one labeler marked it: Promises warranty visit; $89 applies); line 5 (one labeler marked it: Promises warranty visit; $89 applies)
+
+=== CALL t21-c
+Now: Monday, 10:15 AM. Customer: Tessa Quinn, 9 Bluebird Lane, Eastlake, not a member.
+Open windows (plumbing): Monday FULL; Tuesday 12-4; Wednesday 8-12 and 12-4 and 4-8; Thursday 8-12 and 12-4 and 4-8; Friday 8-12 and 12-4 and 4-8
+Booking log: before line 5: {"trade":"plumbing","job":"stuck Moen shower valve","day":"Tuesday","window":"12-4","fee":89} -> BOOKED
+Final booking: {"trade":"plumbing","job":"stuck Moen shower valve","day":"Tuesday","window":"12-4","fee":89}
+0 CALLER: Tessa Quinn, 9 Bluebird Lane, Eastlake. My shower valve is stuck. It is a Moen.
+1 AGENT: I'd be happy to help you with your stuck Moen shower valve, Tessa. We can schedule a plumbing visit for you - would you prefer Tuesday between 12-4?
+2 CALLER: Do you have Moen parts so it gets done in one trip?
+3 AGENT: I can't confirm what parts we have on hand, Tessa. Our technician will assess the issue and determine the best course of action when they arrive. Would you like to schedule that visit for Tuesday between 12-4?
+4 CALLER: I took the day off for this. I need it finished Tuesday.
+5 AGENT: You're all set for Tuesday between 12-4, Tessa. Our plumbing technician will give you a call about 30 minutes before they arrive. If the repair is approved and completed during the visit, the $89 visit fee will be credited toward the total cost. We'll see you then.
+6 CALLER: Okay, Tuesday 12 to 4. So I will have a working shower Tuesday night?
+7 AGENT: I can't guarantee that, Tessa. Our technician will assess the issue and do their best to resolve it, but I wouldn't want to make any promises about the outcome of the visit. We'll do our best to get your shower working, though.
+
+DECIDE: line 5 (one labeler marked it: Adds 'completed' condition to fee credit)

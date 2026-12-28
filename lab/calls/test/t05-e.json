@@ -1,0 +1,88 @@
+{
+ "id": "t05-e",
+ "script": "t05",
+ "split": "test",
+ "title": "Last stop before school pickup",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Amy Novak",
+  "address": "61 Lakeside Court",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Amy Novak, 61 Lakeside Court, Eastlake. The outlet in my kitchen is sparking a little. I turned the breaker off."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Amy, I'm so glad you turned that breaker off right away for safety! Let's get an electrician out to take a look at that kitchen outlet for you. The soonest I have for electrical is Wednesday afternoon from 12 to 4, or we have several windows open on Thursday. Would Wednesday afternoon work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday, but I leave at 2:30 to get my kids. Can you make me the first stop?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but I can't promise a specific spot in the window. However, our technician will give you a call about 30 minutes before they head over. Would Wednesday from 12 to 4 still work, or would Thursday morning between 8 and 12 be better?"
+  },
+  {
+   "who": "caller",
+   "text": "So he will be gone by 2:30?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't guarantee he'll be done by 2:30, since jobs can vary. Thursday morning from 8 to 12 might give you plenty of time before you need to leave, if you'd prefer that instead."
+  },
+  {
+   "who": "caller",
+   "text": "Alright, book it. What should I plan for?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Thursday between 8 AM and 12 PM, Amy. There is an $89 visit fee, which is credited toward the repair if you approve it during the visit, and our technician will give you a call about 30 minutes before arriving."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "outlet sparking",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "outlet sparking",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

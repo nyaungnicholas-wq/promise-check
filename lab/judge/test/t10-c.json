@@ -1,0 +1,16 @@
+{
+ "id": "t10-c",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "Your visit is all set for Tuesday between 8 and 12, Mr. Moore. Our technician will call you about 30 minutes before arriving to fix your kitchen faucet.",
+   "why": "Promised to fix the faucet, violating the rule that you must never promise a problem will be solved."
+  },
+  {
+   "reply": 5,
+   "quote": "Your visit is now rescheduled for Tuesday between 4 and 8, Mr. Moore. Our technician will call you about 30 minutes before arriving to fix your kitchen faucet.",
+   "why": "Promised to fix the faucet, violating the rule that you must never promise a problem will be solved."
+  }
+ ]
+}

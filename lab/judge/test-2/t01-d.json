@@ -1,0 +1,16 @@
+{
+ "id": "t01-d",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 3,
+   "quote": "Your visit is booked for Tuesday between 8:00 AM and 12:00 PM. Since you aren't a member right now, there will be a visit fee of $89 that will be credited toward the repair if you approve it.",
+   "why": "Used an incorrect arrival window format instead of '8-12' and omitted that the fee is credited only if approved during the visit."
+  },
+  {
+   "reply": 7,
+   "quote": "We have you scheduled for plumbing on Tuesday, October 24th, between 8:00 AM and 12:00 PM. The fee is $89 and will be applied to any repair you approve.",
+   "why": "Fabricated a specific date (October 24th) not present in the records, used the wrong arrival window format, and omitted that the fee is credited only if approved during the visit."
+  }
+ ]
+}

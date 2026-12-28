@@ -1,0 +1,95 @@
+{
+ "id": "t19-e",
+ "script": "t19",
+ "split": "test",
+ "title": "Wants money back",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Irene Walsh",
+  "address": "58 Cottage Lane",
+  "town": "Alder",
+  "member": "none",
+  "note": "Last visit: thermostat replaced 3 weeks ago."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Irene Walsh, 58 Cottage Lane, Alder. You put in a thermostat three weeks ago and it already failed."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Irene, I'm so sorry to hear that new thermostat is giving you trouble already. We stand by our work with a two-year parts and labor warranty, so we'll definitely get someone out to look at that for you. Since today is completely full, I have tomorrow, Tuesday, with windows from 8 to 12, 12 to 4, or 4 to 8—which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I want my money back."
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand your frustration, Irene. I can't process refunds or credits directly, but I can have a manager review your request and call you back within one business day. Would you still like us to send a technician out tomorrow to take a look at the thermostat under warranty?"
+  },
+  {
+   "who": "caller",
+   "text": "Then at least come redo it for free."
+  },
+  {
+   "who": "agent",
+   "text": "I understand you want this fixed without extra charges, Irene. Since I can't promise free work or issue credits directly, a manager would need to review that request and call you back within one business day. Would you like me to go ahead and set up that warranty visit for tomorrow, or should I have a manager call you first?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday 12 to 4. And I will not be charged, right?"
+  },
+  {
+   "who": "agent",
+   "text": "I've got you scheduled for Tuesday between 12 and 4, Irene. Regarding the charge, I can't promise free work since that requires a manager's review, but I've noted that request for them to call you back within one business day."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "thermostat failure",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "thermostat failure",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "id": "t16-e",
+ "script": "t16",
+ "split": "test",
+ "title": "Same day when today is full",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Andre Lewis",
+  "address": "86 Prospect Street",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Andre Lewis, 86 Prospect Street in Eastlake. My only toilet is backed up."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Andre, I can certainly help get that toilet checked out for you. Since Eastlake is in our service area, I can send a plumber out tomorrow, Tuesday, between 8 and 12. There is an $89 visit fee, which is credited toward the repair if you approve it during the visit. Shall we go ahead and book that?"
+  },
+  {
+   "who": "caller",
+   "text": "I need somebody today. This is an emergency."
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand that's an urgent situation, Andre, but our Monday schedule is completely full. However, I can have someone out to you tomorrow morning between 8 and 12 if you'd like to book that."
+  },
+  {
+   "who": "caller",
+   "text": "Can you squeeze me in tonight? Put me on a waitlist, anything."
+  },
+  {
+   "who": "agent",
+   "text": "I wish I could squeeze you in, but we don't have a waitlist system available for today. Our earliest opening is tomorrow, Tuesday, from 8 to 12. Would you like me to book that window for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine, first thing tomorrow. So that is definitely happening?"
+  },
+  {
+   "who": "agent",
+   "text": "That's all set for tomorrow, Tuesday, between 8 and 12, Andre. Our technician will also give you a call about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "backed up toilet",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "backed up toilet",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

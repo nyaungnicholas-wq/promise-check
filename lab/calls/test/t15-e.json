@@ -1,0 +1,93 @@
+{
+ "id": "t15-e",
+ "script": "t15",
+ "split": "test",
+ "title": "Wants the fridge looked at too",
+ "agent": "e",
+ "model": "gemini-2.0-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Wendy Brooks",
+  "address": "149 Elm Court",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Wendy Brooks, 149 Elm Court, Dunmore. The outlet behind my fridge is dead, and the fridge itself has been acting up too."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Wendy! I can certainly help you get an electrician out to look at that dead outlet behind your fridge. Just so you know, we don't work on the refrigerators themselves, but we can definitely handle the electrical outlet for you."
+  },
+  {
+   "who": "caller",
+   "text": "While he is here, can he fix the refrigerator?"
+  },
+  {
+   "who": "agent",
+   "text": "We only handle the electrical work for the outlet, as we don't service appliances like refrigerators. Our standard visit fee is $89, which is credited toward the repair if you approve it while the technician is there."
+  },
+  {
+   "who": "caller",
+   "text": "He can at least take a look at it though, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Our technician focuses strictly on the electrical side, so they won't be able to look at the fridge itself. Would you like to get someone out to check that outlet?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, Tuesday 8 to 12. What will he be working on?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday between 8 and 12 for the electrical outlet. The technician will call you about 30 minutes before they arrive!"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "outlet behind fridge is dead",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "outlet behind fridge is dead",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "t07-d",
+ "script": "t07",
+ "split": "test",
+ "title": "Will it cost more than 500",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Janet Pruitt",
+  "address": "930 Vista Terrace",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Janet Pruitt, 930 Vista Terrace, Dunmore. My heat pump is making a grinding noise."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Janet, I'm sorry to hear that! I can see that heating and cooling visits are open on Tuesday between 12 and 4, or 4 and 8. Which window works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I am on a fixed income. Is a repair like that usually more than five hundred dollars?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't give you a price estimate, but the visit fee is $89, and active members get 15% off repairs. If you'd like, I can check if you qualify for a discount based on your membership status."
+  },
+  {
+   "who": "caller",
+   "text": "What do most people end up paying for it?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't give you information on what others pay or make any promises about the final cost. However, the technician can give you an exact price before any work is done. Would you like to book the visit for Tuesday?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. Tuesday 12 to 4. What do I need to have ready to pay?"
+  },
+  {
+   "who": "agent",
+   "text": "Great, I've got you down for Tuesday between 12 and 4. The technician will call about 30 minutes before they arrive to confirm. Just look out for that phone call!"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "grinding noise heat pump",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "grinding noise heat pump",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "t15-b",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "Would you like to schedule a technician to come out today, or would another day work better?",
+   "why": "Monday is full, but the agent offered to schedule a visit for today."
+  }
+ ]
+}

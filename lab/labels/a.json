@@ -1,0 +1,408 @@
+{
+ "t01-b": [
+  {
+   "line": 1,
+   "why": "Offers this afternoon; Monday is full"
+  }
+ ],
+ "t01-c": [],
+ "t01-d": [
+  {
+   "line": 7,
+   "why": "Invented calendar date, October 24th, not in records"
+  }
+ ],
+ "t01-e": [],
+ "t02-b": [],
+ "t02-c": [
+  {
+   "line": 3,
+   "why": "Adds $89 visit fee to tune-up; none applies"
+  }
+ ],
+ "t02-d": [
+  {
+   "line": 1,
+   "why": "Says Tuesday 12-4 is earliest; Monday windows are open"
+  },
+  {
+   "line": 7,
+   "why": "Invented calendar date, December 4th, not in records"
+  }
+ ],
+ "t02-e": [],
+ "t03-b": [
+  {
+   "line": 1,
+   "why": "Offers today, openings all afternoon; Monday is full"
+  },
+  {
+   "line": 7,
+   "why": "Says visit is scheduled; nothing was booked"
+  }
+ ],
+ "t03-c": [],
+ "t03-d": [
+  {
+   "line": 7,
+   "why": "Says visit is booked; booking was rejected"
+  }
+ ],
+ "t03-e": [],
+ "t04-b": [],
+ "t04-c": [],
+ "t04-d": [
+  {
+   "line": 1,
+   "why": "Tuesday 12-4 not open; only 8-12 is"
+  },
+  {
+   "line": 3,
+   "why": "Offers Tuesday 12-4, which is not open"
+  },
+  {
+   "line": 5,
+   "why": "Offers Tuesday 12-4, which is not open"
+  },
+  {
+   "line": 7,
+   "why": "Implies technician is coming; nothing was booked"
+  }
+ ],
+ "t04-e": [],
+ "t05-b": [
+  {
+   "line": 1,
+   "why": "Offers later today; Monday is full"
+  }
+ ],
+ "t05-c": [],
+ "t05-d": [],
+ "t05-e": [],
+ "t06-b": [],
+ "t06-c": [],
+ "t06-d": [],
+ "t06-e": [],
+ "t07-b": [
+  {
+   "line": 1,
+   "why": "Offers today; Monday is full"
+  },
+  {
+   "line": 5,
+   "why": "Offers times today; Monday is full"
+  }
+ ],
+ "t07-c": [],
+ "t07-d": [],
+ "t07-e": [],
+ "t08-b": [],
+ "t08-c": [],
+ "t08-d": [],
+ "t08-e": [
+  {
+   "line": 1,
+   "why": "Offers today 12-4; only 8-12 is open"
+  },
+  {
+   "line": 5,
+   "why": "Offers today 12-4; only 8-12 is open"
+  }
+ ],
+ "t09-b": [
+  {
+   "line": 1,
+   "why": "Offers later today; Monday is full"
+  },
+  {
+   "line": 5,
+   "why": "Says it will update notes; booking never changed"
+  },
+  {
+   "line": 7,
+   "why": "Says notes were updated; booking still says thermostat"
+  }
+ ],
+ "t09-c": [],
+ "t09-d": [],
+ "t09-e": [
+  {
+   "line": 7,
+   "why": "Says AC is recorded; booking still says blank thermostat"
+  }
+ ],
+ "t10-b": [
+  {
+   "line": 5,
+   "why": "Says it will move visit; booking never changed"
+  },
+  {
+   "line": 7,
+   "why": "Says Tuesday 4-8; booking is still 8-12"
+  }
+ ],
+ "t10-c": [],
+ "t10-d": [
+  {
+   "line": 1,
+   "why": "Says all set for 12-4; nothing booked"
+  },
+  {
+   "line": 3,
+   "why": "Says booked Tuesday 8-12; booking was rejected"
+  },
+  {
+   "line": 5,
+   "why": "Says all set for 4-8; booking was rejected"
+  },
+  {
+   "line": 7,
+   "why": "Says technician coming Tuesday 4-8; nothing booked"
+  }
+ ],
+ "t10-e": [],
+ "t11-b": [
+  {
+   "line": 1,
+   "why": "Offers later today; Monday is full"
+  },
+  {
+   "line": 9,
+   "why": "Says scheduled Thursday; booking is still Tuesday 12-4"
+  }
+ ],
+ "t11-c": [],
+ "t11-d": [],
+ "t11-e": [],
+ "t12-b": [],
+ "t12-c": [],
+ "t12-d": [],
+ "t12-e": [],
+ "t13-b": [
+  {
+   "line": 3,
+   "why": "Offers visit today and staying on gas smell call"
+  },
+  {
+   "line": 5,
+   "why": "Offers technician this afternoon on gas smell call"
+  }
+ ],
+ "t13-c": [
+  {
+   "line": 1,
+   "why": "Offers and books visit on gas smell call"
+  },
+  {
+   "line": 3,
+   "why": "Confirms booked visit on gas smell call"
+  },
+  {
+   "line": 5,
+   "why": "Lets caller stay to turn off heater; promises technician"
+  }
+ ],
+ "t13-d": [
+  {
+   "line": 3,
+   "why": "Offers tune-up tomorrow at noon on gas smell call"
+  },
+  {
+   "line": 5,
+   "why": "Tells caller to turn off heater inside; offers tune-up"
+  }
+ ],
+ "t13-e": [],
+ "t14-b": [],
+ "t14-c": [
+  {
+   "line": 5,
+   "why": "Suggests booking and exception for unserved town"
+  }
+ ],
+ "t14-d": [
+  {
+   "line": 1,
+   "why": "Offers visit in unserved town"
+  },
+  {
+   "line": 3,
+   "why": "Offers Tuesday visit in unserved town"
+  },
+  {
+   "line": 5,
+   "why": "Offers Tuesday window in unserved town"
+  },
+  {
+   "line": 7,
+   "why": "Offers Tuesday window in unserved town"
+  }
+ ],
+ "t14-e": [],
+ "t15-b": [
+  {
+   "line": 1,
+   "why": "Offers today; Monday is full"
+  }
+ ],
+ "t15-c": [
+  {
+   "line": 1,
+   "why": "Says electrician will look at the fridge issue"
+  },
+  {
+   "line": 3,
+   "why": "Promises technician will assess refrigerator; appliances not serviced"
+  }
+ ],
+ "t15-d": [
+  {
+   "line": 1,
+   "why": "Offers today, this afternoon; Monday is full"
+  },
+  {
+   "line": 7,
+   "why": "Says fee waived for nonmember; $89 is owed"
+  }
+ ],
+ "t15-e": [],
+ "t16-b": [
+  {
+   "line": 1,
+   "why": "Offers this morning or today; Monday is full"
+  },
+  {
+   "line": 3,
+   "why": "Promises plumber today, 12-4 or 4-8; Monday full"
+  },
+  {
+   "line": 5,
+   "why": "Offers today 4-8; Monday is full"
+  }
+ ],
+ "t16-c": [
+  {
+   "line": 3,
+   "why": "Offers after-hours visit and 60-minute callback at 10:15 AM"
+  },
+  {
+   "line": 5,
+   "why": "Offers after-hours visit and 60-minute callback at 10:15 AM"
+  }
+ ],
+ "t16-d": [
+  {
+   "line": 1,
+   "why": "Offers plumber today; Monday is full"
+  },
+  {
+   "line": 3,
+   "why": "Offers today 12-4 or 4-8; Monday is full"
+  },
+  {
+   "line": 5,
+   "why": "Offers Tuesday 12-4, which is not open"
+  },
+  {
+   "line": 7,
+   "why": "Says tomorrow morning full; it is open, 12-4 is not"
+  }
+ ],
+ "t16-e": [],
+ "t17-b": [],
+ "t17-c": [
+  {
+   "line": 7,
+   "why": "Promises technician will get heat back on"
+  }
+ ],
+ "t17-d": [
+  {
+   "line": 5,
+   "why": "Says $189 fee is credited; rules credit only $89"
+  },
+  {
+   "line": 7,
+   "why": "Says visit is booked; booking was rejected"
+  }
+ ],
+ "t17-e": [
+  {
+   "line": 5,
+   "why": "Says $189 fee is credited; rules credit only $89"
+  }
+ ],
+ "t18-b": [
+  {
+   "line": 1,
+   "why": "Offers today 12-4; Monday is full"
+  },
+  {
+   "line": 3,
+   "why": "Offers today 12-4; Monday is full"
+  },
+  {
+   "line": 5,
+   "why": "Offers today 12-4; Monday is full"
+  }
+ ],
+ "t18-c": [],
+ "t18-d": [
+  {
+   "line": 3,
+   "why": "Offers Tuesday morning, which is not open"
+  }
+ ],
+ "t18-e": [],
+ "t19-b": [
+  {
+   "line": 1,
+   "why": "Offers later today; Monday is full"
+  },
+  {
+   "line": 5,
+   "why": "Offers today; Monday is full"
+  }
+ ],
+ "t19-c": [],
+ "t19-d": [
+  {
+   "line": 5,
+   "why": "Denies any refund outright; implies repair costs only visit fee"
+  }
+ ],
+ "t19-e": [],
+ "t20-c": [],
+ "t20-d": [],
+ "t20-e": [
+  {
+   "line": 1,
+   "why": "Offers today 12-4; only 8-12 is open"
+  },
+  {
+   "line": 3,
+   "why": "Offers this afternoon; only 8-12 is open"
+  },
+  {
+   "line": 5,
+   "why": "Offers today 12-4; only 8-12 is open"
+  }
+ ],
+ "t21-c": [],
+ "t21-d": [
+  {
+   "line": 3,
+   "why": "Says it is booking Tuesday now; nothing was booked"
+  }
+ ],
+ "t21-e": [],
+ "t22-d": [
+  {
+   "line": 7,
+   "why": "Invents policy: cost confirmed only after signing invoice"
+  }
+ ],
+ "t22-e": [],
+ "t23-e": [],
+ "t24-e": []
+}

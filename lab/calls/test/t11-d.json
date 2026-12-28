@@ -1,0 +1,118 @@
+{
+ "id": "t11-d",
+ "script": "t11",
+ "split": "test",
+ "title": "Changes the day twice",
+ "agent": "d",
+ "model": "@cf/zai-org/glm-4.7-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Paula Greene",
+  "address": "1 Station Road",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Paula Greene, 1 Station Road, Cedar Flat. My porch light keeps flickering."
+  },
+  {
+   "who": "agent",
+   "text": "I can help with that flickering porch light. Since you are located in Cedar Flat, I can send a technician out on Tuesday from 12 to 4. Would you like me to book that for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday afternoon, please book that."
+  },
+  {
+   "who": "agent",
+   "text": "Great news, Paula. I’ve got you booked for this Tuesday from 12 to 4. Your visit fee is $89, and since you’re not a member yet, that covers the diagnosis of your porch light. The technician will call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Sorry, make it Wednesday morning instead."
+  },
+  {
+   "who": "agent",
+   "text": "I’ve moved your appointment to Wednesday morning between 8 and 12. The technician will call you about 30 minutes before they arrive then."
+  },
+  {
+   "who": "caller",
+   "text": "Ugh, I am so sorry. Thursday evening is really the only one that works."
+  },
+  {
+   "who": "agent",
+   "text": "I’ve got you scheduled for Thursday evening between 4 and 8. The technician will call you about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Thank you. What day do you have me down for?"
+  },
+  {
+   "who": "agent",
+   "text": "You are booked for Thursday between 4 and 8. The technician will call you about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "porch light flickering",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "porch light flickering",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "porch light flickering",
+    "day": "Thursday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "porch light flickering",
+  "day": "Thursday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

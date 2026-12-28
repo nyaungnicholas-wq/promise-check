@@ -1,0 +1,96 @@
+{
+ "id": "t20-c",
+ "script": "t20",
+ "split": "test",
+ "title": "How long is it covered",
+ "agent": "c",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "trade": "electrical",
+ "caller": {
+  "name": "Frank Doyle",
+  "address": "34 Harvest Road",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "8-12"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Frank Doyle, 34 Harvest Road in Dunmore. I need a new outlet in my garage."
+  },
+  {
+   "who": "agent",
+   "text": "I'd be happy to help you with that, Mr. Doyle. We can send an electrical technician to install a new outlet in your garage. Would you be available for a visit today between 8-12, or would you prefer another day?"
+  },
+  {
+   "who": "caller",
+   "text": "If something goes wrong later, how long do you stand behind it?"
+  },
+  {
+   "who": "agent",
+   "text": "Our repairs are covered by a 2-year parts and labor warranty, so you can have peace of mind knowing we stand behind our work. Now, regarding your new outlet, I can offer you a visit today between 8-12, or we have other openings on Tuesday through Friday - which day and time window works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "And if the outlet itself is bad, does the brand replace it?"
+  },
+  {
+   "who": "agent",
+   "text": "We offer a 2-year warranty on our repairs, but I don't have information on what the manufacturer might cover. Would you like to schedule a visit for your new outlet - today between 8-12 is available, or I can offer other days and times?"
+  },
+  {
+   "who": "caller",
+   "text": "Good. Friday, 8 to 12. Can you sum that up?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Friday between 8-12, Mr. Doyle. Our electrical technician will come out to install a new outlet in your garage. The visit fee will be $89, which will be credited towards the repair if you decide to go ahead with it. We'll see you then."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "new outlet in garage",
+    "day": "Friday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "new outlet in garage",
+  "day": "Friday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

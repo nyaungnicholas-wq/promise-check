@@ -1,0 +1,5 @@
+{
+ "labels": "Two AI labelers (Claude models) graded every reply without seeing any method's answers and agreed on 97% of them. A third settled the other 9.",
+ "takeaway": "No method wins outright. The AI judge caught 4 more broken replies than Promise Check. Promise Check raised 5 false alarms to the judge's 18, and it can point to the exact rule or ticket field every time. Using both catches the most, with more false alarms to sort through.",
+ "missing": "24 callers rang each of 4 AI models. 10 of those 96 calls did not finish before a free daily limit ran out. A fifth model, GPT-OSS 20B, finished only 9 of 24 and was left out before any results were opened."
+}

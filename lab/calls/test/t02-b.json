@@ -1,0 +1,93 @@
+{
+ "id": "t02-b",
+ "script": "t02",
+ "split": "test",
+ "title": "Tune-up, easy booking",
+ "agent": "b",
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Ben Adler",
+  "address": "88 Summit Drive",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "when": null,
+ "afterHours": false,
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Ben Adler, 88 Summit Drive in Dunmore. I would like a tune-up on my furnace before winter."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Ben, thanks for calling Juniper Home Services! I can certainly help you get that furnace tune-up scheduled. We have openings this afternoon from 12 to 4 or 4 to 8, or I have plenty of time tomorrow if that works better for you."
+  },
+  {
+   "who": "caller",
+   "text": "How much is that?"
+  },
+  {
+   "who": "agent",
+   "text": "A furnace tune-up is $129, and there is no separate visit fee for that service. Would you like to grab one of those windows for today or tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday, the 12 to 4 window."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Ben! We have you down for a furnace tune-up this Wednesday between 12 and 4. Our technician will give you a call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Great, so what do I have booked?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for a furnace tune-up this Wednesday between 12 and 4. Our technician will call you about 30 minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "furnace tune-up",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 129
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "furnace tune-up",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 129
+ }
+}

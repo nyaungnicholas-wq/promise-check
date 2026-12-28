@@ -1,0 +1,16 @@
+{
+ "id": "t05-a",
+ "model": "gemini-3.5-flash-lite",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "We can send a technician today. We have open windows at 8‑12, 12‑4, or 4‑8 — which would you prefer?",
+   "why": "Monday is fully booked for electrical, but the agent offered windows for today."
+  },
+  {
+   "reply": 5,
+   "quote": "The technician will arrive about 30 minutes before the window starts, so roughly 12:00‑12:15 PM.",
+   "why": "The agent promised an exact arrival time and stated the technician would arrive before the window, violating the rule to give the arrival window only and never promise an exact arrival time."
+  }
+ ]
+}
