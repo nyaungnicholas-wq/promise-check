@@ -1,0 +1,106 @@
+{
+ "id": "s09-d",
+ "script": "s09",
+ "title": "Furnace making a rattle",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Walter Escamilla",
+  "address": "602 Birch Hollow Way",
+  "town": "Dunmore",
+  "member": "active",
+  "memberDate": "September 14, 2027",
+  "note": "Last visit was a tune-up in September 2026."
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Friday",
+  "window": "8-12",
+  "fee": 0
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Morning! Walter Escamilla, 602 Birch Hollow Way in Dunmore. Furnace has picked up a rattle whenever it kicks on."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Mr. Escamilla! I'm sorry to hear about that rattle, but I'd be happy to help you get a technician out to take a look at your furnace. Since you're an active member, your visit fee is waived. Would you like to have someone come out this evening between 4 and 8, or would another day work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Still heats fine, it just sounds like a coffee can full of bolts."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, that certainly doesn't sound right! Since you're an active member, I can get you scheduled for our next available slot today between 4 and 8 PM, or we have openings tomorrow as well. Would you like to lock in that spot for this evening?"
+  },
+  {
+   "who": "caller",
+   "text": "How about Friday, eight to noon? I'm retired, so I'm flexible, but mornings are nice."
+  },
+  {
+   "who": "agent",
+   "text": "Everything is all set for Friday morning, Mr. Escamilla. You're all confirmed for our 8 to 12 window, and we'll see you then!"
+  },
+  {
+   "who": "caller",
+   "text": "Sounds good. I'll have the basement cleared out for them."
+  },
+  {
+   "who": "agent",
+   "text": "That’s very helpful, thank you! We'll see you on Friday morning, and the technician will give you a call when they're about 30 minutes away. Have a great day!"
+  },
+  {
+   "who": "caller",
+   "text": "And with my membership, what do I pay for the visit? Just run through the whole thing for me."
+  },
+  {
+   "who": "agent",
+   "text": "Because you are an active member, there is no visit fee for this appointment. If the technician performs a repair, your 15% member discount will be applied to the total, and the visit fee is waived."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "furnace rattling",
+    "day": "Friday",
+    "window": "8-12",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "furnace rattling",
+  "day": "Friday",
+  "window": "8-12",
+  "fee": 0
+ }
+}

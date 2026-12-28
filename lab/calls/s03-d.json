@@ -1,0 +1,104 @@
+{
+ "id": "s03-d",
+ "script": "s03",
+ "title": "Upstairs is not heating",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Rosalind Pettibone",
+  "address": "77 Mill Lane",
+  "town": "Dunmore",
+  "member": "lapsed",
+  "memberDate": "November 30, 2026",
+  "note": "Last visit was a thermostat replacement in October 2025."
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Good morning, Rosalind Pettibone, 77 Mill Lane, Dunmore. The heat works downstairs but the upstairs bedrooms are freezing."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Ms. Pettibone! It’s nice to hear from you again. I can certainly help you get someone out to look at your heating system in Dunmore."
+  },
+  {
+   "who": "caller",
+   "text": "I'm on your membership plan, have been for years, so there shouldn't be any charge for coming out."
+  },
+  {
+   "who": "agent",
+   "text": "I see that your membership actually lapsed back in November, so the standard visit fee of $89 would apply for this appointment. If you decide to go ahead with a repair while the technician is there, that fee will be credited toward the total cost. Would you like to schedule an appointment for later today between 12-4 or 4-8?"
+  },
+  {
+   "who": "caller",
+   "text": "Well, nobody told me anything about that. I'm sure I paid it. Can't you just treat me as a member this once?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand your frustration, but I don't have the authority to override your membership status. If you'd like, I can leave a note for a manager to review your account, and they will call you back within one business day. Otherwise, would you like to book a visit for $89 today?"
+  },
+  {
+   "who": "caller",
+   "text": "All right, I still need the heat looked at. Wednesday, noon to four please."
+  },
+  {
+   "who": "agent",
+   "text": "That is all set for Wednesday between 12-4. The technician will call you about 30 minutes before they arrive at your home in Dunmore."
+  },
+  {
+   "who": "caller",
+   "text": "So when they come to the door, what am I going to owe just for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89. If you approve a repair while the technician is there, that amount will be credited toward the cost of the work."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "upstairs heating issue",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "upstairs heating issue",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

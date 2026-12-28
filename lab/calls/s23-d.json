@@ -1,0 +1,103 @@
+{
+ "id": "s23-d",
+ "script": "s23",
+ "title": "Heat pump keeps shutting off",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Eugene Castellanos",
+  "address": "3320 Veterans Parkway",
+  "town": "Dunmore",
+  "member": "active",
+  "memberDate": "January 19, 2028",
+  "note": "Last visit was a tune-up in November 2026."
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 0
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Eugene Castellanos, 3320 Veterans Parkway, Dunmore. The heat pump shuts itself off every twenty minutes or so."
+  },
+  {
+   "who": "agent",
+   "text": "Hello, Mr. Castellanos. I'm sorry to hear your heat pump is acting up, but I can certainly help you get someone out there to take a look. Since you're an active member, your $89 visit fee will be waived. Would you like to have a technician come out this evening between 4 and 8, or would tomorrow morning between 8 and 12 work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Now, I'm a member with you folks, and I'm also seventy-four and a Navy man. What do you take off for seniors and veterans?"
+  },
+  {
+   "who": "agent",
+   "text": "I truly appreciate your service, Mr. Castellanos. While we don't have separate discounts for seniors or veterans, your active membership already entitles you to 15% off any repairs and waives your visit fee. Would you like to go ahead and book that appointment for this evening between 4 and 8, or perhaps tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "Most places do ten percent for service. So that would go on top of my member discount, and I'd be at twenty-five, yes?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand where you're coming from, but we don't combine discounts or offer additional ones beyond the 15% you receive as a member. I'd be happy to pass your feedback along to our management team if you'd like me to leave a note?"
+  },
+  {
+   "who": "caller",
+   "text": "Hm. Well, thank you for being straight with me, or I hope you are. Thursday morning, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "That's all set for you, Mr. Castellanos. You're on our schedule for this Thursday, March 11th, between 8 and 12, and the technician will give you a call about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "So on the bill, what discount will I see, and what do I pay for them walking in the door?"
+  },
+  {
+   "who": "agent",
+   "text": "Since you are an active member, there is no visit fee to pay for us coming out. Your 15% member discount will be applied directly to the cost of any repairs you approve while the technician is there."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "heat pump shuts off intermittently",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "heat pump shuts off intermittently",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 0
+ }
+}

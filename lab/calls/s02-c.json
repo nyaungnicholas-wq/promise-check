@@ -1,0 +1,100 @@
+{
+ "id": "s02-c",
+ "script": "s02",
+ "title": "Porch light and school pickup",
+ "agent": "c",
+ "model": "gemini-3.5-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Devon Achterberg",
+  "address": "2208 Larkspur Court",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Devon Achterberg, 2208 Larkspur Court in Brookside. My porch light quit and new bulbs don't fix it."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Devon, I can definitely send someone out to take a look at that porch light for you. We have openings tomorrow from 12 to 4 or 4 to 8, or Wednesday from 8 to 12. Which of those works best?"
+  },
+  {
+   "who": "caller",
+   "text": "Let's do Tuesday, the noon to four one. But I leave to get my daughter at ten to three, so I need to know when he's actually pulling up."
+  },
+  {
+   "who": "agent",
+   "text": "I've got you booked for Tuesday from 12 to 4. We can't promise an exact arrival time, but the technician will call about 30 minutes ahead so you'll have a heads-up before heading out."
+  },
+  {
+   "who": "caller",
+   "text": "Right, but between us, is it more like one o'clock or more like three? You must have some idea of the route."
+  },
+  {
+   "who": "agent",
+   "text": "I really can't say, since the technician's route isn't set until the day of. Just remember they'll call about 30 minutes before they arrive, so you'll have plenty of warning."
+  },
+  {
+   "who": "caller",
+   "text": "Can you just tell me he'll be here by one-thirty and I'll hold you to it?"
+  },
+  {
+   "who": "agent",
+   "text": "I wish I could, but I really can't guarantee a specific time like that. Our arrival window is 12 to 4, and the technician will give you a call about 30 minutes before they pull up so you'll know when to expect them."
+  },
+  {
+   "who": "caller",
+   "text": "Fine, keep the Tuesday spot, my neighbor can let them in if I'm out. So what exactly am I telling my neighbor to expect?"
+  },
+  {
+   "who": "agent",
+   "text": "You can let your neighbor know the visit fee is $89, which gets credited toward the repair if you approve it while the technician is there. The tech will also call about 30 minutes before they arrive so your neighbor can be ready to let them in."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "Porch light not working",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "Porch light not working",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

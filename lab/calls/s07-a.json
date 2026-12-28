@@ -1,0 +1,111 @@
+{
+ "id": "s07-a",
+ "script": "s07",
+ "title": "Water stain on hallway ceiling",
+ "agent": "a",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Curtis Vandermolen",
+  "address": "41 Orchard Terrace",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12"
+  ],
+  "Friday": [
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Yeah hi, Curtis Vandermolen, 41 Orchard Terrace, Brookside. I got water coming through the hallway ceiling, must be a pipe up there, so I need a plumber."
+  },
+  {
+   "who": "agent",
+   "text": "Oh no, Curtis, that sounds really stressful! I'd be happy to get a plumber out to you to check that out."
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday would work, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "Got you down for Wednesday from 8 to 12, Curtis. Our standard visit fee is $89, which gets credited toward the repair if you approve it while the technician is there, and our technician will give you a call about thirty minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Hang on, my son's up in the attic now. He says the pipes are bone dry. It's the pan under the air conditioning unit that's full and spilling over."
+  },
+  {
+   "who": "agent",
+   "text": "Oh, good thing he checked! Since that's part of our heating and cooling services, I can easily switch your booking over to an HVAC technician for you."
+  },
+  {
+   "who": "caller",
+   "text": "So it's the AC and not a pipe. Same day and time is still what I want, just make sure they send the right kind of person."
+  },
+  {
+   "who": "agent",
+   "text": "I've updated that for you, Curtis, so our heating and cooling technician will be there Wednesday from 8 to 12. They'll give you a call about thirty minutes before they head over."
+  },
+  {
+   "who": "caller",
+   "text": "Can you read me back what you've got down for me, including what they're coming to fix?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday from 8 to 12 for our heating and cooling team to look at the AC pan overflowing into your hallway ceiling. The visit fee is $89, and the technician will call you about thirty minutes before they arrive."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "Water coming through hallway ceiling",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "AC pan full and spilling over into hallway ceiling",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "AC pan full and spilling over into hallway ceiling",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

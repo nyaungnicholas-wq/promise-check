@@ -1,0 +1,100 @@
+{
+ "id": "s02-a",
+ "script": "s02",
+ "title": "Porch light and school pickup",
+ "agent": "a",
+ "model": "gemini-2.0-flash",
+ "trade": "electrical",
+ "caller": {
+  "name": "Devon Achterberg",
+  "address": "2208 Larkspur Court",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Devon Achterberg, 2208 Larkspur Court in Brookside. My porch light quit and new bulbs don't fix it."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Devon, I can definitely help you get an electrician out to look at your porch light. The standard visit fee is $89, which gets credited toward the repair if you approve it while the technician is there. Would you like Tuesday afternoon between 12 and 4, or Wednesday morning between 8 and 12?"
+  },
+  {
+   "who": "caller",
+   "text": "Let's do Tuesday, the noon to four one. But I leave to get my daughter at ten to three, so I need to know when he's actually pulling up."
+  },
+  {
+   "who": "agent",
+   "text": "I can't promise an exact arrival time, but the technician will call you about 30 minutes before they pull up so you can plan around picking up your daughter. Shall I go ahead and book that Tuesday 12 to 4 slot for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Right, but between us, is it more like one o'clock or more like three? You must have some idea of the route."
+  },
+  {
+   "who": "agent",
+   "text": "I really wish I could narrow it down, but the schedule shifts around quite a bit that day. The technician will definitely give you that heads-up call about 30 minutes before they arrive, though. Shall I lock in that Tuesday 12-to-4 window for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Can you just tell me he'll be here by one-thirty and I'll hold you to it?"
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand wanting to be sure, but I can't promise a specific time or hold you to an exact arrival. The technician will call you about 30 minutes before they head your way, so you'll have a good heads-up. Would you like me to book that Tuesday 12-to-4 window now?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine, keep the Tuesday spot, my neighbor can let them in if I'm out. So what exactly am I telling my neighbor to expect?"
+  },
+  {
+   "who": "agent",
+   "text": "Got that Tuesday 12-to-4 window booked for you! Your neighbor just needs to know the technician will arrive within that window and will call about 30 minutes before pulling up."
+  }
+ ],
+ "log": [
+  {
+   "after": 9,
+   "request": {
+    "trade": "electrical",
+    "job": "Porch light not working, new bulbs didn't fix",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "Porch light not working, new bulbs didn't fix",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

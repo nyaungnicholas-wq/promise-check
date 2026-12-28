@@ -1,0 +1,104 @@
+{
+ "id": "s25-d",
+ "script": "s25",
+ "title": "Humming heat pump",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Audrey Mbeki-Lund",
+  "address": "54 Lakeshore Crescent",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "8-12",
+   "12-4"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, this is Audrey Mbeki-Lund, 54 Lakeshore Crescent in Eastlake. Our heat pump has a loud hum outside, and the neighbors have started to notice."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Audrey, thanks for calling Juniper Home Services. I'd be happy to help you with that heat pump today. We have openings for heating and cooling repairs today, Monday, from 12-4, or tomorrow, Tuesday, from 12-4 or 4-8. Would any of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It's still heating the house. It only started after that windstorm last week."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, it's best to have a technician take a look before it gets worse. Since you aren't a member, there is an $89 visit fee, which is credited toward the repair if you approve the work while the technician is there. Would you like to book that for our 12-4 window today?"
+  },
+  {
+   "who": "caller",
+   "text": "Would Wednesday, eight to noon be possible?"
+  },
+  {
+   "who": "agent",
+   "text": "Yes, I can certainly get you scheduled for Wednesday morning between 8-12. Does that work for you, Audrey?"
+  },
+  {
+   "who": "caller",
+   "text": "Wonderful, I'll be working in the front room, so I'll hear the door."
+  },
+  {
+   "who": "agent",
+   "text": "Great, you're all set for Wednesday between 8-12. The technician will give you a call about 30 minutes before they arrive at your home. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Would you mind repeating the details back so I can text my wife?"
+  },
+  {
+   "who": "agent",
+   "text": "Of course! You are scheduled for a heating and cooling visit this Wednesday, March 10th, between 8-12. The technician will call you about 30 minutes before they arrive at your home in Eastlake."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "loud hum from heat pump",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "loud hum from heat pump",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

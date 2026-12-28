@@ -1,0 +1,100 @@
+{
+ "id": "s20-d",
+ "script": "s20",
+ "title": "Furnace quits before a party",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Desmond Fairweather",
+  "address": "718 Lantern Hill",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Wednesday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Desmond Fairweather, 718 Lantern Hill, Brookside. The furnace blower runs for a minute and then dies. And I've got forty people coming Saturday for my parents' anniversary."
+  },
+  {
+   "who": "agent",
+   "text": "Hello, Mr. Fairweather. I'm sorry to hear your furnace is acting up, especially with a big event coming up this weekend. I can certainly help you get a technician out to look at that for you. We have openings this Tuesday in the 8-12 or 12-4 windows. Would one of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Give me Wednesday, four to eight."
+  },
+  {
+   "who": "agent",
+   "text": "That's all set for Wednesday, March 10th, between 4:00 PM and 8:00 PM. Our technician will give you a call about 30 minutes before they arrive at your home in Brookside. Just so you know, there is an $89 visit fee, which will be credited toward the repair if you approve the work while the technician is there."
+  },
+  {
+   "who": "caller",
+   "text": "A buddy of mine says it's the capacitor. Does the truck carry those? I don't want a guy showing up empty-handed."
+  },
+  {
+   "who": "agent",
+   "text": "Our technicians arrive prepared with a variety of tools and parts, but I can't guarantee exactly what they'll have on the truck for your specific repair. Once they take a look, they'll be able to let you know what's needed to get your furnace back up and running."
+  },
+  {
+   "who": "caller",
+   "text": "But it'll be done that night, right? One trip and finished? I need to be able to tell my wife yes."
+  },
+  {
+   "who": "agent",
+   "text": "I understand you're hoping to have this resolved quickly for your event, but I can't promise that the repair will be finished in a single visit. The technician will assess the situation once they arrive and let you know the next steps."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, so what can I honestly tell her about Wednesday?"
+  },
+  {
+   "who": "agent",
+   "text": "You can tell her that a technician is scheduled to arrive between 4:00 PM and 8:00 PM on Wednesday to diagnose the furnace. They will be able to provide a much clearer picture of the situation and what is needed once they have taken a look at the unit."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "furnace blower runs for a minute then dies",
+    "day": "Wednesday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "furnace blower runs for a minute then dies",
+  "day": "Wednesday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

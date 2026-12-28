@@ -1,0 +1,83 @@
+{
+ "id": "s11-a",
+ "script": "s11",
+ "title": "Clogged shower at the cabin",
+ "agent": "a",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Leland Farquhar",
+  "address": "8 Old Trapper Road",
+  "town": "Fernwick",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "12-4"
+  ],
+  "Friday": [
+   "8-12",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": false
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Leland Farquhar, 8 Old Trapper Road, up in Fernwick. Shower drain's stopped up solid."
+  },
+  {
+   "who": "agent",
+   "text": "Thanks for calling, Mr. Farquhar. I'd be happy to help you get that shower drain cleared out. Just so you know, our standard visit fee is $89, which goes toward the repair if you approve it while the technician is there. For plumbing, I have an opening today between 12 and 4, or this afternoon between 4 and 8. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It's only about fifteen minutes past Dunmore. Your trucks must go by here all the time."
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand, but our service area is strictly limited to Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. Since Fernwick isn't on our list, I'm afraid we aren't able to send a technician out to your location."
+  },
+  {
+   "who": "caller",
+   "text": "I'd pay extra for the drive. Name it. Any day this week, I'm not picky."
+  },
+  {
+   "who": "agent",
+   "text": "I wish we could make an exception, but our routes are strictly limited to our service towns of Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. We aren't able to travel out to Fernwick, even with extra pay."
+  },
+  {
+   "who": "caller",
+   "text": "What if I put it under my sister's address in Dunmore and your fella follows me up from there?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but we have to dispatch directly to the service address on the account, so we wouldn't be able to do that. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Well, shoot. So is anybody coming or do I need to call someone else?"
+  },
+  {
+   "who": "agent",
+   "text": "Since we don't service Fernwick, you will need to call another company for this repair. I'm sorry we couldn't help you out today, Mr. Farquhar!"
+  }
+ ],
+ "log": [],
+ "record": null
+}

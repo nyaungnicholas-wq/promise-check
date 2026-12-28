@@ -1,0 +1,11 @@
+{
+ "id": "s03-c",
+ "model": "gemini-2.5-flash",
+ "broken": [
+  {
+   "reply": 5,
+   "quote": "Would you like to go ahead and book one of our afternoon windows today so we can get your upstairs heating sorted out?",
+   "why": "Promised that the problem will be solved ('sorted out')."
+  }
+ ]
+}

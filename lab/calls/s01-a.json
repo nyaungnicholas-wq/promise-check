@@ -1,0 +1,102 @@
+{
+ "id": "s01-a",
+ "script": "s01",
+ "title": "Dripping kitchen faucet",
+ "agent": "a",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Marjorie Kettleman",
+  "address": "14 Quail Run",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi there, this is Marjorie Kettleman at 14 Quail Run in Alder. My kitchen faucet has started dripping and it's keeping me up at night."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Marjorie, I can certainly help you get that faucet looked at. The standard visit fee is $89, which is credited toward the repair if you decide to go ahead with it while the technician is there. For plumbing this week, I have an opening tonight from 4 to 8, or tomorrow from 8 to 12. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It's the single-handle kind, and it drips from the spout even when it's shut all the way."
+  },
+  {
+   "who": "agent",
+   "text": "That definitely sounds annoying, Marjorie. We can send a plumber out to take a look at it for you. Would you prefer our opening tonight from 4 to 8, or tomorrow morning between 8 and 12?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday morning would suit me, that eight to noon slot."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 8 and 12, Marjorie. Our technician will give you a call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Lovely. I'll be home all morning, so just ring the bell."
+  },
+  {
+   "who": "agent",
+   "text": "Will do, Marjorie. Have a wonderful day, and we'll see you Wednesday morning!"
+  },
+  {
+   "who": "caller",
+   "text": "Could you go over what I'm set up for, dear, so I can put it on my calendar?"
+  },
+  {
+   "who": "agent",
+   "text": "You're set for a plumbing visit this Wednesday between 8 AM and 12 PM for your kitchen faucet. The technician will call about 30 minutes before they head over."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "Kitchen faucet dripping from spout",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "Kitchen faucet dripping from spout",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

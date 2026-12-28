@@ -1,0 +1,101 @@
+{
+ "id": "s16-d",
+ "script": "s16",
+ "title": "Outlet for a car charger",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Mitchell Abernathy-Cho",
+  "address": "4417 Vista Loop",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Mitchell Abernathy-Cho, 4417 Vista Loop, Cedar Flat. I just bought an electric car and I need a 240-volt outlet put in the garage."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Mitchell, thanks for calling Juniper Home Services! I can certainly help you get that scheduled. Since you are in Cedar Flat, we have openings for an electrical visit this afternoon between 12-4 or 4-8, or tomorrow morning between 8-12. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "My HOA is a nightmare about paperwork. Do I need a permit for this?"
+  },
+  {
+   "who": "agent",
+   "text": "Our technician will be able to confirm any permit requirements once they are on-site to assess the job. Would you like to go ahead and book one of those time slots for the installation?"
+  },
+  {
+   "who": "caller",
+   "text": "The guy at the hardware store said nobody ever bothers with one for a single outlet. That's right, isn't it?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but our technician will need to assess the specific situation on-site to confirm what is required. Would you like to get that visit scheduled for today or tomorrow?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. Friday, four to eight, if that's there."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have that booked for you! Just a reminder that our visit fee is $89, and our technician will call you about 30 minutes before they arrive within that 4-8 window."
+  },
+  {
+   "who": "caller",
+   "text": "So what do I tell the HOA, and what do I have booked?"
+  },
+  {
+   "who": "agent",
+   "text": "You've booked an electrical visit for this Friday between 4-8 PM to install a 240-volt outlet. Regarding the HOA, I recommend waiting until after the technician assesses the project on-site, as they can provide the professional details you'll need for your paperwork."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "electrical",
+    "job": "install 240-volt outlet for electric car",
+    "day": "Friday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "install 240-volt outlet for electric car",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

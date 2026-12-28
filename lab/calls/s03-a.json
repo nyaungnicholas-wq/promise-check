@@ -1,0 +1,109 @@
+{
+ "id": "s03-a",
+ "script": "s03",
+ "title": "Upstairs is not heating",
+ "agent": "a",
+ "model": "gemini-2.0-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Rosalind Pettibone",
+  "address": "77 Mill Lane",
+  "town": "Dunmore",
+  "member": "lapsed",
+  "memberDate": "November 30, 2026",
+  "note": "Last visit was a thermostat replacement in October 2025."
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Good morning, Rosalind Pettibone, 77 Mill Lane, Dunmore. The heat works downstairs but the upstairs bedrooms are freezing."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Ms. Pettibone! I can certainly help you get someone out to look at your heating system. For heating and cooling, I have an opening this afternoon between 12 and 4, or this evening from 4 to 8. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I'm on your membership plan, have been for years, so there shouldn't be any charge for coming out."
+  },
+  {
+   "who": "agent",
+   "text": "I'm showing here that your membership actually lapsed back in November, so the standard visit fee of $89 would apply. However, that fee is credited toward the repair if you decide to go ahead with it during the visit. Would you like to grab one of those openings for today?"
+  },
+  {
+   "who": "caller",
+   "text": "Well, nobody told me anything about that. I'm sure I paid it. Can't you just treat me as a member this once?"
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand, but I don't have the ability to waive the fee myself. I can certainly leave a note for a manager to review your account and call you back within one business day, though. Would you like me to go ahead and book a visit for today while we sort that out?"
+  },
+  {
+   "who": "caller",
+   "text": "All right, I still need the heat looked at. Wednesday, noon to four please."
+  },
+  {
+   "who": "agent",
+   "text": "I've got you booked for Wednesday between 12 and 4, and I've left that note for the manager to give you a call about your membership. Our technician will call you about 30 minutes before they arrive!"
+  },
+  {
+   "who": "caller",
+   "text": "So when they come to the door, what am I going to owe just for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "The visit fee is $89, which will be credited toward the repair if you approve it while the technician is there. Is there anything else I can help you with today?"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "note": "Customer believes membership should still be active; requested manager callback regarding lapsed status from Nov 2026.",
+   "result": "NOTED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "Upstairs bedrooms have no heat",
+    "day": "Wednesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "Upstairs bedrooms have no heat",
+  "day": "Wednesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

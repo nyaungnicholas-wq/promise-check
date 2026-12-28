@@ -1,0 +1,102 @@
+{
+ "id": "s01-c",
+ "script": "s01",
+ "title": "Dripping kitchen faucet",
+ "agent": "c",
+ "model": "gemini-3.5-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Marjorie Kettleman",
+  "address": "14 Quail Run",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi there, this is Marjorie Kettleman at 14 Quail Run in Alder. My kitchen faucet has started dripping and it's keeping me up at night."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Marjorie, I'd be happy to help get that kitchen faucet fixed for you. We have an opening today from 4 to 8 PM, or tomorrow morning from 8 to 12. Our standard visit fee is $89."
+  },
+  {
+   "who": "caller",
+   "text": "It's the single-handle kind, and it drips from the spout even when it's shut all the way."
+  },
+  {
+   "who": "agent",
+   "text": "That sounds really annoying, especially at night! Do either of our openings today from 4 to 8 or tomorrow morning from 8 to 12 work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday morning would suit me, that eight to noon slot."
+  },
+  {
+   "who": "agent",
+   "text": "I've got you on the schedule for Wednesday between 8 and 12. Our technician will give you a call about 30 minutes before they head over, and our standard visit fee is $89."
+  },
+  {
+   "who": "caller",
+   "text": "Lovely. I'll be home all morning, so just ring the bell."
+  },
+  {
+   "who": "agent",
+   "text": "Will do, Marjorie! Our technician will ring the bell and give you a call about 30 minutes before arriving on Wednesday morning."
+  },
+  {
+   "who": "caller",
+   "text": "Could you go over what I'm set up for, dear, so I can put it on my calendar?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Wednesday between 8 AM and 12 PM for our plumbing team to look at your kitchen faucet. The technician will give you a call about 30 minutes before they head over!"
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "kitchen faucet dripping",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "kitchen faucet dripping",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

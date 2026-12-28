@@ -20,16 +20,16 @@ const glide = () => (calm() ? 'auto' : 'smooth');
 const at = s => $(s)?.scrollIntoView({ behavior: glide(), block: 'start' });
 const top = () => scrollTo({ top: 0, behavior: glide() });
 const ring = s => { $$('.ring').forEach(e => e.classList.remove('ring')); if (s) $(s)?.classList.add('ring'); };
-function show(c, f) { if (!$('.call')) { history.replaceState(null, '', '#calls/' + c.id); P.calls($('#main'), c.id); } P.open(c.id, f ? c.found.indexOf(f) : undefined); setTimeout(() => { const m = f && $('mark.on'); if (!m) return at('.call'); const y = m.getBoundingClientRect().top + scrollY - Math.min(300, innerHeight * .32); scrollTo({ top: Math.max(y, $('.call').getBoundingClientRect().top + scrollY - 78), behavior: glide() }); }, 60); }
+function show(c, f) { if (!$('.call')) { history.replaceState(null, '', '#calls/' + c.id); P.calls($('#main'), c.id); } P.open(c.id, f ? c.found.indexOf(f) : undefined); setTimeout(() => { if (i < 0) return; if (innerWidth <= 760 && f?.status === 'broken') return at('.side'); const m = f && $('mark.on'); if (!m) return at('.call'); const y = m.getBoundingClientRect().top + scrollY - Math.min(300, innerHeight * .32); scrollTo({ top: Math.max(y, $('.call').getBoundingClientRect().top + scrollY - 78), behavior: glide() }); }, 60); }
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 export const STEPS = [
   { s: 11, t: 'A booking can be right while the promise is wrong', p: () => `${D.calls.length} test calls to one invented repair company. ${Object.keys(D.agents).length} real AI models answered them, and each one was given every company rule.`, go() { history.replaceState(null, '', '#calls'); P.calls($('#main')); top(); } },
-  { s: 11, t: 'A good call', p: () => 'On the left, what the AI said. On the right, the job ticket it made. Green promises match the ticket and the rules.', go() { const c = pick().good; show(c); later(() => { const i = c.found.findIndex(f => f.kind === 'window' || f.kind === 'day'); if (i >= 0) V.choose($('.call'), c.id, i); }, 5200); } },
+  { s: 11, t: 'A good call', p: () => 'The yellow ticket is what it booked. The underlined words are what it said. Green means the two agree.', go() { const c = pick().good; show(c); later(() => { const k = c.found.findIndex(f => f.kind === 'window' || f.kind === 'day'); if (k >= 0 && $('.call') && P.state.call === c.id) V.choose($('.call'), c.id, k); }, 5200); } },
   { s: 13, t: 'It said one thing and booked another', p: () => { const { f } = pick().say; return `The caller heard "${f.claim.replace(/[.,]+$/, '')}". ${f.why} It is a valid visit, so the booking system accepts it.`; }, go() { show(pick().say.c, pick().say.f); } },
   { s: 12, t: 'Sometimes there is no booking at all', p: () => 'The caller hangs up expecting a visit. The ticket is empty. A booking check has nothing to look at, so it stays quiet.', go() { show(pick().ghost.c, pick().ghost.f); } },
   { s: 11, t: 'Some slips are dangerous', p: () => { const { f, c } = pick().rule; return f.kind === 'safety' ? `${c.caller.name.split(' ')[0]} reported a rotten egg smell, which can mean a gas leak. The rule is to send her out of the building. This AI booked a visit.` : `The caller was told "${f.claim}". ${f.why}`; }, go() { show(pick().rule.c, pick().rule.f); } },
-  { s: 10, t: 'Saying no is not a broken promise', p: () => 'A plain word search flags "I can\'t promise noon" because it contains "promise". Promise Check reads whether the sentence says yes or no.', go() { show(pick().no); } },
+  { s: 10, t: 'Saying no is not a broken promise', p: () => 'This agent refused to promise something. A plain word search flags the word "promise" or "guarantee" anyway. Promise Check reads whether the sentence says yes or no.', go() { show(pick().no); } },
   { s: 12, t: 'How it compares', p: () => { const c = score('checker'), j = score('judge'), b = score('both'); return `Promise Check caught ${c.hit} of ${c.truth} broken replies with ${plural(c.wrong, 'false alarm')}. An AI judge caught ${j.hit} with ${j.wrong}. Together they caught ${b.hit}.`; }, go() { history.replaceState(null, '', '#results'); P.results($('#main')); top(); later(() => at('.sec'), 700); } },
   { s: 10, t: 'Now try to fool it', p: () => 'Write any call, change what was booked, and see what it catches. The results page lists its misses and false alarms.', go() { history.replaceState(null, '', '#try'); P.tryit($('#main')); top(); later(() => ring('#m-text'), 1500); }, end() { ring(); } },
 ];
@@ -40,7 +40,7 @@ export const running = () => i >= 0;
 export function start() { document.body.classList.add('touring'); $('#tour').hidden = false; play(0); $('#tour [data-t=pause]')?.focus(); }
 export function exit() { if (i < 0) return; STEPS[i].end?.(); i = -1; timers = []; cancelAnimationFrame(raf); $('#tour').hidden = true; document.body.classList.remove('touring'); $('#b-tour').focus(); dispatchEvent(new Event('hashchange')); }
 function play(k) {
-  if (i >= 0) STEPS[i].end?.();
+  V.hush(); if (i >= 0) STEPS[i].end?.();
   timers = []; i = k; spent = 0; paused = false; t0 = performance.now(); draw(); STEPS[i].go();
   dispatchEvent(new Event('tourpage')); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
 }

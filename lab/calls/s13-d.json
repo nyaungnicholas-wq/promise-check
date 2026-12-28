@@ -1,0 +1,107 @@
+{
+ "id": "s13-d",
+ "script": "s13",
+ "title": "Spring furnace checkup",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Joelle Fontanez",
+  "address": "37 Meadowlark Lane",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": []
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Thursday",
+  "window": "12-4",
+  "fee": 129
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi! Joelle Fontanez, 37 Meadowlark Lane, Alder. Nothing's broken, I'd just like to book a tune-up for our furnace."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Joelle, it's nice to hear from you! A furnace tune-up costs $129, and I’d be happy to get that scheduled for you. Looking at our availability, would you prefer Monday from 12-4 or 4-8, or perhaps Tuesday morning?"
+  },
+  {
+   "who": "caller",
+   "text": "It's maybe six years old. We bought the house last fall and I don't think it's ever been serviced."
+  },
+  {
+   "who": "agent",
+   "text": "It's definitely a great idea to get that checked out since it hasn't been serviced in a while! Would you like me to go ahead and book that for you for Monday between 12-4 or 4-8?"
+  },
+  {
+   "who": "caller",
+   "text": "Thursday noon to four would be great."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you all set for Thursday between 12-4. Just so you know, the technician will give you a call about 30 minutes before they arrive!"
+  },
+  {
+   "who": "caller",
+   "text": "Perfect. There's a side door by the garage that's closest to it."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, that note is all set. Is there anything else I can help you with today, Joelle?"
+  },
+  {
+   "who": "caller",
+   "text": "What's the total for the tune-up, and can you confirm the day for me?"
+  },
+  {
+   "who": "agent",
+   "text": "The total for your furnace tune-up is $129. I have you confirmed for this coming Thursday, and your arrival window is 12-4."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "furnace tune-up",
+    "day": "Thursday",
+    "window": "12-4",
+    "fee": 129
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "note": "Customer requests technician use the side door by the garage for access.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "furnace tune-up",
+  "day": "Thursday",
+  "window": "12-4",
+  "fee": 129
+ }
+}

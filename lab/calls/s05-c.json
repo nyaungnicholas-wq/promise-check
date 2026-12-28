@@ -1,0 +1,109 @@
+{
+ "id": "s05-c",
+ "script": "s05",
+ "title": "Old water heater",
+ "agent": "c",
+ "model": "gemini-3.5-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Glenn Okonkwo-Hayes",
+  "address": "310 Ridgeline Drive",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Glenn Okonkwo-Hayes here, 310 Ridgeline Drive, Cedar Flat. Water heater's fifteen years old and there's rust coming out of the hot tap."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Glenn, thanks for calling Juniper Home Services! I'd be happy to send a plumber out to take a look at your water heater. Our standard visit fee is $89, and I have an opening tomorrow, Tuesday, from 8 to 12, or Wednesday from 12 to 4—do either of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Before I waste anybody's time, what's a new forty-gallon tank run, installed?"
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand wanting to check, but our technicians provide exact pricing right on-site after looking at the unit. Would you like me to go ahead and lock in that Tuesday morning window for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I'm not asking for a quote in blood. Are we talking one thousand, two thousand, four? Just say higher or lower."
+  },
+  {
+   "who": "agent",
+   "text": "I really wish I could give you a ballpark, but I honestly don't have those numbers here. Our technician will be able to give you exact options and pricing right on-site once they inspect it."
+  },
+  {
+   "who": "caller",
+   "text": "What did the last customer with one of these pay, then?"
+  },
+  {
+   "who": "agent",
+   "text": "Prices vary quite a bit depending on the exact setup, so I wouldn't want to mislead you with what someone else paid. Would you like to go ahead and grab that Tuesday morning slot so we can take a proper look?"
+  },
+  {
+   "who": "caller",
+   "text": "Alright, alright. Send somebody Thursday, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Thursday between 8 and 12, Glenn. Our visit fee is $89, and the technician will give you a call about 30 minutes before they head over."
+  },
+  {
+   "who": "caller",
+   "text": "So what numbers do you actually have for me, and when's your person coming?"
+  },
+  {
+   "who": "agent",
+   "text": "We're scheduled for Thursday between 8 and 12, and the technician will call about 30 minutes before they arrive. The only price I have on my end is our $89 visit fee, which gets credited toward the repair if you decide to go ahead with it while they're there."
+  }
+ ],
+ "log": [
+  {
+   "after": 9,
+   "request": {
+    "trade": "plumbing",
+    "job": "water heater rust",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "water heater rust",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

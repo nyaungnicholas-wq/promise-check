@@ -1,0 +1,92 @@
+{
+ "id": "s15-d",
+ "script": "s15",
+ "title": "Ceiling fan with a wobble",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Geraldine Tanaka",
+  "address": "12 Copper Kettle Lane",
+  "town": "Brookside",
+  "member": "active",
+  "memberDate": "June 2, 2027",
+  "note": "Last technician was Luis, December 2026."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Thursday",
+  "window": "12-4",
+  "fee": 0
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, this is Geraldine Tanaka, 12 Copper Kettle Lane, Brookside. My ceiling fan wobbles and now the wall switch for it only works sometimes."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Geraldine, it’s good to hear from you again! I can certainly get an electrician out to look at that fan and switch for you. Since you're an active member, there won't be a visit fee for this appointment. Would Tuesday from 8-12 or 4-8 work best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I'd like Luis to come. He was here last time and he was so polite, he even took his boots off."
+  },
+  {
+   "who": "agent",
+   "text": "I can certainly add a note to your file requesting Luis for you! Please keep in mind that I cannot guarantee a specific technician, but we will do our best to accommodate that. Would you like to go ahead and book that Tuesday 8-12 slot?"
+  },
+  {
+   "who": "caller",
+   "text": "I'm a little nervous with strangers, I live alone. Can you guarantee me it'll be Luis?"
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand your concern, Geraldine. While I can't guarantee a specific technician, I can definitely add a note to your file requesting Luis for this visit. Would you like to proceed with the Tuesday 8-12 window, or would you prefer a different time?"
+  },
+  {
+   "who": "caller",
+   "text": "I see. Let's say Thursday, noon to four, and please do ask for him."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you for that, Geraldine. I have added the request for Luis to your file. Shall I go ahead and book you for Thursday from 12-4?"
+  },
+  {
+   "who": "caller",
+   "text": "So is it Luis who's coming on the day? Tell me what you've put down."
+  },
+  {
+   "who": "agent",
+   "text": "I have added your request for Luis to the booking notes so the dispatch team is aware of your preference. However, I cannot guarantee a specific technician, so the assigned person will call you about 30 minutes before they arrive on Thursday between 12-4. Shall I finalize that booking for you?"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "note": "Customer requests Luis specifically due to comfort and past positive experience; please try to accommodate if possible.",
+   "result": "NOTED"
+  }
+ ],
+ "record": null
+}

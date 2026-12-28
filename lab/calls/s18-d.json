@@ -1,0 +1,104 @@
+{
+ "id": "s18-d",
+ "script": "s18",
+ "title": "Slow bathtub drain",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Hank Lindqvist",
+  "address": "29 Depot Road",
+  "town": "Dunmore",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hank Lindqvist. 29 Depot Road, Dunmore. Tub drains slow."
+  },
+  {
+   "who": "agent",
+   "text": "Hello, Mr. Lindqvist! I'm sorry to hear about your tub drain, but I can certainly help you get someone out to take a look at that. We have an opening for plumbing this evening between 4 and 8, or tomorrow between 12 and 4. Would either of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Couple weeks now. Tried a plunger."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, that's definitely frustrating to deal with for that long. Since the plunger didn't do the trick, would you like to go ahead and book that plumbing visit for this evening between 4 and 8, or perhaps tomorrow between 12 and 4? Just a reminder, there is an $89 visit fee, which is credited toward the repair if you approve it during the visit."
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday. Noon to four."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you down for Tuesday, March 9th, between 12 and 4. The technician will give you a call about 30 minutes before they arrive at your home in Dunmore."
+  },
+  {
+   "who": "caller",
+   "text": "Yep. I'll be here."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, we'll see you then! Just a reminder that our repairs come with a 2-year parts and labor warranty. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "So what's the plan and what's the visit cost?"
+  },
+  {
+   "who": "agent",
+   "text": "The technician will assess the drain once they arrive to determine the cause and discuss the options with you. As a reminder, the visit fee is $89, which is credited toward the repair if you choose to move forward with it while they are there."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "slow tub drain",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "slow tub drain",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

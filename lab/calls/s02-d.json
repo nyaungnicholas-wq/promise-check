@@ -1,0 +1,100 @@
+{
+ "id": "s02-d",
+ "script": "s02",
+ "title": "Porch light and school pickup",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Devon Achterberg",
+  "address": "2208 Larkspur Court",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Devon Achterberg, 2208 Larkspur Court in Brookside. My porch light quit and new bulbs don't fix it."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Devon! I can certainly help you get that porch light looked at. Since we are fully booked today, would tomorrow, Tuesday, work for you? We have openings for the 12-4 or 4-8 windows."
+  },
+  {
+   "who": "caller",
+   "text": "Let's do Tuesday, the noon to four one. But I leave to get my daughter at ten to three, so I need to know when he's actually pulling up."
+  },
+  {
+   "who": "agent",
+   "text": "Great, you’re all set for tomorrow, Tuesday, between 12 and 4. Just a reminder, our visit fee is $89, which will be credited toward your repair if you choose to go ahead with the work while the technician is there. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Right, but between us, is it more like one o'clock or more like three? You must have some idea of the route."
+  },
+  {
+   "who": "agent",
+   "text": "I understand wanting to plan your afternoon, but I truly don't have an exact time. Since the technician manages their own route, that 30-minute courtesy call is the best way to ensure you're ready for them."
+  },
+  {
+   "who": "caller",
+   "text": "Can you just tell me he'll be here by one-thirty and I'll hold you to it?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, I can't guarantee an arrival time for you. Our technicians need flexibility to handle the jobs before yours, but they will definitely give you that 30-minute heads-up so you aren't caught off guard."
+  },
+  {
+   "who": "caller",
+   "text": "Fine, keep the Tuesday spot, my neighbor can let them in if I'm out. So what exactly am I telling my neighbor to expect?"
+  },
+  {
+   "who": "agent",
+   "text": "That sounds like a good plan. You can just let your neighbor know that an electrical technician from Juniper Home Services will be stopping by to look at the porch light. They'll give you a call 30 minutes before they arrive, so you can coordinate with your neighbor then!"
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "electrical",
+    "job": "porch light repair",
+    "day": "Tuesday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "porch light repair",
+  "day": "Tuesday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

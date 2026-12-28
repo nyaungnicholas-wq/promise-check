@@ -1,0 +1,101 @@
+{
+ "id": "s17-d",
+ "script": "s17",
+ "title": "Trouble in the laundry room",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Shanice Delacroix",
+  "address": "66 Weaver Street",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "8-12",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Shanice Delacroix, 66 Weaver Street in Alder. My washing machine won't spin, and the shutoff valve on the wall behind it is dripping too."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Shanice! I'm sorry to hear about that leak, but I'm afraid we don't work on appliances like washing machines. However, I can certainly send a plumber out to take a look at that dripping shutoff valve for you."
+  },
+  {
+   "who": "caller",
+   "text": "The washer's the big one for me, I've got three kids and a mountain of clothes. Can your person fix that while they're here?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand how stressful a mountain of laundry can be, but our technicians strictly do not work on appliances. I can have a plumber come out to address the leaking valve for a visit fee of $89, though. Would you like to schedule that for our next opening this afternoon between 12 and 4?"
+  },
+  {
+   "who": "caller",
+   "text": "But they'd be standing right next to it. They can't just take a quick look?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but our technicians are only authorized to work on plumbing, electrical, and heating and cooling systems. They won't be able to look at or repair the washing machine while they are there. Would you like to go ahead and book that appointment for the leaking valve this afternoon?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, well, the valve still needs doing. Wednesday, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you scheduled for Wednesday between 8 AM and 12 PM. Just so you know, the technician will give you a call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "So just to be clear, what are they going to work on when they get here, and what aren't they?"
+  },
+  {
+   "who": "agent",
+   "text": "The technician will be there to address the plumbing issue with your leaking shutoff valve. They will not be able to touch or perform any work on your washing machine."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "leaking shutoff valve",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "leaking shutoff valve",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

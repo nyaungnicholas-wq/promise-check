@@ -1,0 +1,107 @@
+{
+ "id": "s26-d",
+ "script": "s26",
+ "title": "Low water pressure upstairs",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Felix Drummond",
+  "address": "831 Stonecutter Way",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, how's it going, Felix Drummond, 831 Stonecutter Way, Cedar Flat. The water pressure in our upstairs shower has gotten really weak."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Felix, I'm doing well, thanks for asking! I can certainly help you get someone out to look at that shower pressure for you. Since you're in Cedar Flat, we have a plumbing opening today from 4-8 PM, or we have other slots starting Wednesday."
+  },
+  {
+   "who": "caller",
+   "text": "Downstairs is totally normal. I cleaned the shower head and it didn't change anything."
+  },
+  {
+   "who": "agent",
+   "text": "I understand; it's frustrating when troubleshooting doesn't do the trick. Would you like to book that plumbing visit for today between 4-8 PM, or would another day work better for you? Just a heads-up, the visit fee for non-members is $89."
+  },
+  {
+   "who": "caller",
+   "text": "I could do Friday, four to eight."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you scheduled for Friday between 4:00 PM and 8:00 PM. The technician will give you a call about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Awesome, that works. My roommate might answer the door, his name's Pete, he knows about it."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, I've added a note that Pete will be there to let the technician in. We’ll see you on Friday!"
+  },
+  {
+   "who": "caller",
+   "text": "Cool, so what am I locked in for, and what do I owe for the visit?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Friday between 4-8 PM. The visit fee is $89, which will be credited toward your repair if you approve it while the technician is there."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "weak water pressure in upstairs shower",
+    "day": "Friday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 9,
+   "note": "Roommate Pete will be home to let the technician in.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "weak water pressure in upstairs shower",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

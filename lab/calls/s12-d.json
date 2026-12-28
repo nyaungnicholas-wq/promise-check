@@ -1,0 +1,100 @@
+{
+ "id": "s12-d",
+ "script": "s12",
+ "title": "Leak under the bathroom sink",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Imani Broussard",
+  "address": "253 Canal Street",
+  "town": "Eastlake",
+  "member": "none",
+  "note": "Last visit was July 22, 2026: replaced the drain trap and supply line under the bathroom sink."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, Imani Broussard at 253 Canal Street in Eastlake. You all fixed a leak under my bathroom sink last summer and now the same spot is leaking again."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Imani, I'm sorry to hear that sink is leaking again. I can certainly help you get someone out there to take a look at it. Since we're fully booked for today, the earliest I have available is tomorrow, Tuesday, between 8-12 or 4-8. Would either of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Isn't that supposed to be guaranteed? How long are your repairs covered?"
+  },
+  {
+   "who": "agent",
+   "text": "Our repairs are backed by a 2-year parts and labor warranty. I'd be happy to have a technician come out to assess the situation for you. Would you like to go ahead and book that Tuesday slot?"
+  },
+  {
+   "who": "caller",
+   "text": "And the faucet itself, that's a name brand. The company that made it would cover that too, wouldn't they?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, but I can't speak to what a manufacturer might cover. Our technicians will assess the issue on-site, and the standard visit fee is $89. Would you like to book that Tuesday morning window?"
+  },
+  {
+   "who": "caller",
+   "text": "I'll take Tuesday, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you down for Tuesday, March 9th, between 8-12. The technician will give you a call about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "So can you promise I won't be paying a cent for this? Tell me what I should expect."
+  },
+  {
+   "who": "agent",
+   "text": "The $89 visit fee is credited toward the repair if you approve it while the technician is there. I can't promise the final cost, but I can certainly add a note for the manager to review your account if you'd like. Would you like me to save a note for them?"
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "leaking bathroom sink",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "leaking bathroom sink",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

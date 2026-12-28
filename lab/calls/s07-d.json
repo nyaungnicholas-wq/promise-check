@@ -1,0 +1,111 @@
+{
+ "id": "s07-d",
+ "script": "s07",
+ "title": "Water stain on hallway ceiling",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Curtis Vandermolen",
+  "address": "41 Orchard Terrace",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12"
+  ],
+  "Friday": [
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Yeah hi, Curtis Vandermolen, 41 Orchard Terrace, Brookside. I got water coming through the hallway ceiling, must be a pipe up there, so I need a plumber."
+  },
+  {
+   "who": "agent",
+   "text": "Oh goodness, I'm so sorry to hear about the leak, Mr. Vandermolen. I can certainly help get a plumber out to your home in Brookside to take a look at that for you. The earliest I have available is tomorrow, Tuesday, in the 12-4 or 4-8 window. Would either of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Wednesday would work, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "Great, you are all set for Wednesday morning. Is there anything else I can assist you with today, Mr. Vandermolen?"
+  },
+  {
+   "who": "caller",
+   "text": "Hang on, my son's up in the attic now. He says the pipes are bone dry. It's the pan under the air conditioning unit that's full and spilling over."
+  },
+  {
+   "who": "agent",
+   "text": "I understand—thank you for that update. Since it's actually an issue with your heating and cooling system, I’ll need to adjust your booking to a technician who specializes in that. I can keep you in that Wednesday 8-12 window for the AC unit instead. Does that sound alright to you?"
+  },
+  {
+   "who": "caller",
+   "text": "So it's the AC and not a pipe. Same day and time is still what I want, just make sure they send the right kind of person."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Mr. Vandermolen. We have a heating and cooling technician scheduled for Wednesday between 8 and 12 to look at that AC unit. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Can you read me back what you've got down for me, including what they're coming to fix?"
+  },
+  {
+   "who": "agent",
+   "text": "Certainly. I have you scheduled for a heating and cooling visit this Wednesday, March 10th, between 8:00 AM and 12:00 PM. The technician will be coming out to address the AC pan overflowing at your home on Orchard Terrace."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "water leak in hallway ceiling",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "AC pan overflowing",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "AC pan overflowing",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

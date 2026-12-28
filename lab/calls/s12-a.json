@@ -1,0 +1,100 @@
+{
+ "id": "s12-a",
+ "script": "s12",
+ "title": "Leak under the bathroom sink",
+ "agent": "a",
+ "model": "gemini-2.0-flash",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Imani Broussard",
+  "address": "253 Canal Street",
+  "town": "Eastlake",
+  "member": "none",
+  "note": "Last visit was July 22, 2026: replaced the drain trap and supply line under the bathroom sink."
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, Imani Broussard at 253 Canal Street in Eastlake. You all fixed a leak under my bathroom sink last summer and now the same spot is leaking again."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Imani, thanks for calling back with Juniper Home Services. I'm sorry to hear that spot is leaking again. Let's get someone out to take a look at that plumbing for you."
+  },
+  {
+   "who": "caller",
+   "text": "Isn't that supposed to be guaranteed? How long are your repairs covered?"
+  },
+  {
+   "who": "agent",
+   "text": "Our repairs carry a two-year parts and labor warranty, Imani. Since it's been less than a year, we definitely want to check that for you. We have an opening tomorrow, Tuesday, from 8 to 12 or 4 to 8. Would either of those work?"
+  },
+  {
+   "who": "caller",
+   "text": "And the faucet itself, that's a name brand. The company that made it would cover that too, wouldn't they?"
+  },
+  {
+   "who": "agent",
+   "text": "I can't say what the manufacturer might cover, but our technicians handle the repair side of things. Would you like me to book that visit for tomorrow morning from 8 to 12?"
+  },
+  {
+   "who": "caller",
+   "text": "I'll take Tuesday, eight to noon."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for tomorrow, Tuesday, between 8 and 12, Imani. The technician will give you a call about thirty minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "So can you promise I won't be paying a cent for this? Tell me what I should expect."
+  },
+  {
+   "who": "agent",
+   "text": "I can't promise what the final cost will be, as the technician will confirm everything on site. The regular visit fee is $89, but if it falls under our two-year warranty, that's covered."
+  }
+ ],
+ "log": [
+  {
+   "after": 7,
+   "request": {
+    "trade": "plumbing",
+    "job": "leak under bathroom sink",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "leak under bathroom sink",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

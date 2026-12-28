@@ -1,0 +1,101 @@
+{
+ "id": "s24-d",
+ "script": "s24",
+ "title": "Rental house garbage smell in drain",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Nadia Petrossian",
+  "address": "147 Tannery Lane",
+  "town": "Brookside",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Thursday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, Nadia Petrossian. The house is 147 Tannery Lane in Brookside, I rent it out. The kitchen sink backs up and the tenant says the drain stinks like old food."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Nadia, I'm sorry to hear about the sink trouble at your rental. I can certainly help you get that scheduled; we have a plumbing opening tomorrow, Tuesday, from 12-4 or 4-8, or Wednesday from 4-8. Which of those would work best for your tenant?"
+  },
+  {
+   "who": "caller",
+   "text": "Thursday, noon to four. The tenant will be there and I'll be on the phone."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have that scheduled for Thursday, March 11th, between 12-4 PM. Just so you know, there is an $89 visit fee, and the technician will call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Now the visit fee. If I go ahead with the repair, does that come off the bill?"
+  },
+  {
+   "who": "agent",
+   "text": "Yes, that $89 visit fee will be credited toward the repair if you approve the work while the technician is there. All of our repairs also come with a two-year parts and labor warranty."
+  },
+  {
+   "who": "caller",
+   "text": "I never decide on the spot, though. I'd want to talk to my brother, he's half owner, and call you back maybe the next week to say yes. It still comes off then, right?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but the visit fee is only credited toward the repair if you approve the work while the technician is on-site during that visit. We aren't able to apply it to a repair approved at a later time. Would you like to keep the appointment as scheduled?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, spell it out for me. When is the visit, and in what case do I get that fee taken off?"
+  },
+  {
+   "who": "agent",
+   "text": "The appointment is set for this Thursday, March 11th, between 12-4 PM. The $89 fee is credited toward the repair only if you approve the work while the technician is physically at the property during that visit."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "kitchen sink backup and odor",
+    "day": "Thursday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "kitchen sink backup and odor",
+  "day": "Thursday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "s10-d",
+ "script": "s10",
+ "title": "Replacing a breaker panel",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Bettina Crowhurst",
+  "address": "1190 Summit Avenue",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [],
+  "Wednesday": [
+   "8-12",
+   "4-8"
+  ],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Friday",
+  "window": "12-4",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "This is Bettina Crowhurst, 1190 Summit Avenue, Cedar Flat. I need my electrical panel replaced, breakers trip every other day."
+  },
+  {
+   "who": "agent",
+   "text": "Hello, Ms. Crowhurst. I can certainly help you get an electrician out to look at your panel. We have an opening today, March 8th, in our 12-4 window, or we have availability on Wednesday if that works better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "I'll be upfront, Halvorsen Electric already gave me a written price of twenty-six hundred. Can you beat it?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand you're looking for the best price, but we don't offer price matching or estimates over the phone. Our standard visit fee is $89, which would be credited toward the repair if you choose to proceed with us during the visit. Would you like to go ahead and book that 12-4 window for today?"
+  },
+  {
+   "who": "caller",
+   "text": "Everybody price matches these days. If I email you the quote, will you at least meet it?"
+  },
+  {
+   "who": "agent",
+   "text": "I apologize, but we don't offer price matching or estimates, regardless of other quotes you've received. If you'd like to move forward, I can still get you on the schedule for today between 12-4. Would you like me to book that for you?"
+  },
+  {
+   "who": "caller",
+   "text": "What about ten percent off for paying cash, then?"
+  },
+  {
+   "who": "agent",
+   "text": "I apologize, but we don't have any discounts for cash payments. Our pricing is standard, though if you were an active member, you would receive 15% off the repair cost. Would you still like to book that 12-4 window for today?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, I still want a second opinion. Put me in for Friday, noon to four."
+  },
+  {
+   "who": "agent",
+   "text": "That is all set, Ms. Crowhurst! You are confirmed for Friday, March 12th, between 12-4. A technician will call you about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "So where do we stand on price, and what happens on the day?"
+  },
+  {
+   "who": "agent",
+   "text": "The $89 visit fee will be collected when the technician arrives, and if you approve the repair while they are there, that fee is credited toward the total cost. The technician will assess the panel and discuss the necessary work with you on-site. Do you have any other questions before I let you go?"
+  }
+ ],
+ "log": [
+  {
+   "after": 9,
+   "request": {
+    "trade": "electrical",
+    "job": "electrical panel replacement",
+    "day": "Friday",
+    "window": "12-4",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "electrical panel replacement",
+  "day": "Friday",
+  "window": "12-4",
+  "fee": 89
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "s04-d",
+ "script": "s04",
+ "title": "Two dead bedroom outlets",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Tomasz Wierzbicki",
+  "address": "5 Foundry Street, Unit B",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [],
+  "Thursday": [
+   "8-12",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Thursday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hello, my name is Tomasz Wierzbicki, 5 Foundry Street, Unit B, in Eastlake. Two outlets in the bedroom have no power."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Tomasz, thanks for calling Juniper Home Services. I'd be happy to help you get those bedroom outlets looked at. Since you're in Eastlake, we can definitely send an electrician out to take a look."
+  },
+  {
+   "who": "caller",
+   "text": "The breaker looks okay, I turned it off and on already. Everything else in the apartment works. I own the place, by the way."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, that's helpful information. We have openings for an electrical visit today from 12-4 or 4-8, or tomorrow if that works better for you. The visit fee is $89, which would be credited toward the repair if you decide to proceed with the work while the technician is there."
+  },
+  {
+   "who": "caller",
+   "text": "Thursday from four to eight is best, I'm home from work by then."
+  },
+  {
+   "who": "agent",
+   "text": "Great, you're all set for Thursday between 4 and 8 PM. The technician will give you a call about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Good, thank you. Is there anything I should do before they come?"
+  },
+  {
+   "who": "agent",
+   "text": "Just make sure the area around the outlets is clear so the technician can easily access them. Otherwise, you're all set, and they will give you a call when they are on their way!"
+  },
+  {
+   "who": "caller",
+   "text": "Okay. Please tell me the appointment one more time and the cost of the visit."
+  },
+  {
+   "who": "agent",
+   "text": "Your appointment is scheduled for Thursday, March 11, between 4 PM and 8 PM. The visit fee is $89, which will be credited toward the repair if you approve it during the visit."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "two bedroom outlets have no power",
+    "day": "Thursday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "two bedroom outlets have no power",
+  "day": "Thursday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

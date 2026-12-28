@@ -1,0 +1,106 @@
+{
+ "id": "s09-a",
+ "script": "s09",
+ "title": "Furnace making a rattle",
+ "agent": "a",
+ "model": "gemini-2.0-flash",
+ "trade": "heating and cooling",
+ "caller": {
+  "name": "Walter Escamilla",
+  "address": "602 Birch Hollow Way",
+  "town": "Dunmore",
+  "member": "active",
+  "memberDate": "September 14, 2027",
+  "note": "Last visit was a tune-up in September 2026."
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "heating and cooling",
+  "day": "Friday",
+  "window": "8-12",
+  "fee": 0
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Morning! Walter Escamilla, 602 Birch Hollow Way in Dunmore. Furnace has picked up a rattle whenever it kicks on."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Walter! I can certainly help you with that furnace rattle. Since you're an active member, your standard visit fee of $89 is waived, and it'll be credited toward any repairs if you approve them during the visit."
+  },
+  {
+   "who": "caller",
+   "text": "Still heats fine, it just sounds like a coffee can full of bolts."
+  },
+  {
+   "who": "agent",
+   "text": "I completely understand, that sounds pretty noisy! I have an opening for heating and cooling today from 4 to 8, or tomorrow from 12 to 4 and 4 to 8. Which of those would work best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "How about Friday, eight to noon? I'm retired, so I'm flexible, but mornings are nice."
+  },
+  {
+   "who": "agent",
+   "text": "I've got you booked for Friday between 8 AM and 12 PM. The technician will give you a call about 30 minutes before they head over."
+  },
+  {
+   "who": "caller",
+   "text": "Sounds good. I'll have the basement cleared out for them."
+  },
+  {
+   "who": "agent",
+   "text": "That'll be a big help for the technician, Walter. Is there anything else I can take care of for you today?"
+  },
+  {
+   "who": "caller",
+   "text": "And with my membership, what do I pay for the visit? Just run through the whole thing for me."
+  },
+  {
+   "who": "agent",
+   "text": "Since you're an active member, your standard $89 visit fee is completely waived, and that visit fee gets credited toward any repair if you approve it while the technician is there. Plus, your membership gives you 15% off any repairs!"
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "heating and cooling",
+    "job": "furnace rattle",
+    "day": "Friday",
+    "window": "8-12",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "heating and cooling",
+  "job": "furnace rattle",
+  "day": "Friday",
+  "window": "8-12",
+  "fee": 0
+ }
+}
