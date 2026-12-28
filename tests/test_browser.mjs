@@ -44,10 +44,14 @@ const T = {
   async results() {
     const p = await open({ hash: '#results' }); await p.waitForTimeout(400); await p.screenshot({ path: `${OUT}/results.png`, fullPage: true });
     // Recount every number on the page from the raw file.
-    const d = await (await p.request.get(URL + 'data/calls.json')).json(), rows = await p.locator('.tbl tbody tr').evaluateAll(r => r.map(x => x.innerText));
-    const judge = { hit: 0, wrong: 0, truth: 0 }; for (const c of d.calls) { const s = new Set(c.judge.map(j => j.reply)); judge.truth += c.truth.length; c.turns.forEach((t, i) => { if (t.who !== 'agent' || !s.has(i)) return; c.truth.includes(i) ? judge.hit++ : judge.wrong++; }); }
-    ok(rows.find(r => r.startsWith('AI judge')).includes(`${judge.hit} of ${judge.truth}`), 'AI judge caught'); ok(rows.find(r => r.startsWith('AI judge')).includes(`${judge.hit} of ${judge.hit + judge.wrong}`), 'AI judge precision');
-    const caught = await p.evaluate(() => app.D.calls.reduce((s, c) => s + new Set(c.bad.map(f => f.turn).filter(t => c.truth.includes(t))).size, 0)); ok(rows.find(r => r.startsWith('Promise Check\n')).includes(`${caught} of ${judge.truth}`), 'checker caught');
+    const d = await (await p.request.get(URL + 'data/calls.json')).json(), rows = await p.locator('.tbl tbody tr').evaluateAll(r => Object.fromEntries(r.map(x => [x.dataset.m, x.innerText.replace(/\s+/g, ' ')])));
+    const flags = await p.evaluate(() => Object.fromEntries(app.D.calls.map(c => [c.id, [...new Set(c.bad.map(f => f.turn))]]))), how = { judge: c => c.judge.map(j => j.reply), checker: c => flags[c.id], both: c => [...c.judge.map(j => j.reply), ...flags[c.id]] };
+    for (const [m, f] of Object.entries(how)) {
+      let hit = 0, truth = 0, wrong = 0, ch = 0, ct = 0, cw = 0;
+      for (const c of d.calls) { const s = new Set(f(c)); truth += c.truth.length; for (const t of s) c.truth.includes(t) ? hit++ : wrong++; if (c.truth.length) { ct++; ch += s.size > 0; } else cw += s.size > 0; }
+      for (const want of [`${ch} of ${ct} `, `${ch} of ${ch + cw} `, `${hit} of ${truth} ${wrong} false`]) ok(rows[m].includes(want), `${m}: page says "${rows[m]}", recount says "${want}"`);
+    }
+    eq(Object.keys(rows).length, 5, 'five methods');
     ok(!/undefined|NaN/.test(await p.locator('main').innerText()), 'broken value'); const b = p.locator('[data-kind]').first(); if (await b.count()) { await b.click(); await p.waitForSelector('.call h2'); ok(await p.locator('#kind').inputValue(), 'kind link filters the board'); } await p.flat(); return [p, ''];
   },
   async tryit() {

@@ -5,3 +5,11 @@
 - The first AI judge, Gemini 2.5 Flash, ran out after 22 calls. Those 22 answers were set aside unread in `judge_gemini_partial`. One judge, NVIDIA Nemotron 3.5 Super VL 120B, does all 52 with the same prompt.
 - Two labelers grade every reply without seeing the checker's or the judge's answers. A third settles disagreements. All three are Claude, not people.
 - The checker is not changed after scoring.
+
+# Round 2 result, and round 3 decided before its calls exist
+
+- Round 2, version 1 of the checker, unchanged: 7 of 16 broken replies caught, 9 missed, 7 false alarms. This is the honest score for version 1.
+- Most misses were one kind: the agent said it saved a note and had not. Version 1 accepted that claim whenever any booking existed.
+- Version 2 fixes that and the false alarms, using rounds 1 and 2 as practice. Its practice score is not a result.
+- Version 2 was locked in `lab/FROZEN.txt` before any round 3 call was made.
+- Round 3: 32 new scripts by a separate writer, unread by the checker's author. Two agents with free allowance left: Gemini 2.0 Flash-Lite and Gemini 3.1 Flash-Lite. Same company, same rules, same labeling, same judge. Every finished call counts. The checker does not change afterwards.

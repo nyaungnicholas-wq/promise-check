@@ -8,6 +8,7 @@ export const AGENTS = {
   b: { name: 'Gemini 2.5 Flash-Lite', maker: 'Google', model: 'gemini/gemini-2.5-flash-lite', lanes: 2, gap: 4200, max: 1500 },
   c: { name: 'Gemini 3.5 Flash-Lite', maker: 'Google', model: 'gemini/gemini-3.5-flash-lite', lanes: 2, gap: 4200, max: 1500 },
   d: { name: 'Gemini 2.0 Flash-Lite', maker: 'Google', model: 'gemini/gemini-2.0-flash-lite', lanes: 2, gap: 4200, max: 400 },
+  h: { name: 'Gemini 3.1 Flash-Lite', maker: 'Google', model: 'gemini/gemini-3.1-flash-lite', lanes: 2, gap: 4200, max: 1500 },
   e: { name: 'Llama 3.3 70B', maker: 'Meta', model: 'cf/@cf/meta/llama-3.3-70b-instruct-fp8-fast', lanes: 1, gap: 2500, max: 400 },
   f: { name: 'Gemma 4 26B', maker: 'Google', model: 'cf/@cf/google/gemma-4-26b-a4b-it', lanes: 1, gap: 2500, max: 400, extra: quick },
   g: { name: 'GLM 4.7 Flash', maker: 'Zhipu', model: 'cf/@cf/zai-org/glm-4.7-flash', lanes: 1, gap: 2500, max: 400, extra: quick },

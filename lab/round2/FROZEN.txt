@@ -1,0 +1,2 @@
+47d10798ff1e332f19c63a34f2c5f7dfdfe8cf72fab04606e1b6130123fb6629 *site/js/checker.js
+658673aaceec72355f26a82fda1d2aecf18f7541d84eaf9e5456cd8fdcf8c7b1 *site/js/business.js

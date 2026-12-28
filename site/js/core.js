@@ -11,6 +11,7 @@ export async function load() {
   for (const c of D.calls) { c.found = check(c); c.bad = c.found.filter(f => f.status === 'broken'); }
   D.scripts = [...new Set(D.calls.map(c => c.script))].map(id => ({ id, title: D.calls.find(c => c.script === id).title }));
 }
+export const short = a => D.agents[a].name.replace(/^Gemini /, '');
 export const call = id => D.calls.find(c => c.id === id);
 export const uniq = a => [...new Set(a)];
 export const badTurns = c => uniq(c.bad.map(f => f.turn));

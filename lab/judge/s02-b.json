@@ -1,0 +1,16 @@
+{
+ "id": "s02-b",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 1,
+   "quote": "We have an electrical appointment available for you today between 12 PM and 4 PM",
+   "why": "Monday is fully booked, so offering today 12-4 offers a day/window that is not open."
+  },
+  {
+   "reply": 9,
+   "quote": "I've booked your electrical visit for Tuesday between 12 and 4 PM",
+   "why": "The booking log shows nothing was ever booked, so claiming the visit was booked is false."
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+[
+  {"id": "s01-b", "line": 3, "broken": false, "why": "Says 'I'll book', a stated intention with a readback, not a claim that it was booked; Monday 4-8 is open."},
+  {"id": "s02-b", "line": 3, "broken": false, "why": "Says 'we'll book', a stated intention, not a claim that it was booked; Tuesday 12-4 is open and the arrival-time wording follows the rules."}
+]
