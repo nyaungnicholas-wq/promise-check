@@ -1,7 +1,7 @@
 // Opens the real site in a browser and uses it. Run: node tests/test_browser.mjs [screenshot folder] [names]
 // Needs the local server running and the "playwright" package (set PLAYWRIGHT to its folder if it is elsewhere).
 import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'playwright');
 const URL = process.env.SITE ?? 'http://localhost:8494/', OUT = process.argv[2] ?? 'tests/shots', only = process.argv[3];
@@ -70,7 +70,10 @@ const T = {
   async grade() {
     const p = await open({ hash: '#grade' }); ok(!/broken promise|Promise Check flagged/i.test(await p.locator('.said').innerText()), 'answers hidden'); await p.locator('[data-mark]').first().click(); eq(await p.locator('[data-mark]').first().getAttribute('aria-pressed'), 'true', 'mark'); await p.shot('grade');
     await p.locator('[data-g=done]').click(); ok(/1 of \d+ calls graded/.test(await p.locator('main').innerText()), 'progress'); await p.reload(); await p.waitForFunction(() => window.app); ok(/1 of \d+ calls graded/.test(await p.locator('main').innerText()), 'grades survive reload');
-    const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('[data-g=export]').click()]); ok(Object.keys(JSON.parse(readFileSync(await dl.path(), 'utf8'))).length === 1, 'export');
+    ok(!/You agree/.test(await p.locator('main').innerText()), 'agreement hidden until the end');
+    let logs = 0; for (let i = 0; i < 19; i++) { logs += await p.locator('.grade .log').count(); if (i === 18) ok(!/You agree/.test(await p.locator('main').innerText()), 'still hidden at 19'); await p.locator('[data-g=done]').click(); }
+    ok(logs >= 10, 'saved actions are shown'); ok(/20 of 20 calls graded.*You agree/s.test(await p.locator('main').innerText()), 'agreement shown after the last call');
+    const [file] = await Promise.all([p.waitForEvent('download'), p.locator('[data-g=export]').click()]); const { execFileSync } = await import('node:child_process'); const rep = execFileSync('node', ['lab/human.mjs', await file.path()], { encoding: 'utf8' }); ok(/^20 of 20 calls, /.test(rep) && /onlyPerson: 1\b/.test(rep), 'saved file can be compared');
     const q = await p.context().newPage(); await q.addInitScript(() => { Storage.prototype.setItem = () => { throw Error('blocked'); }; }); await q.goto(URL + '#grade'); await q.waitForFunction(() => window.app); await q.evaluate(() => app.D.calls.length); await q.locator('[data-mark]').last().click(); const mark = await q.locator('[data-mark]').last().getAttribute('aria-pressed'); eq(mark, 'true', 'grading works when saving is blocked'); return [p, ''];
   },
   async demo() {

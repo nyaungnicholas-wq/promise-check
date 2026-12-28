@@ -21,3 +21,11 @@
 - A plain count gives version 2 seven catches. One of them (u08-d, line 9) flagged a permit remark while the real mistake was about Thursday. A catch counts only when the reason is right, so it is scored as one miss and one false alarm. Every catch by every method was compared with the graders' reasons. This rule was added after scoring, and it only lowers our own number.
 - The checker stays as tested. Known false alarms, such as "you're all set" after a cancellation, are left in and listed on the results page.
 - The website calls round 2 "test 1" and round 3 "test 2". Round 1 was only practice.
+
+# Human grading, decided before any person graded
+
+- One person grades 20 fixed calls on the Grade it page: the 5 calls an outside reviewer questioned, 6 more picked by a fixed hash from the calls the AI graders marked, and 9 picked the same way from the calls they did not. The call shown as the main example (s01-d) is left out, because its answer is already known.
+- Bad calls are over-represented on purpose, so the agreement rate describes this set and not all 94 calls.
+- The person sees what the AI graders saw: rules, customer details, open windows and what was saved and when. Before this the page left out saved notes. Agreement is hidden until all 20 are done.
+- Report every mark as made, with agreement, kappa and each disagreement (`node lab/human.mjs my-grades.json`). Published labels do not change without a written reason.
+- The person knows the project, so this is a check on the AI graders and not an outside review.
