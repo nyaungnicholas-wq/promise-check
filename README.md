@@ -12,7 +12,7 @@ Open http://localhost:8494. Nothing to install.
 
 ## What it found
 
-94 typed test calls, answered by 5 real AI models that were given every company rule:
+94 typed test calls, answered by 5 Google Gemini models that were given every company rule:
 
 | | Calls |
 |---|---|
@@ -22,7 +22,7 @@ Open http://localhost:8494. Nothing to install.
 
 In 2 of those 7 the note was saved later in the call. In 5 it never was.
 
-**The two newest models made none of these mistakes in 28 calls.** The problem showed up in the three older ones.
+**All 7 came from one model, Gemini 2.0 Flash-Lite.** For the same 28 callers, the two newer models tested (3.1 and 3.5 Flash-Lite) had 0 bad calls and 2.0 Flash-Lite had 6. A newer model may fix much of this.
 
 ## How well the checker works
 
@@ -33,7 +33,11 @@ In 2 of those 7 the note was saved later in the call. In 5 it never was.
 | Test 2, 42 calls | Promise Check, version 2 | 6 of 9 | 12 |
 | | AI judge | 7 of 9 | 3 |
 
-The AI judge reads language better. Fixed rules are better at one thing: proving whether a note or booking existed at that moment. The likely best design uses both, with an AI to find the promise and plain code to check the record. That design has not been built or tested.
+The AI judge is one free model, NVIDIA Nemotron 3.5 Super, with one prompt. In test 1 it could not finish one call, which counts as a miss. A catch by any method counts only if the reason is right.
+
+The judge reads language better. Plain code can tell whether any note was saved by a given turn, but matching what the note says is still hard: version 2 wrongly rejected two real notes in test 2. The next idea is an AI that pulls out each promise and code that looks it up. It has not been built or tested.
+
+An earlier round of 86 graded calls (39 bad) used other models, a rougher setup and an earlier checker, which found 48 of 75 untrue replies. It was used as practice, so it is not in these results. Everything is kept in `lab/round1`.
 
 These are small samples, graded by AI and not by people. See `docs/HOW-IT-WORKS.md` for the limits.
 
@@ -42,7 +46,7 @@ These are small samples, graded by AI and not by people. See `docs/HOW-IT-WORKS.
 | Folder | What it holds |
 |---|---|
 | `site/` | The website. The only folder to publish. |
-| `site/js/checker.js` | The checker, about 215 lines. Locked since before test 2. |
+| `site/js/checker.js` | The checker: one 34 KB file of pattern rules. Locked since before test 2. |
 | `lab/` | Caller scripts, raw calls, grades, AI judge answers and the record of every decision (`DESIGN.md`). |
 | `tests/` | Checker, results and browser tests. |
 | `docs/` | How it works, demo script, interview answers, message draft. |

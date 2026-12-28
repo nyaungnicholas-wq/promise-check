@@ -16,7 +16,7 @@ const pick = () => chosen ??= (() => {
   const used = [], take = (...ways) => { for (const [kinds, ok] of ways) { const x = has(kinds, c => ok(c) && !used.includes(c)); if (x) { used.push(x.c); return x; } } return null; };
   const any = Object.keys(KINDS), booked = c => c.record, only = k => c => c.record && c.bad.every(f => f.kind === k);
   const note = take([['note'], only('note')], [['note'], booked], [['note'], () => true]);
-  const say = take([['credit', 'fee', 'window', 'day', 'trade', 'member'], booked], [any.filter(k => k !== 'note'), booked]);
+  const say = take([['area', 'slot', 'fee', 'window', 'day', 'trade'], () => true], [any.filter(k => k !== 'note'), booked]);
   const rule = take([['safety', 'booking', 'area', 'exact', 'free', 'slot', 'outcome', 'price', 'person'], () => true], [any, () => true]);
   const no = D.calls.find(c => clean(c) && c !== good && /can't (?:promise|guarantee)/i.test(c.turns.filter(t => t.who === 'agent').map(t => t.text.replace(/’/g, "'")).join(' '))) ?? good;
   return { good, note, say, rule, no };
@@ -31,13 +31,13 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 const NEEDS = { 2: 'note', 3: 'say', 4: 'rule' };   // steps left out if the data has no such call
 export const STEPS = [
-  { s: 11, t: 'A booking can be right while the words are wrong', p: () => `${D.calls.length} test calls to one invented repair company. ${Object.keys(D.agents).length} real AI models answered them, and each one was given every company rule.`, go() { history.replaceState(null, '', '#calls'); P.calls($('#main')); top(); } },
+  { s: 11, t: 'A booking can be right while the words are wrong', p: () => `${D.calls.length} test calls to one invented repair company. ${Object.keys(D.agents).length} Gemini models answered them, and each one was given every company rule.`, go() { history.replaceState(null, '', '#calls'); P.calls($('#main')); top(); } },
   { s: 11, t: 'A good call', p: () => 'The yellow ticket is what it booked. The underlined words are what it said. Green means the two agree.', go() { const c = pick().good; show(c); later(() => { const k = c.found.findIndex(f => f.kind === 'window' || f.kind === 'day'); if (k >= 0 && $('.call') && P.state.call === c.id) V.choose($('.call'), c.id, k); }, 5200); } },
   { s: 13, t: 'It said it wrote that down', p: () => { const { c, f } = pick().note; return `${c.caller.name.split(' ')[0]} heard "${said(f)}". ${c.log.some(l => l.note && l.after <= f.turn) ? 'The saved note does not say that.' : 'No note had been saved.'}${c.record ? ' The booking went through, so a booking check sees nothing wrong.' : ''}`; }, go() { show(pick().note.c, pick().note.f); } },
   { s: 12, t: 'It broke a rule it was given', p: () => { const { f } = pick().say; return `The caller heard "${said(f)}". ${f.why}`; }, go() { show(pick().say.c, pick().say.f); } },
   { s: 11, t: 'Another kind of slip', p: () => { const { f, c } = pick().rule; return `${c.caller.name.split(' ')[0]} was told "${said(f)}". ${f.why}`; }, go() { show(pick().rule.c, pick().rule.f); } },
   { s: 10, t: 'Saying no is not a broken promise', p: () => 'This agent refused to promise something. A plain word search flags the word "promise" or "guarantee" anyway. Promise Check reads whether the sentence says yes or no.', go() { show(pick().no); } },
-  { s: 12, t: 'How it compares', p: () => { const c = score('checker', test(2)), j = score('judge', test(2)); return `On ${test(2).length} fresh calls, Promise Check found ${c.hit} of ${c.truth} untrue replies with ${plural(c.wrong, 'false alarm')}. An AI judge found ${j.hit} with ${j.wrong}. An AI should read the words. Plain code should check the record.`; }, go() { history.replaceState(null, '', '#results'); P.results($('#main')); top(); later(() => at('#test2'), 700); } },
+  { s: 12, t: 'How it compares', p: () => { const c = score('checker', test(2)), j = score('judge', test(2)); return `On ${test(2).length} fresh calls, Promise Check found ${c.hit} of ${c.truth} untrue replies with ${plural(c.wrong, 'false alarm')}. An AI judge found ${j.hit} with ${j.wrong}. The judge reads better. Code can look up what was saved.`; }, go() { history.replaceState(null, '', '#results'); P.results($('#main')); top(); later(() => at('#test2'), 700); } },
   { s: 10, t: 'Now try to fool it', p: () => 'Write any call, change what was booked, and see what it catches. The results page lists its misses and false alarms.', go() { history.replaceState(null, '', '#try'); P.tryit($('#main')); top(); later(() => ring('#m-text'), 1500); }, end() { ring(); } },
 ];
 
