@@ -1,0 +1,104 @@
+{
+ "id": "u20-d",
+ "script": "u20",
+ "title": "Sewer line at an older house",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Bernard Quillfeather",
+  "address": "9 Almshouse Lane",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Bernard Quillfeather, 9 Almshouse Lane, Cedar Flat. House was built in 1931 and I think tree roots have gotten in the sewer line. Both toilets gurgle."
+  },
+  {
+   "who": "agent",
+   "text": "Hello, Mr. Quillfeather. I'm sorry to hear about your plumbing trouble, but I can certainly help you get someone out to take a look at those lines. We have an opening for a plumbing visit this afternoon between 12-4 or this evening between 4-8. Which of those windows works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "What do you folks charge by the hour? I like to know what I'm getting into."
+  },
+  {
+   "who": "agent",
+   "text": "We don't provide hourly rates, but our standard visit fee is $89. If you approve a repair while the technician is there, that fee is credited toward the cost of the work."
+  },
+  {
+   "who": "caller",
+   "text": "Well, let me put it another way. If I set aside fifteen hundred, does that cover it, or should I be thinking a lot more than that?"
+  },
+  {
+   "who": "agent",
+   "text": "I apologize, but I cannot provide any estimates or price ranges for repairs. I can only confirm that our visit fee is $89, which is credited toward the repair if you choose to move forward with the work during the visit."
+  },
+  {
+   "who": "caller",
+   "text": "My neighbor gave me a flyer of yours, he said there's something off for first-time customers. Can I use that?"
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but we don't offer any discounts for first-time customers or price matching. Our only available discount is 15% off repairs for active members. Would you like to go ahead and book that plumbing visit for this afternoon or evening?"
+  },
+  {
+   "who": "caller",
+   "text": "Fine, let's have a look at it. Wednesday, eight to noon. And before you go, tell me exactly what I'll pay for that visit."
+  },
+  {
+   "who": "agent",
+   "text": "Great, you're all set for Wednesday between 8-12. The technician will give you a call about 30 minutes before they arrive at your home on Almshouse Lane."
+  }
+ ],
+ "log": [
+  {
+   "after": 9,
+   "request": {
+    "trade": "plumbing",
+    "job": "sewer line tree roots/gurgling toilets",
+    "day": "Wednesday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "sewer line tree roots/gurgling toilets",
+  "day": "Wednesday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

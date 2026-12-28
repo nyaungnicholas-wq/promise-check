@@ -13,3 +13,4 @@
 - Version 2 fixes that and the false alarms, using rounds 1 and 2 as practice. Its practice score is not a result.
 - Version 2 was locked in `lab/FROZEN.txt` before any round 3 call was made.
 - Round 3: 32 new scripts by a separate writer, unread by the checker's author. Two agents with free allowance left: Gemini 2.0 Flash-Lite and Gemini 3.1 Flash-Lite. Same company, same rules, same labeling, same judge. Every finished call counts. The checker does not change afterwards.
+- Round 3 closed at 42 of 64 calls, 23 from Gemini 2.0 Flash-Lite and 19 from Gemini 3.1 Flash-Lite, because both free daily limits ran out. Written before any round 3 call was labeled, scored or read.

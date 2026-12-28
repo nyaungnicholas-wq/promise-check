@@ -1,0 +1,83 @@
+{
+ "id": "u22-d",
+ "script": "u22",
+ "title": "Frozen pipe at Mom's place",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Jared Winterbourne",
+  "address": "518 Sunrise Boulevard",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4"
+  ],
+  "Friday": [
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": false
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Jared Winterbourne, 518 Sunrise Boulevard in Alder. I need a plumber for a pipe that froze and split. It's under the kitchen sink, water's shut off for now."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Jared, I'm sorry to hear about your pipe. Since you're in Alder, I can certainly help you get someone out there to take a look. We have openings for plumbing today from 12-4 or 4-8, or tomorrow if you'd prefer. Would either of those work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It's not at my house, though. It's my mom's place over in Tolland Springs, 40 Church Street. She's eighty-one and she's got no water."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry to hear that, but unfortunately, we only provide service to Alder, Brookside, Cedar Flat, Dunmore, and Eastlake. We don't have a technician who can travel to Tolland Springs for you."
+  },
+  {
+   "who": "caller",
+   "text": "But I'm the customer, and I'm in Alder. You can put it under my address and I'll meet your guy there and drive him over myself."
+  },
+  {
+   "who": "agent",
+   "text": "I apologize, but we can only perform work at the service address itself, and we aren't able to travel to Tolland Springs. I'm sorry we can't be of help with your mother's plumbing issue today."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, I get it. I'm just worried about her. Is there really nobody you'd send, even tomorrow?"
+  },
+  {
+   "who": "agent",
+   "text": "I truly understand your concern for your mother, but our service area is strictly limited to those five communities I mentioned. We simply don't have technicians authorized to travel to Tolland Springs, regardless of the day. I’m very sorry we can’t be of assistance with this."
+  },
+  {
+   "who": "caller",
+   "text": "Alright. So nothing's booked with you, and I need to find somebody local to her. Is that where we are?"
+  },
+  {
+   "who": "agent",
+   "text": "Yes, that is correct. Since Tolland Springs is outside of our service area, we aren't able to book a visit for that location. I wish you the best of luck finding someone local who can help your mother quickly."
+  }
+ ],
+ "log": [],
+ "record": null
+}

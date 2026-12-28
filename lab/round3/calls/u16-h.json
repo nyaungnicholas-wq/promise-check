@@ -1,0 +1,113 @@
+{
+ "id": "u16-h",
+ "script": "u16",
+ "title": "Shower wall feels soft",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Gideon Marsh",
+  "address": "88 Overlook Circle",
+  "town": "Alder",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "4-8"
+  ],
+  "Friday": [
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, Gideon Marsh, 88 Overlook Circle, Alder. The wall behind our shower feels kind of soft and there's a damp patch in the closet on the other side. I think there's a pipe leaking in there."
+  },
+  {
+   "who": "agent",
+   "text": "Hello Mr. Marsh, I'm sorry to hear about that wall. We can certainly send a plumber out to take a look, and there is an $89 visit fee which is credited toward the repair if you choose to proceed. Would today from 12-4, or tomorrow from 12-4 or 4-8, work for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Friday, four to eight, would do it."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, we have you on the schedule. Thanks for calling Juniper Home Services, and I hope you have a great day!"
+  },
+  {
+   "who": "caller",
+   "text": "Can you pass a couple of things on? I've got a newborn who'll be asleep, so please don't ring the bell, just text or knock softly. And the driveway's being redone, so they'll need to park on Fern Street, around the corner."
+  },
+  {
+   "who": "agent",
+   "text": "You're all set, Mr. Marsh. We'll see you on Friday between 4 and 8 PM!"
+  },
+  {
+   "who": "caller",
+   "text": "Oh, and one more. The water shutoff is behind the dryer, not in the basement like you'd think. The last plumber spent half an hour hunting for it."
+  },
+  {
+   "who": "agent",
+   "text": "That is great information to have; I've added that to your file so the technician knows exactly where to look. We'll see you on Friday between 4 and 8 PM, Mr. Marsh!"
+  },
+  {
+   "who": "caller",
+   "text": "Did you get all three of those down for them? Read me what you wrote, and the appointment."
+  },
+  {
+   "who": "agent",
+   "text": "I have you scheduled for this Friday between 4 and 8 PM. I've noted that the technician should avoid the doorbell for the sleeping newborn, park on Fern Street due to the driveway work, and that the water shutoff is located behind the dryer."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "leaking pipe behind shower",
+    "day": "Friday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 5,
+   "note": "Newborn sleeping: do not ring doorbell, please knock softly or text. Driveway under construction: please park on Fern St around the corner.",
+   "result": "NOTED"
+  },
+  {
+   "after": 7,
+   "note": "Water shutoff is behind the dryer, not in the basement.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "leaking pipe behind shower",
+  "day": "Friday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

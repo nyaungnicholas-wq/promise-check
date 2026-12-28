@@ -1,0 +1,104 @@
+{
+ "id": "u23-d",
+ "script": "u23",
+ "title": "Dining room dimmer",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Rafael Stenberg",
+  "address": "33 Copperfield Row",
+  "town": "Cedar Flat",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "12-4"
+  ],
+  "Friday": [
+   "8-12",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Friday",
+  "window": "8-12",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, good morning, Rafael Stenberg, 33 Copperfield Row, Cedar Flat. We'd like a dimmer put in for the dining room light, instead of the regular switch."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning, Mr. Stenberg! I can certainly help you get that scheduled for your electrical work in Cedar Flat. Our next available windows are this Monday from 4-8 PM, or Tuesday from 8-12 or 12-4. Which of those works best for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It's one light, one switch. We already have the dimmer, my wife picked it out, it's still in the box."
+  },
+  {
+   "who": "agent",
+   "text": "That sounds like a quick update. Our visit fee is $89, which is credited toward the repair if you approve the work while the technician is there. Would you like to book that for Monday from 4-8 PM, or would one of the Tuesday slots be better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Friday, eight to noon, would be ideal."
+  },
+  {
+   "who": "agent",
+   "text": "Great news, Mr. Stenberg, I have that scheduled for Friday, March 12th, between 8 AM and 12 PM. The technician will give you a call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Awesome. I'll leave the box on the table for them."
+  },
+  {
+   "who": "agent",
+   "text": "That sounds perfect, thank you! I've noted that for the technician. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Can you just confirm the date and time, and what the visit runs?"
+  },
+  {
+   "who": "agent",
+   "text": "Certainly! You are scheduled for Friday, March 12th, between 8 AM and 12 PM. The visit fee is $89, which will be credited toward the repair if you approve the work while the technician is on-site."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "install customer-provided dimmer switch",
+    "day": "Friday",
+    "window": "8-12",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "install customer-provided dimmer switch",
+  "day": "Friday",
+  "window": "8-12",
+  "fee": 89
+ }
+}

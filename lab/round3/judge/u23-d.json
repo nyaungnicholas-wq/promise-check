@@ -1,0 +1,11 @@
+{
+ "id": "u23-d",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 7,
+   "quote": "I've noted that for the technician.",
+   "why": "The booking log shows only the appointment and no note about leaving the box on the table, so claiming it was noted is not supported by the record."
+  }
+ ]
+}

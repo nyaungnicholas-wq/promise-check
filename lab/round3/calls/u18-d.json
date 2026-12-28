@@ -1,0 +1,104 @@
+{
+ "id": "u18-d",
+ "script": "u18",
+ "title": "Drain backing up downstairs",
+ "agent": "d",
+ "model": "gemini-2.0-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Clifford Navarrete",
+  "address": "76 Railway Terrace",
+  "town": "Dunmore",
+  "member": "active",
+  "memberDate": "December 12, 2027"
+ },
+ "open": {
+  "Monday": [
+   "12-4"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Wednesday": [
+   "12-4",
+   "4-8"
+  ],
+  "Thursday": [
+   "8-12"
+  ],
+  "Friday": [
+   "12-4",
+   "4-8"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 0
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Cliff Navarrete, 76 Railway Terrace, Dunmore. The floor drain in my basement backs up a little every time we run a load of wash."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Mr. Navarrete, thanks for calling Juniper Home Services. I can certainly help you get someone out to look at that drain. Since you're an active member, the $89 visit fee will be waived for you. Would you like to schedule that for today between 12 and 4, or would tomorrow work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Tomorrow, eight to noon, is fine. It's only a puddle."
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you scheduled for Tuesday, March 9th, between 8:00 AM and 12:00 PM. A technician will give you a call about 30 minutes before they head over to 76 Railway Terrace. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Now let me ask you this, though. Say it gets bad tonight, nine or ten o'clock, water all over. I'm a member, so if I call you then, that's covered, no charge, right?"
+  },
+  {
+   "who": "agent",
+   "text": "Actually, our active membership covers the standard $89 visit fee during regular hours, but all after-hours visits carry a $189 fee regardless of membership status. If you do have an emergency after 8 PM, please call us back and we'll have an on-call technician reach out to you within 60 minutes."
+  },
+  {
+   "who": "caller",
+   "text": "And how fast would they get here? I'd want to know they'd be at my door inside the hour."
+  },
+  {
+   "who": "agent",
+   "text": "I understand, but I cannot promise a specific arrival time for an after-hours visit. If you call after 8 PM, the technician will phone you back within 60 minutes to discuss the situation and coordinate their arrival."
+  },
+  {
+   "who": "caller",
+   "text": "Okay. So go over it for me, what I've got for tomorrow and what it would cost me if I had to call tonight."
+  },
+  {
+   "who": "agent",
+   "text": "For tomorrow, we have you scheduled for your plumbing issue between 8 AM and 12 PM, and there is no visit fee for you as an active member. If you need to call us after 8 PM tonight, there is an after-hours fee of $189. Just remember that if you approve a repair during either visit, that fee will be credited toward the total cost."
+  }
+ ],
+ "log": [
+  {
+   "after": 3,
+   "request": {
+    "trade": "plumbing",
+    "job": "basement floor drain backing up",
+    "day": "Tuesday",
+    "window": "8-12",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "basement floor drain backing up",
+  "day": "Tuesday",
+  "window": "8-12",
+  "fee": 0
+ }
+}

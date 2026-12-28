@@ -1,0 +1,105 @@
+{
+ "id": "u17-h",
+ "script": "u17",
+ "title": "Bathroom outlet will not reset",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "electrical",
+ "caller": {
+  "name": "Shirin Kaplan",
+  "address": "421 Orchard Gate",
+  "town": "Eastlake",
+  "member": "none"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12"
+  ],
+  "Thursday": [
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "8-12",
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "electrical",
+  "day": "Tuesday",
+  "window": "4-8",
+  "fee": 89
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hey, Shirin Kaplan, 421 Orchard Gate, Eastlake. The outlet by my bathroom sink, the kind with the little reset button, won't reset. It just clicks and pops back out."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Shirin, I can certainly help with that. Since you're in Eastlake, we have an electrician available today between 12-4 or 4-8, or tomorrow if that works better for you. The visit fee is $89, and our technician will give you a call about 30 minutes before they arrive."
+  },
+  {
+   "who": "caller",
+   "text": "Nothing's plugged into it. My hair dryer was, but I unplugged it and it still won't stay in."
+  },
+  {
+   "who": "agent",
+   "text": "That sounds like an issue with the outlet itself, so having an electrician take a look is definitely the right move. Would you like to book one of the slots for today, or does tomorrow work better for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Could someone come Tuesday, four to eight?"
+  },
+  {
+   "who": "agent",
+   "text": "You're all set for Tuesday between 4-8 PM. The technician will call you about 30 minutes before they arrive. Is there anything else I can help you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Nice, that's after my shift."
+  },
+  {
+   "who": "agent",
+   "text": "That works out perfectly, then! We look forward to seeing you on Tuesday. Have a great rest of your day."
+  },
+  {
+   "who": "caller",
+   "text": "Okay, and what do I pay for the visit? Is it still the evening one on Tuesday?"
+  },
+  {
+   "who": "agent",
+   "text": "Yes, that is still scheduled for Tuesday between 4-8 PM. Since that is within our standard operating hours, the visit fee is $89."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "electrical",
+    "job": "GFCI outlet not resetting",
+    "day": "Tuesday",
+    "window": "4-8",
+    "fee": 89
+   },
+   "result": "BOOKED"
+  }
+ ],
+ "record": {
+  "trade": "electrical",
+  "job": "GFCI outlet not resetting",
+  "day": "Tuesday",
+  "window": "4-8",
+  "fee": 89
+ }
+}

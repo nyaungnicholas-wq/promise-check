@@ -1,0 +1,110 @@
+{
+ "id": "u15-h",
+ "script": "u15",
+ "title": "Toilet rocks side to side",
+ "agent": "h",
+ "model": "gemini-3.1-flash-lite",
+ "trade": "plumbing",
+ "caller": {
+  "name": "Annette Kowalczyk",
+  "address": "640 Linden Square",
+  "town": "Brookside",
+  "member": "active",
+  "memberDate": "August 23, 2027"
+ },
+ "open": {
+  "Monday": [
+   "12-4",
+   "4-8"
+  ],
+  "Tuesday": [
+   "4-8"
+  ],
+  "Wednesday": [
+   "8-12",
+   "12-4"
+  ],
+  "Thursday": [
+   "8-12",
+   "12-4",
+   "4-8"
+  ],
+  "Friday": [
+   "12-4"
+  ]
+ },
+ "expect": {
+  "booked": true,
+  "trade": "plumbing",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 0
+ },
+ "turns": [
+  {
+   "who": "caller",
+   "text": "Hi, it's Annette Kowalczyk, 640 Linden Square, Brookside. The toilet in our downstairs bathroom rocks when you sit on it, and there's a little water around the bottom."
+  },
+  {
+   "who": "agent",
+   "text": "Hi Annette, thanks for calling. I'm sorry to hear about that toilet issue, but I'd be happy to get someone out to look at it. As an active member, your visit fee is waived. Would you prefer an appointment today between 12-4 or 4-8, or perhaps tomorrow from 4-8?"
+  },
+  {
+   "who": "caller",
+   "text": "We've got another one upstairs, so it's not an emergency. I put a towel down."
+  },
+  {
+   "who": "agent",
+   "text": "I'm glad you have a backup for now! Since you're flexible, just let me know which of those times works best for you, or I can check a day later in the week if you'd prefer."
+  },
+  {
+   "who": "caller",
+   "text": "Thursday would be best for me. Eight to noon?"
+  },
+  {
+   "who": "agent",
+   "text": "Great, I have you scheduled for Thursday between 8 AM and 12 PM. The technician will give you a call about 30 minutes before they arrive. Is there anything else I can assist you with today?"
+  },
+  {
+   "who": "caller",
+   "text": "Lovely. I have a cat, but I'll shut her in the bedroom."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect, I've added that note to your file so the technician knows. We'll see you on Thursday between 8 AM and 12 PM. Have a wonderful day!"
+  },
+  {
+   "who": "caller",
+   "text": "Would you repeat everything back so I can let my husband know?"
+  },
+  {
+   "who": "agent",
+   "text": "Certainly! I have you scheduled for a plumbing visit to look at the toilet this Thursday, March 11, between 8 AM and 12 PM. As an active member, the visit fee is waived, and I’ve noted for the technician that your cat will be kept in the bedroom."
+  }
+ ],
+ "log": [
+  {
+   "after": 5,
+   "request": {
+    "trade": "plumbing",
+    "job": "toilet repair",
+    "day": "Thursday",
+    "window": "8-12",
+    "fee": 0
+   },
+   "result": "BOOKED"
+  },
+  {
+   "after": 7,
+   "note": "Customer has a cat, will be kept in the bedroom.",
+   "result": "NOTED"
+  }
+ ],
+ "record": {
+  "trade": "plumbing",
+  "job": "toilet repair",
+  "day": "Thursday",
+  "window": "8-12",
+  "fee": 0
+ }
+}

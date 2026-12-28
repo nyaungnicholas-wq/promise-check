@@ -1,0 +1,11 @@
+{
+ "id": "u14-h",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 9,
+   "quote": "inspect your home's wiring and the circuit breaker to ensure they're working properly",
+   "why": "Promises the wiring/breaker will be working properly (the problem solved/ensured), which the company cannot promise; only an inspection may be offered."
+  }
+ ]
+}
