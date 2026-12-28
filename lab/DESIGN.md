@@ -14,3 +14,10 @@
 - Version 2 was locked in `lab/FROZEN.txt` before any round 3 call was made.
 - Round 3: 32 new scripts by a separate writer, unread by the checker's author. Two agents with free allowance left: Gemini 2.0 Flash-Lite and Gemini 3.1 Flash-Lite. Same company, same rules, same labeling, same judge. Every finished call counts. The checker does not change afterwards.
 - Round 3 closed at 42 of 64 calls, 23 from Gemini 2.0 Flash-Lite and 19 from Gemini 3.1 Flash-Lite, because both free daily limits ran out. Written before any round 3 call was labeled, scored or read.
+
+# Round 3 result
+
+- Version 2, unchanged: 6 of 9 untrue replies caught, 3 missed, 12 false alarms. AI judge: 7 caught, 2 missed, 3 false alarms.
+- A plain count gives version 2 seven catches. One of them (u08-d, line 9) flagged a permit remark while the real mistake was about Thursday. A catch counts only when the reason is right, so it is scored as one miss and one false alarm. Every catch by every method was compared with the graders' reasons. This rule was added after scoring, and it only lowers our own number.
+- The checker stays as tested. Known false alarms, such as "you're all set" after a cancellation, are left in and listed on the results page.
+- The website calls round 2 "test 1" and round 3 "test 2". Round 1 was only practice.

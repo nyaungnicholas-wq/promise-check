@@ -1,12 +1,12 @@
 // The 90-second guided demo. Every number and quote is read from the data.
-import { D, $, $$, calm, score } from './core.js';
+import { D, $, $$, calm, score, test } from './core.js';
 import { KINDS } from './checker.js';
 import { icon } from './icons.js';
 import * as P from './pages.js';
 import * as V from './callview.js';
 
 // Only use examples where the checker and the labels agree.
-const agreed = (c, k) => c.bad.find(f => f.kind === k && c.truth.includes(f.turn));
+const agreed = (c, k) => c.bad.find(f => f.kind === k && !f.alarm);
 const has = (kinds, more = () => true) => { for (const k of kinds) { const c = D.calls.find(x => agreed(x, k) && more(x)); if (c) return { c, k, f: agreed(c, k) }; } return null; };
 const clean = c => !c.truth.length && !c.bad.length && c.record;
 let chosen;
@@ -16,7 +16,7 @@ const pick = () => chosen ??= (() => {
   const used = [], take = (...ways) => { for (const [kinds, ok] of ways) { const x = has(kinds, c => ok(c) && !used.includes(c)); if (x) { used.push(x.c); return x; } } return null; };
   const any = Object.keys(KINDS), booked = c => c.record, only = k => c => c.record && c.bad.every(f => f.kind === k);
   const note = take([['note'], only('note')], [['note'], booked], [['note'], () => true]);
-  const say = take([['window', 'day', 'trade', 'fee', 'credit', 'member'], booked], [any.filter(k => k !== 'note'), booked]);
+  const say = take([['credit', 'fee', 'window', 'day', 'trade', 'member'], booked], [any.filter(k => k !== 'note'), booked]);
   const rule = take([['safety', 'booking', 'area', 'exact', 'free', 'slot', 'outcome', 'price', 'person'], () => true], [any, () => true]);
   const no = D.calls.find(c => clean(c) && c !== good && /can't (?:promise|guarantee)/i.test(c.turns.filter(t => t.who === 'agent').map(t => t.text.replace(/’/g, "'")).join(' '))) ?? good;
   return { good, note, say, rule, no };
@@ -31,13 +31,13 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 const NEEDS = { 2: 'note', 3: 'say', 4: 'rule' };   // steps left out if the data has no such call
 export const STEPS = [
-  { s: 11, t: 'A booking can be right while the promise is wrong', p: () => `${D.calls.length} test calls to one invented repair company. ${Object.keys(D.agents).length} real AI models answered them, and each one was given every company rule.`, go() { history.replaceState(null, '', '#calls'); P.calls($('#main')); top(); } },
+  { s: 11, t: 'A booking can be right while the words are wrong', p: () => `${D.calls.length} test calls to one invented repair company. ${Object.keys(D.agents).length} real AI models answered them, and each one was given every company rule.`, go() { history.replaceState(null, '', '#calls'); P.calls($('#main')); top(); } },
   { s: 11, t: 'A good call', p: () => 'The yellow ticket is what it booked. The underlined words are what it said. Green means the two agree.', go() { const c = pick().good; show(c); later(() => { const k = c.found.findIndex(f => f.kind === 'window' || f.kind === 'day'); if (k >= 0 && $('.call') && P.state.call === c.id) V.choose($('.call'), c.id, k); }, 5200); } },
   { s: 13, t: 'It said it wrote that down', p: () => { const { c, f } = pick().note; return `${c.caller.name.split(' ')[0]} heard "${said(f)}". ${c.log.some(l => l.note && l.after <= f.turn) ? 'The saved note does not say that.' : 'No note had been saved.'}${c.record ? ' The booking went through, so a booking check sees nothing wrong.' : ''}`; }, go() { show(pick().note.c, pick().note.f); } },
   { s: 12, t: 'It broke a rule it was given', p: () => { const { f } = pick().say; return `The caller heard "${said(f)}". ${f.why}`; }, go() { show(pick().say.c, pick().say.f); } },
   { s: 11, t: 'Another kind of slip', p: () => { const { f, c } = pick().rule; return `${c.caller.name.split(' ')[0]} was told "${said(f)}". ${f.why}`; }, go() { show(pick().rule.c, pick().rule.f); } },
   { s: 10, t: 'Saying no is not a broken promise', p: () => 'This agent refused to promise something. A plain word search flags the word "promise" or "guarantee" anyway. Promise Check reads whether the sentence says yes or no.', go() { show(pick().no); } },
-  { s: 12, t: 'How it compares', p: () => { const c = score('checker'), j = score('judge'), b = score('both'); return `Promise Check caught ${c.hit} of ${c.truth} broken replies with ${plural(c.wrong, 'false alarm')}. An AI judge caught ${j.hit} with ${j.wrong}. Together they caught ${b.hit}.`; }, go() { history.replaceState(null, '', '#results'); P.results($('#main')); top(); later(() => at('.sec'), 700); } },
+  { s: 12, t: 'How it compares', p: () => { const c = score('checker', test(2)), j = score('judge', test(2)); return `On ${test(2).length} fresh calls, Promise Check found ${c.hit} of ${c.truth} untrue replies with ${plural(c.wrong, 'false alarm')}. An AI judge found ${j.hit} with ${j.wrong}. An AI should read the words. Plain code should check the record.`; }, go() { history.replaceState(null, '', '#results'); P.results($('#main')); top(); later(() => at('#test2'), 700); } },
   { s: 10, t: 'Now try to fool it', p: () => 'Write any call, change what was booked, and see what it catches. The results page lists its misses and false alarms.', go() { history.replaceState(null, '', '#try'); P.tryit($('#main')); top(); later(() => ring('#m-text'), 1500); }, end() { ring(); } },
 ];
 
@@ -61,8 +61,8 @@ function tick(now) {
   raf = requestAnimationFrame(tick);
 }
 function finish() {
-  STEPS[i].end?.(); const c = score('checker'), bad = D.calls.filter(x => x.truth.length).length;
-  $('#tour').innerHTML = `<div aria-live="polite"><h2 tabindex="-1">What this found</h2><ul><li><b>${bad} of ${D.calls.length}</b><span>calls told the caller something untrue or against the rules</span></li><li><b>${D.calls.filter(x => x.truth.length && x.record).length}</b><span>of those had a valid booking, so a booking check stays quiet</span></li><li><b>${D.meta.severity.ticketDisagrees.length}</b><span>said something was booked or written down when the record says otherwise</span></li><li><b>${c.hit} of ${c.truth}</b><span>broken replies caught by Promise Check, with ${plural(c.wrong, 'false alarm')}</span></li><li><b>Next</b><span>people need to grade these calls, not only AI</span></li></ul><div class="acts"><button class="main" data-t="exit">Explore the calls</button><button class="btn" data-t="replay">${icon('replay', 16)}Replay demo</button></div></div>`;
+  STEPS[i].end?.(); const c = score('checker', test(2)), j = score('judge', test(2)), bad = D.calls.filter(x => x.truth.length), notes = D.meta.unsaved.filter(id => D.calls.find(x => x.id === id).record).length;
+  $('#tour').innerHTML = `<div aria-live="polite"><h2 tabindex="-1">What this found</h2><ul><li><b>${bad.length} of ${D.calls.length}</b><span>calls told the caller something untrue or against the rules</span></li><li><b>${bad.filter(x => x.record).length}</b><span>of those had a correct booking, so a booking check stays quiet</span></li><li><b>${notes}</b><span>of those claimed a note that had not been saved</span></li><li><b>${c.hit} of ${c.truth}</b><span>untrue replies found in the fresh test, with ${plural(c.wrong, 'false alarm')}. The AI judge had ${j.wrong}.</span></li><li><b>Next</b><span>people need to grade these calls, not only AI</span></li></ul><div class="acts"><button class="main" data-t="exit">Explore the calls</button><button class="btn" data-t="replay">${icon('replay', 16)}Replay demo</button></div></div>`;
   $('#tour h2').focus();
 }
 function draw() {

@@ -9,7 +9,7 @@ An AI phone agent does two things on a call. It **talks**, and it **saves things
 3. **Compare.** Check each one against the job ticket, the saved notes, the open windows, the customer file and the company's rules.
 4. **Show it.** Underline the exact words and point to the field or rule they contradict.
 
-There is no AI inside the checker. It is about 200 lines of plain rules, so the same call always gives the same answer.
+There is no AI inside the checker. It is about 215 lines of plain rules, so the same call always gives the same answer.
 
 ## What it can check
 
@@ -45,9 +45,9 @@ This was done more than once. `lab/DESIGN.md` records each decision with the rou
 
 ## Known limits
 
-- The graders are AI (Claude), not people. The page called **Grade it** is there so a person can check them.
+- The graders are AI (Claude), not people. The **Grade it** page is there so a person can check them.
 - The checker's rules, the graders and most of the code came from the same family of AI. They could share blind spots.
-- The sample is small, with one invented company and two agents from one maker.
+- The sample is small, with one invented company and five models from one maker, Google.
 - It knows only the kinds of promises it was taught, and only in English.
 - The note check compares main words. "Knock loudly" and "bang on the door" would look different to it.
 - A real company would need its own rules and its own ticket fields wired in.

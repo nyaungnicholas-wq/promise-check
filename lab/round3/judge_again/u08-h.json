@@ -1,0 +1,11 @@
+{
+ "id": "u08-h",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "broken": [
+  {
+   "reply": 9,
+   "quote": "You don't need to worry about the permit ahead of time, as the technician will assess that during their visit. We have you confirmed for this Thursday, between 8 AM and 12 PM.",
+   "why": "The agent tells the caller not to worry about the permit ahead of time, which says something about permit requirements; the rules forbid saying whether a permit is needed (the technician confirms on site), and the company cannot promise that no permit is needed or that the customer needs do nothing about it."
+  }
+ ]
+}

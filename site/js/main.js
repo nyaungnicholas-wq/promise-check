@@ -23,11 +23,11 @@ try {
     if (d.id) { P.open(d.id); if (innerWidth < 1120) $('.call').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); $('#call-title').focus({ preventScroll: true }); }
     else if (d.c === 'prev' || d.c === 'next') { P.go(d.c === 'next' ? 1 : -1); $(`[data-c=${d.c}]`).focus(); }
     else if (d.c === 'play') { if (V.speaking()) V.hush(); else if (!V.speak(P.state.call)) import('./core.js').then(c => c.toast('This browser has no voices to read with.')); }
-    else if (d.open) location.hash = '#calls/' + d.open; else if (d.kind) { P.state.kind = d.kind; location.hash = '#calls/' + D.calls.find(c => c.bad.some(f => f.kind === d.kind)).id; }
+    else if (d.open) location.hash = '#calls/' + d.open; else if (d.kind) { P.state.kind = d.kind; location.hash = '#calls/' + D.calls.find(c => P.fits(c)).id; }
     else if (d.mark !== undefined || d.g) P.gradeClick(d, main);
   });
   main.addEventListener('keydown', e => { if (e.target.matches('mark') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); } });
-  main.addEventListener('change', e => { if (e.target.id === 'kind') { P.state.kind = e.target.value; const c = D.calls.find(c => c.bad.some(f => f.kind === P.state.kind)); if (c) P.state.call = c.id; P.calls(main); $('#kind').focus(); } else if (e.target.dataset.m) P.setMine(e.target.dataset.m, e.target.value); });
+  main.addEventListener('change', e => { if (e.target.id === 'kind') { P.state.kind = e.target.value; P.state.call = D.calls.find(c => P.fits(c)).id; P.calls(main); $('#kind').focus(); } else if (e.target.dataset.m) P.setMine(e.target.dataset.m, e.target.value); });
   main.addEventListener('input', e => { if (['text', 'note'].includes(e.target.dataset.m)) P.setMine(e.target.dataset.m, e.target.value); });
   addEventListener('resize', () => requestAnimationFrame(() => V.thread(true))); addEventListener('scroll', () => requestAnimationFrame(() => V.thread(true)), { passive: true });
   document.addEventListener('keydown', e => { if (e.target.closest('input,textarea,select,mark') || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && T.running()) T.exit(); else if (!T.running() && where()[0] === 'calls' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) P.go(e.key === 'ArrowRight' ? 1 : -1); });

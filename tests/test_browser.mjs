@@ -26,32 +26,35 @@ async function open({ size = [1440, 900], hash = '', phone = false, dark = false
 const T = {
   async calls() {
     const p = await open(); await p.waitForTimeout(700); await p.shot('calls');
-    const data = await p.evaluate(() => app.D.calls.map(c => ({ id: c.id, title: c.title, n: c.bad.length, agent: c.agent, booked: !!c.record })));
-    eq(await p.locator('.cell').count(), data.length, 'one square per call');
+    const data = await p.evaluate(() => app.D.calls.map(c => ({ id: c.id, title: c.title, n: c.truth.length, slip: c.bad.some(f => !f.alarm), alarm: c.bad.some(f => f.alarm), missed: c.missed.length, booked: !!c.record })));
+    eq(await p.locator('.cell').count(), data.filter(c => c.n).length, 'opens on the calls with a problem');
+    await p.locator('#kind').selectOption('all'); eq(await p.locator('.cell').count(), data.length, 'one row per call');
     for (const c of data) {
       await p.locator(`[data-id="${c.id}"]`).click(); const t = await p.locator('.call').innerText();
       ok(t.includes(c.title), c.id + ' title'); ok(!/undefined|NaN|\bnull\b/.test(t), c.id + ' has a broken value');
-      eq(/Booked/.test(await p.locator('.stamp').innerText()), c.booked, c.id + ' stamp'); eq(await p.locator('mark.broken').count() > 0, c.n > 0, c.id + ' highlights');
+      eq(/Booked/.test(await p.locator('.stamp').innerText()), c.booked, c.id + ' stamp'); eq(await p.locator('mark.broken').count() > 0, c.slip, c.id + ' highlights'); eq(await p.locator('mark.alarm').count() > 0, c.alarm, c.id + ' false alarms are marked'); eq(await p.locator('.missed').count(), c.missed, c.id + ' misses are marked');
       ok((await p.locator('.why').innerText()).length > 20, c.id + ' explanation');
     }
-    const first = data.find(c => c.n); await p.locator(`[data-id="${first.id}"]`).click(); await p.waitForTimeout(600);
+    const first = data.find(c => c.slip); await p.locator(`[data-id="${first.id}"]`).click(); await p.waitForTimeout(600);
     await p.locator('mark').last().focus(); await p.keyboard.press('Enter'); ok(await p.locator('mark.on').count() === 1, 'keyboard picks a promise');
-    const options = await p.locator('#kind option').evaluateAll(o => o.slice(1).map(x => [x.value, +x.textContent.match(/\((\d+)/)[1]]));
-    for (const [k, n] of options) { await p.locator('#kind').selectOption(k); eq(await p.locator('.cell:not(.dim)').count(), n, 'filter ' + k); }
+    const options = await p.locator('#kind option').evaluateAll(o => o.map(x => [x.value, +x.textContent.match(/\((\d+)/)[1]]));
+    for (const [k, n] of options) { await p.locator('#kind').selectOption(k); eq(await p.locator('.cell').count(), n, 'filter ' + k); }
     await p.locator('#kind').selectOption(''); const was = await p.locator('#call-title').innerText(); await p.locator('[data-c=next]').click(); await p.locator('[data-c=prev]').click(); eq(await p.locator('#call-title').innerText(), was, 'next then previous');
+    const tops = await p.locator('.score b').allInnerTexts(); eq(tops.map(Number), await p.evaluate(() => { const b = app.D.calls.filter(c => c.truth.length); return [app.D.calls.length, b.length, b.filter(c => c.record).length, app.D.meta.unsaved.filter(id => app.D.calls.find(c => c.id === id).record).length]; }), 'headline numbers');
     await p.locator('[data-c=play]').click(); await p.waitForTimeout(500); await p.flat(); return [p, `${data.length} calls opened, ${options.length} filters`];
   },
   async results() {
     const p = await open({ hash: '#results' }); await p.waitForTimeout(400); await p.screenshot({ path: `${OUT}/results.png`, fullPage: true });
     // Recount every number on the page from the raw file.
-    const d = await (await p.request.get(URL + 'data/calls.json')).json(), rows = await p.locator('.tbl tbody tr').evaluateAll(r => Object.fromEntries(r.map(x => [x.dataset.m, x.innerText.replace(/\s+/g, ' ')])));
-    const flags = await p.evaluate(() => Object.fromEntries(app.D.calls.map(c => [c.id, [...new Set(c.bad.map(f => f.turn))]]))), how = { judge: c => c.judge.map(j => j.reply), checker: c => flags[c.id], both: c => [...c.judge.map(j => j.reply), ...flags[c.id]] };
-    for (const [m, f] of Object.entries(how)) {
-      let hit = 0, truth = 0, wrong = 0, ch = 0, ct = 0, cw = 0;
-      for (const c of d.calls) { const s = new Set(f(c)); truth += c.truth.length; for (const t of s) c.truth.includes(t) ? hit++ : wrong++; if (c.truth.length) { ct++; ch += s.size > 0; } else cw += s.size > 0; }
-      for (const want of [`${ch} of ${ct} `, `${ch} of ${ch + cw} `, `${hit} of ${truth} ${wrong} false`]) ok(rows[m].includes(want), `${m}: page says "${rows[m]}", recount says "${want}"`);
+    const d = await (await p.request.get(URL + 'data/calls.json')).json(), odd = c => d.meta.wrongReason[c.id] ?? [], flags = await p.evaluate(() => Object.fromEntries(app.D.calls.map(c => [c.id, [...new Set(c.bad.map(f => f.turn))]]))), J = c => (c.judge ?? []).map(j => j.reply);
+    for (const [n, how] of [[2, { judge: J, checker: c => flags[c.id].filter(t => !odd(c).includes(t)), both: c => [...J(c), ...flags[c.id].filter(t => !odd(c).includes(t))] }], [1, { judge: J, v1: c => c.v1 }]]) {
+      const rows = await p.locator(`#test${n} tbody tr`).evaluateAll(r => Object.fromEntries(r.map(x => [x.dataset.m, x.innerText.replace(/\s+/g, ' ')])));
+      for (const [m, f] of Object.entries(how)) {
+        let hit = 0, truth = 0, wrong = 0, ch = 0, ct = 0, cw = 0;
+        for (const c of d.calls.filter(c => c.test === n)) { const s = new Set(f(c)); truth += c.truth.length; if (m === 'checker' || m === 'both') wrong += odd(c).length; for (const t of s) c.truth.includes(t) ? hit++ : wrong++; if (c.truth.length) { ct++; ch += s.size > 0; } else cw += s.size > 0; }
+        for (const want of [`${ch} of ${ct} `, `${ch} of ${ch + cw} `, `${hit} of ${truth} ${wrong} false`]) ok(rows[m].includes(want), `test ${n} ${m}: page says "${rows[m]}", recount says "${want}"`);
+      }
     }
-    eq(Object.keys(rows).length, 5, 'five methods');
     ok(!/undefined|NaN/.test(await p.locator('main').innerText()), 'broken value'); const b = p.locator('[data-kind]').first(); if (await b.count()) { await b.click(); await p.waitForSelector('.call h2'); ok(await p.locator('#kind').inputValue(), 'kind link filters the board'); } await p.flat(); return [p, ''];
   },
   async tryit() {
