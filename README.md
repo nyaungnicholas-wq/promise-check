@@ -1,5 +1,9 @@
 # Promise Check
 
+**Live site:** https://LIVE-promise-check
+
+Built by [Nicholas Nyaung](https://github.com/nyaungnicholas-wq), a high school student in Chino Hills, California. Contact: nyaungnicholas@gmail.com or [nicholasnyaung.com](https://nicholasnyaung.com). An AI coding tool wrote much of the code.
+
 Compares what an AI phone agent **said** on a call with what it actually **saved**, and shows the exact words that don't match.
 
 Unofficial student project. Not made by or for Netic or any other company. The repair company, its customers and its prices are invented. The AI agents' words are real model output.
@@ -49,7 +53,7 @@ These are small samples, graded by AI and not by people. See `docs/HOW-IT-WORKS.
 | `site/js/checker.js` | The checker: one 34 KB file of pattern rules. Locked since before test 2. |
 | `lab/` | Caller scripts, raw calls, grades, AI judge answers and the record of every decision (`DESIGN.md`). |
 | `tests/` | Checker, results and browser tests. |
-| `docs/` | How it works, demo script, interview answers, message draft. |
+| `docs/` | How it works and known limits. |
 
 ## Test
 
