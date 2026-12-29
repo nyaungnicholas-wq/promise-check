@@ -1,6 +1,6 @@
 # Promise Check
 
-**Live site:** https://LIVE-promise-check
+**Live site:** https://promise-check-one.vercel.app
 
 Built by [Nicholas Nyaung](https://github.com/nyaungnicholas-wq), a high school student in Chino Hills, California. Contact: nyaungnicholas@gmail.com or [nicholasnyaung.com](https://nicholasnyaung.com). An AI coding tool wrote much of the code.
 
